@@ -889,11 +889,14 @@ function stTable(x,z,lx,lz){
   /* 천장 형광등 (홀·주방 공통) */
 }
 fan(19.1,15.65,-PI/2+0.35,true); fan(17.35,16.95,PI-0.4,true);
-/* ---------- 조명 ---------- */
+/* ---------- 천장 조명 패널 (홀·주방·카페) ---------- */
 {
-  const amb=new THREE.AmbientLight(0xffffff,0.5), hemi=new THREE.HemisphereLight(0xffffff,0x7d8794,0.42), sun=new THREE.DirectionalLight(0xfff3df,0.32);
-  sun.position.set(-10,9,26); S.add(amb,hemi,sun);
-  const pos=[];for(let x=1.5;x<20.6;x+=2.6)for(let z=1.6;z<17.4;z+=2.6){if(z<CZN+0.4&&x<STX)continue;if(z<CZN+0.4)continue;pos.push([x,H-0.015,z]);}
+  const pos=[];
+  for(let x=1.5;x<20.6;x+=2.6)for(let z=1.6;z<17.2;z+=2.6){
+    const inCafe=(x<GX-0.5&&z<GC-0.5), inMain=(z>GC+0.6);
+    if(!inCafe&&!inMain)continue;
+    pos.push([x,H-0.015,z]);
+  }
   const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1.2,0.03,0.3),panelMat,pos.length);
   const d=new THREE.Object3D();pos.forEach((p,i)=>{d.position.set(p[0],p[1],p[2]);d.updateMatrix();im.setMatrixAt(i,d.matrix);});S.add(im);
 }
