@@ -261,10 +261,10 @@ const carpet=ctex(256,256,(g)=>{
   g.strokeStyle='rgba(25,30,40,.55)';g.lineWidth=2;g.strokeRect(1,1,127,127);g.strokeRect(129,1,126,127);g.strokeRect(1,129,127,126);g.strokeRect(129,129,126,126);
 });
 const granite=ctex(256,256,(g)=>{
-  g.fillStyle='#b4978b';g.fillRect(0,0,256,256);
-  const cs=['rgba(70,60,62,.55)','rgba(240,230,225,.5)','rgba(150,95,85,.5)','rgba(40,35,38,.4)'];
+  g.fillStyle='#a3958f';g.fillRect(0,0,256,256);
+  const cs=['rgba(80,72,72,.45)','rgba(235,228,224,.5)','rgba(150,115,108,.35)','rgba(50,45,46,.35)'];
   for(let k=0;k<9000;k++){g.fillStyle=cs[k%4];g.fillRect(rnd()*256,rnd()*256,1+rnd()*2,1+rnd()*2);}
-  g.strokeStyle='rgba(60,50,48,.6)';g.lineWidth=1.5;g.strokeRect(0,0,128,128);g.strokeRect(128,0,128,128);g.strokeRect(0,128,128,128);g.strokeRect(128,128,128,128);
+  g.strokeStyle='rgba(70,62,60,.35)';g.lineWidth=1;g.strokeRect(0,0,128,128);g.strokeRect(128,0,128,128);g.strokeRect(0,128,128,128);g.strokeRect(128,128,128,128);
 });
 const marble=ctex(512,256,(g)=>{
   g.fillStyle='#f1f1ef';g.fillRect(0,0,512,256);
@@ -351,9 +351,9 @@ const kfloorTex=ctex(256,256,(g)=>{g.fillStyle='#6b6e72';g.fillRect(0,0,256,256)
 floor(0,GX,0,GC,tmat(carpet,GX,GC));                                 /* 카페 카펫 */
 floor(0,KX,GC,DZ,tmat(carpet,KX,DZ-GC));                             /* 홀 카펫 */
 floor(KX,EX,GC,DZ,tmat(carpet,EX-KX,DZ-GC));                         /* 주방 쪽도 홀과 같은 회청색 카펫타일 (사진) */
-floor(GX,EX,CZN,GC,tmat(granite,(EX-GX)/0.3,(GC-CZN)/0.3));          /* 복도 화강암 타일 */
-floor(GX,8.5,0,CZN,tmat(granite,(8.5-GX)/0.3,CZN/0.3)); floor(10.1,EX,0,CZN,tmat(granite,(EX-10.1)/0.3,CZN/0.3)); floor(8.5,10.1,5.5,CZN,tmat(granite,1.6/0.3,0.1/0.3));   /* 계단실·화장실 (내려가는 계단 자리는 뚫림) */
-floor(STX,EX,CZN,GC,tmat(granite,(EX-STX)/0.3,(GC-CZN)/0.3));
+floor(GX,EX,CZN,GC,tmat(granite,(EX-GX)/1.2,(GC-CZN)/1.2));          /* 복도 화강암 타일 */
+floor(GX,8.5,0,CZN,tmat(granite,(8.5-GX)/1.2,CZN/1.2)); floor(10.1,EX,0,CZN,tmat(granite,(EX-10.1)/1.2,CZN/1.2)); floor(8.5,10.1,5.5,CZN,tmat(granite,1.6/1.2,0.1/1.2));   /* 계단실·화장실 (내려가는 계단 자리는 뚫림) */
+floor(STX,EX,CZN,GC,tmat(granite,(EX-STX)/1.2,(GC-CZN)/1.2));
 ceil(0,GX,0,GC,H); ceil(0,EX,GC,DZ,H);
 ceil(GX,EX,CZN,GC,HC); ceil(STX,EX,0,CZN,HC); ceil(GX,STX,0,CZN,4.6);
 
