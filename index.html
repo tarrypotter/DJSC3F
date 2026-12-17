@@ -527,6 +527,8 @@ const cafeDoor=(()=>{
   for(let i=0;i<N;i++){const z=ZF-(i+0.5)*0.3,top=-0.17*(i+1);box(DX1-DX0,3+top,0.3,SG,(DX0+DX1)/2,-3,z);box(DX1-DX0,0.03,0.04,SN,(DX0+DX1)/2,top-0.03,z+0.13);}
   box(DX1-DX0,3-0.17*N,ZF-N*0.3-0.05,SG,(DX0+DX1)/2,-3,(ZF-N*0.3+0.05)/2);
   box(0.12,3.2,ZF,marbleWall,DX1+0.06,-3,ZF/2);                                   /* 내려가는 계단 동쪽 벽 */
+  box(DX1-DX0+0.2,3.0,0.12,marbleWall,(DX0+DX1)/2,-3,0.06);                       /* 내려가는 계단 북쪽 벽 (바깥 배경 안 보이게) */
+  box(DX1-DX0,0.05,ZF,M(0x8f8a85),(DX0+DX1)/2,-3.05,ZF/2);                        /* 계단 아래 바닥 */
   col(DX0-0.04,DX1+0.12,0,ZF);
   /* 가운데 스텐 난간: 오르는 쪽 경사 + 내려가는 쪽 경사, 아래 끝은 둥근 기둥 */
   const sl=Math.atan2(0.17,0.3), L=Math.hypot(N*0.3,N*0.17), RX=(UX1+DX0)/2;
