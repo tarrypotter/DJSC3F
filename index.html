@@ -318,20 +318,21 @@ bx(W + .06, W + .14, 2.08, 2.12, 13.35, 13.85, M.frame);
 bx(W, W + .2, 0, H, -.2, CZ, M.wall); // 로비 동쪽
 // 북쪽 벽 (카페 + 로비)
 bx(-.2, W + .2, 0, H, -.2, 0, M.wall);
-// 카페 동쪽 벽 (로비와 경계) + 유리 여닫이문 z 4.1~5.1
-bx(CX, CX + .17, 0, H, 0, 4.1, M.wall); bx(CX, CX + .17, 0, H, 5.1, CZ, M.wall); bx(CX, CX + .17, 2.15, H, 4.1, 5.1, M.wall);
-// 홀 북쪽 벽 (로비 전면): 유리 출입문 x 8.6~11.9
-bx(CX, 8.6, 0, H, CZ - .17, CZ, M.wall); bx(11.9, W, 0, H, CZ - .17, CZ, M.wall); bx(8.6, 11.9, 2.25, H, CZ - .17, CZ, M.wall);
+// 카페 동쪽 = 유리벽 (로비 쪽), 남쪽 끝에 자동문 z 3.9~5.1
+// 홀 북쪽 = 유리벽 (로비 쪽), 주방 가까운 동쪽 끝에 자동문 x 10.4~11.9, 그 오른쪽은 흰 벽
+bx(CX, CX + .17, 2.25, H, 0, CZ, M.wall); bx(CX, CX + .17, 0, H, 5.1, CZ, M.wall);
+bx(CX, 11.9, 2.25, H, CZ - .17, CZ, M.wall); bx(11.9, W, 0, H, CZ - .17, CZ, M.wall);
 bx(CX - .1, CX + .35, 0, H, CZ - .17, CZ + .28, M.wall); // 모서리 기둥
 bx(0, CX - .1, 2.42, H, CZ - .14, CZ + .14, M.wall);    // 카페-홀 경계 보
 bx(0, .32, 0, H, 5.15, 5.75, M.wall); bx(0, .3, 0, H, 9.45, 9.85, M.wall); bx(7.75, 8.35, 0, H, D - .3, D, M.wall); // 창 사이 기둥
 
 col(-1, 0, -1, D + 1); col(-1, W + 1, D, D + 1); col(W, W + 1, -1, D + 1); col(-1, W + 1, -1, 0);
-col(CX, CX + .17, 0, 4.1); col(CX, CX + .17, 5.1, CZ); col(CX, 8.6, CZ - .17, CZ); col(11.9, W, CZ - .17, CZ);
+col(CX, CX + .17, 0, 3.9); col(CX, CX + .17, 5.1, CZ); col(CX, 10.4, CZ - .17, CZ); col(11.9, W, CZ - .17, CZ);
 col(CX - .1, CX + .35, CZ - .17, CZ + .28); col(0, .32, 5.15, 5.75); col(0, .3, 9.45, 9.85); col(7.75, 8.35, D - .3, D);
 mm(-.15, 0, 0, D, '#0e0f11'); mm(0, W, D, D + .15, '#0e0f11'); mm(W, W + .15, 0, D, '#0e0f11'); mm(0, W, -.15, 0, '#0e0f11');
-mm(CX, CX + .17, 0, 4.1, '#0e0f11'); mm(CX, CX + .17, 5.1, CZ, '#0e0f11'); mm(CX, 8.6, CZ - .17, CZ, '#0e0f11'); mm(11.9, W, CZ - .17, CZ, '#0e0f11');
-mm(8.6, 11.9, CZ - .14, CZ - .02, '#3ad07a'); mm(CX + .02, CX + .15, 4.1, 5.1, '#6ec6ff');
+mm(11.9, W, CZ - .17, CZ, '#0e0f11');
+mm(CX + .02, CX + .15, 0, 3.9, '#3ad07a'); mm(CX, 10.4, CZ - .14, CZ - .02, '#3ad07a');
+mm(CX - .05, CX + .2, 3.9, 5.1, '#6ec6ff'); mm(10.4, 11.9, CZ - .2, CZ + .03, '#6ec6ff');
 
 /* 유리문 */
 function glassPanel(x0, x1, z, parent, frost = true) {
@@ -342,16 +343,20 @@ function glassPanel(x0, x1, z, parent, frost = true) {
   bx(x0, x0 + .045, 0, 2.25, z - .03, z + .03, M.steel, s); bx(x1 - .045, x1, 0, 2.25, z - .03, z + .03, M.steel, s);
   bx(x0, x1, 2.2, 2.25, z - .03, z + .03, M.steel, s); bx(x0, x1, 0, .07, z - .03, z + .03, M.steel, s);
 }
-glassPanel(8.6, 9.5, CZ - .07, scene); glassPanel(11.0, 11.9, CZ - .07, scene);
-col(8.6, 9.5, CZ - .12, CZ - .02); col(11.0, 11.9, CZ - .12, CZ - .02);
+// 홀 유리벽 고정창
+for (const [a, b] of [[CX + .17, 6.8], [6.8, 8.0], [8.0, 9.2], [9.2, 10.4]]) glassPanel(a, b, CZ - .07, scene);
+const DOOR_X = 11.15; // 홀 자동문 중심
 const doorL = new THREE.Group(), doorR = new THREE.Group(); scene.add(doorL, doorR);
-glassPanel(9.5, 10.25, CZ - .14, doorL); glassPanel(10.25, 11.0, CZ - .14, doorR);
-bx(10.17, 10.2, .7, 1.7, CZ - .19, CZ - .09, M.steel, { parent: doorL }); bx(10.3, 10.33, .7, 1.7, CZ - .19, CZ - .09, M.steel, { parent: doorR });
-bx(9.25, 11.25, 0, .012, CZ + .02, CZ + .95, M.mat, { cast: false }); bx(9.95, 10.55, .013, .016, CZ + .25, CZ + .7, M.green, { cast: false }); // 매트
-bx(9.95, 10.55, 2.42, 2.6, CZ + .01, CZ + .05, M.exit, { cast: false }); // 비상구 표시
-// 카페 ↔ 로비 여닫이 유리문 (경첩 z=4.1)
-const cafeDoor = new THREE.Group(); cafeDoor.position.set(CX + .08, 0, 4.1); scene.add(cafeDoor);
-{ const g = new THREE.Group(); g.rotation.y = -Math.PI / 2; cafeDoor.add(g); glassPanel(0, 1.0, 0, g); bx(.85, .88, .8, 1.6, -.06, .06, M.steel, { parent: g }); }
+glassPanel(10.4, DOOR_X, CZ - .14, doorL); glassPanel(DOOR_X, 11.9, CZ - .14, doorR);
+bx(DOOR_X - .08, DOOR_X - .05, .7, 1.7, CZ - .19, CZ - .09, M.steel, { parent: doorL }); bx(DOOR_X + .05, DOOR_X + .08, .7, 1.7, CZ - .19, CZ - .09, M.steel, { parent: doorR });
+bx(10.55, 11.75, 0, .012, CZ + .02, CZ + .95, M.mat, { cast: false }); bx(10.85, 11.45, .013, .016, CZ + .25, CZ + .7, M.green, { cast: false }); // 매트
+bx(DOOR_X - .3, DOOR_X + .3, 2.42, 2.6, CZ + .01, CZ + .05, M.exit, { cast: false }); // 비상구 표시
+// 카페 유리벽 + 자동문 (로컬 x → 월드 z 방향)
+const cafeWall = new THREE.Group(); cafeWall.position.set(CX + .08, 0, 0); cafeWall.rotation.y = -Math.PI / 2; scene.add(cafeWall);
+for (const [a, b] of [[0, 1.3], [1.3, 2.6], [2.6, 3.9]]) glassPanel(a, b, 0, cafeWall);
+const cdA = new THREE.Group(), cdB = new THREE.Group(); cafeWall.add(cdA, cdB);
+glassPanel(3.9, 4.5, -.07, cdA); glassPanel(4.5, 5.1, -.07, cdB);
+const CAFE_DOOR_Z = 4.5;
 
 /* ---------------- 천장 / 조명 ---------------- */
 {
@@ -374,13 +379,17 @@ for (const [x, z] of [[2.7, 2.7], [2.8, 8], [7.5, 8], [2.8, 12], [7.5, 12], [12.
 }
 
 /* ---------------- 홀 가구 ---------------- */
-const hallTables = [[1.11, 6.8], [3.06, 6.8], [5.01, 6.8], [7.05, 6.8], [1.3, 9.58], [3.2, 9.58], [5.52, 9.58], [7.44, 9.58], [3.02, 11.7], [4.92, 11.7], [9.2, 11.7]];
+// 영상 기준: 테이블 4개를 이어 붙인 긴 줄 4개가 서쪽 창 쪽으로 놓여 있고,
+// 출입문·주방 앞은 넓게 비어 있음. 유리벽 앞은 카페로 가는 통로.
+const ROW_Z = [8.0, 9.8, 11.6, 13.4], ROW_X = [1.92, 3.77, 5.62, 7.47];
+const hallTables = ROW_Z.flatMap(z => ROW_X.map(x => [x, z]));
 instances(P_TABLE, hallTables.map(([x, z]) => [x, z, 0]));
 const foldChairs = [];
 for (const [x, z] of hallTables) {
   for (const o of [-.6, 0, .6]) { foldChairs.push([x + o, z - .56, 0]); foldChairs.push([x + o, z + .56, Math.PI]); }
   col(x - .93, x + .93, z - .4, z + .4); mm(x - .92, x + .92, z - .38, z + .38, '#e8e7e1');
 }
+for (const z of ROW_Z) { mm(ROW_X[0] - .92, ROW_X[3] + .92, z - .62, z - .5, '#9aa1aa'); mm(ROW_X[0] - .92, ROW_X[3] + .92, z + .5, z + .62, '#9aa1aa'); }
 instances(P_FOLD, foldChairs);
 
 function standFan(x, z, ry = 0) {
@@ -397,24 +406,30 @@ function standFan(x, z, ry = 0) {
   fans.push(blades);
 }
 const fans = [];
-standFan(.7, 7.9, Math.PI / 2); standFan(2.1, 13.9, Math.PI); standFan(6.2, 13.9, Math.PI); standFan(11.4, 13.9, Math.PI); standFan(6.0, 6.0, Math.PI * .8);
+standFan(.6, 7.0, Math.PI / 2); standFan(9.0, 7.2, Math.PI * .75); standFan(9.3, 13.95, Math.PI); standFan(12.0, 13.95, Math.PI); standFan(6.0, 6.0, Math.PI * .8);
 function airCon(x0, x1, z0, z1) {
   bx(x0, x1, 0, 1.85, z0, z1, M.white); const vx = (x1 - x0) > (z1 - z0);
   if (vx) bx(x0 + .05, x1 - .05, 1.4, 1.72, z0 - .01, z1 + .01, std(0xd7d9db, .6)); else bx(x0 - .01, x1 + .01, 1.4, 1.72, z0 + .05, z1 - .05, std(0xd7d9db, .6));
   col(x0, x1, z0, z1); mm(x0, x1, z0, z1, '#f2f2f2');
 }
-airCon(.3, .62, 9.4, 9.9); airCon(.3, .62, 2.5, 3.0); airCon(7.8, 8.3, D - .62, D - .3);
-// 간식 테이블 + 빨간 온장고
-bx(.2, .8, 0, .82, 12.25, 13.4, M.white); bx(.18, .82, .82, .86, 12.23, 13.42, std(0x5a3328, .6));
-for (let i = 0; i < 6; i++) bx(.3 + R() * .35, .3 + R() * .35 + .12, .86, .86 + .08 + R() * .15, 12.35 + i * .17, 12.35 + i * .17 + .12, std(new THREE.Color().setHSL(R(), .6, .55), .7));
-bx(.25, .78, 0, 1.25, 13.5, 14.05, M.red); bx(.24, .25, .25, 1.15, 13.58, 13.97, M.glass, { cast: false });
-col(.2, .82, 12.25, 14.05); mm(.2, .82, 12.25, 13.4, '#d8d0c8'); mm(.25, .78, 13.5, 14.05, '#d7262e');
-// 벽시계
-{ const c = cyl(.17, .03, 7.1, 0, CZ + .015, M.white, { seg: 32 }); c.rotation.x = Math.PI / 2; c.position.y = 2.15;
-  const r = new THREE.Mesh(new THREE.TorusGeometry(.17, .015, 8, 32), M.black); r.position.set(7.1, 2.15, CZ + .03); scene.add(r);
-  bx(7.095, 7.105, 2.15, 2.27, CZ + .035, CZ + .04, M.black); bx(7.1, 7.2, 2.145, 2.155, CZ + .035, CZ + .04, M.black); }
+airCon(.3, .62, 5.85, 6.35); airCon(.3, .62, 1.65, 2.15); airCon(7.8, 8.3, D - .62, D - .3);
+// 서쪽 창가: 간식 테이블 + 스테인리스 소형 냉장고 + 빨간 온장고 (테이블 줄 끝)
+bx(.2, .8, 0, .82, 9.95, 11.05, M.white); bx(.18, .82, .82, .86, 9.93, 11.07, std(0x5a3328, .6));
+for (let i = 0; i < 6; i++) bx(.3 + R() * .35, .3 + R() * .35 + .12, .86, .86 + .08 + R() * .15, 10.05 + i * .16, 10.05 + i * .16 + .12, std(new THREE.Color().setHSL(R(), .6, .55), .7));
+bx(.22, .78, 0, .85, 11.15, 11.7, M.steel); bx(.35, .65, .85, 1.05, 11.25, 11.6, std(0xc9a46a, .9));
+bx(.25, .78, 0, 1.25, 11.8, 12.35, M.red); bx(.24, .25, .25, 1.15, 11.88, 12.27, M.glass, { cast: false });
+col(.2, .82, 9.93, 12.35); mm(.2, .82, 9.93, 11.7, '#d8d0c8'); mm(.25, .78, 11.8, 12.35, '#d7262e');
+// 남쪽 창가: 2도어 냉장고, 밥솥, 전자레인지
+bx(9.9, 10.6, 0, 1.75, D - .7, D - .05, M.steelDark); bx(10.24, 10.26, .2, 1.7, D - .71, D - .7, M.frame);
+for (const x of [10.9, 11.3]) cyl(.17, .3, x, 0, D - .35, M.black);
+bx(11.6, 12.1, 0, .3, D - .55, D - .2, M.black);
+col(9.9, 12.1, D - .72, D); mm(9.9, 10.6, D - .7, D - .05, '#8a8f95');
+// 벽시계 (카페 뒷벽)
+{ const c = cyl(.17, .03, 3.0, 0, .015, M.white, { seg: 32 }); c.rotation.x = Math.PI / 2; c.position.y = 2.3;
+  const t = new THREE.Mesh(new THREE.TorusGeometry(.17, .015, 8, 32), M.black); t.position.set(3.0, 2.3, .03); scene.add(t);
+  bx(2.995, 3.005, 2.3, 2.42, .035, .04, M.black); bx(3.0, 3.1, 2.295, 2.305, .035, .04, M.black); }
 // 소화기
-cyl(.08, .5, 8.4, 0, CZ + .15, M.red);
+cyl(.08, .5, 12.55, 0, CZ + .15, M.red);
 
 /* ---------------- 주방 (동쪽 벽) ---------------- */
 // 개수대 2조
@@ -430,10 +445,16 @@ bx(14.96, W, 0, .78, 10.1, 11.45, M.steelDark); bx(14.93, W, .78, .82, 10.08, 11
 for (const z of [10.45, 11.1]) for (const x of [15.15, 15.45]) cyl(.1, .025, x, .82, z, M.frame);
 cyl(.23, .32, 15.22, .845, 10.45, M.steel); cyl(.19, .24, 15.3, .845, 11.1, M.steel);
 bx(14.85, W, 2.05, 2.5, 9.95, 11.6, M.steel);
-// 4도어 업소용 냉장고
-bx(14.86, W, 0, 1.95, 11.7, 12.96, M.steel);
-bx(14.85, 14.86, .06, 1.9, 12.325, 12.335, M.frame); bx(14.85, 14.86, .995, 1.005, 11.72, 12.94, M.frame);
-for (const z of [12.22, 12.44]) for (const y of [.6, 1.4]) bx(14.81, 14.84, y, y + .3, z - .015, z + .015, M.steelDark);
+// 동쪽 벽: 2단 스테인리스 선반 + 도마·빨간 대야 (냉장고 자리 → 남쪽 창가로 이동)
+bx(14.96, W, .84, .88, 11.7, 12.96, M.steelLight); bx(14.99, W, .2, .22, 11.73, 12.93, M.steel);
+for (const z of [11.74, 12.92]) for (const x of [15.0, 15.62]) cyl(.018, .86, x, 0, z, M.steel);
+for (let i = 0; i < 4; i++) bx(15.5, 15.53, .88, 1.25, 11.85 + i * .12, 11.85 + i * .12 + .3, std([0xd94a4a, 0x3b82c4, 0xf2c94c, 0x4fae5b][i], .6));
+cyl(.2, .12, 15.25, .88, 12.6, M.red); cyl(.2, .12, 15.25, .22, 12.2, M.blue);
+// 4도어 업소용 냉장고 (남쪽 창 앞, 북쪽을 바라봄)
+bx(13.2, 14.46, 0, 1.95, 13.65, 14.4, M.steel);
+bx(13.825, 13.835, .06, 1.9, 13.64, 13.65, M.frame); bx(13.22, 14.44, .995, 1.005, 13.64, 13.65, M.frame);
+for (const x of [13.72, 13.94]) for (const y of [.6, 1.4]) bx(x - .015, x + .015, y, y + .3, 13.61, 13.64, M.steelDark);
+col(13.2, 14.46, 13.62, 14.4); mm(13.2, 14.46, 13.65, 14.4, '#dfe1e3');
 // 선반 랙
 for (const [x, z] of [[15.18, 13.25], [15.62, 13.25], [15.18, 14.3], [15.62, 14.3]]) cyl(.012, 1.8, x, 0, z, M.steel);
 for (const y of [.15, .6, 1.05, 1.5]) {
@@ -450,15 +471,16 @@ prepTable(12.75, 13.4, 6.5, 8.85); prepTable(12.7, 13.35, 10.8, 11.95);
 bx(12.85, 13.2, .88, .98, 6.7, 7.2, M.steelLight); bx(12.85, 13.2, .88, .98, 7.3, 7.8, M.steelLight);
 cyl(.15, .3, 13.05, .88, 8.4, M.steel); cyl(.16, .25, 13.0, .88, 11.4, M.steelDark);
 bx(12.85, 13.25, .22, .5, 11.0, 11.4, M.blue);
-// 출입문 옆 흰 수납장 + 정수기 + 파란 휴지통
-bx(12.6, 13.75, 0, .9, CZ, CZ + .5, M.white); bx(12.58, 13.77, .9, .93, CZ, CZ + .52, M.white);
+// 출입문 오른쪽: 정수기 + 파란 휴지통 + 소화기 + 검은 철제 선반(그릇)
 bx(11.95, 12.3, 0, 1.15, CZ + .02, CZ + .4, M.white); bx(12.0, 12.25, .78, .82, CZ + .4, CZ + .44, M.frame);
-cyl(.13, .45, 12.48, 0, CZ + .25, std(0x3fb6d8, .5));
-col(11.95, 13.77, CZ, CZ + .52); mm(11.95, 13.77, CZ, CZ + .5, '#e9e9e9');
-// 바닥 밥솥, 전자레인지
-cyl(.17, .3, 12.35, 0, 9.95, M.black); cyl(.17, .3, 12.75, 0, 9.95, M.black);
-bx(13.05, 13.55, 0, .3, 9.75, 10.1, M.black);
-col(14.86, W, 5.88, 14.32); mm(14.93, W, 5.88, 9.92, '#c9ccce'); mm(14.93, W, 10.08, 11.47, '#6c7076'); mm(14.86, W, 11.7, 12.96, '#dfe1e3'); mm(15.16, W, 13.23, 14.32, '#9aa0a6');
+cyl(.13, .45, 12.95, 0, CZ + .25, std(0x3fb6d8, .5));
+for (const [x, z] of [[13.25, CZ + .05], [14.45, CZ + .05], [13.25, CZ + .5], [14.45, CZ + .5]]) cyl(.012, 1.8, x, 0, z, M.black);
+for (const y of [.15, .55, .95, 1.35, 1.75]) {
+  bx(13.23, 14.47, y, y + .02, CZ + .03, CZ + .52, M.black, { cast: false });
+  for (let i = 0; i < 4; i++) cyl(.11, .06 + R() * .14, 13.45 + i * .3, y + .02, CZ + .28, i % 2 ? M.black : M.steel);
+}
+col(11.95, 14.5, CZ, CZ + .55); mm(11.95, 12.3, CZ, CZ + .4, '#e9e9e9'); mm(13.23, 14.47, CZ, CZ + .52, '#3a3d42');
+col(14.96, W, 5.88, 14.32); mm(14.93, W, 5.88, 9.92, '#c9ccce'); mm(14.93, W, 10.08, 11.47, '#6c7076'); mm(14.96, W, 11.7, 12.96, '#b9bdc2'); mm(15.16, W, 13.23, 14.32, '#9aa0a6');
 
 /* ---------------- 카페 ---------------- */
 // 뒤쪽 수납 카운터 + 벽 선반
@@ -484,15 +506,20 @@ function woodTable(cx, cz, w, d) {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) bx(cx + sx * (w / 2 - .08) - .025, cx + sx * (w / 2 - .08) + .025, 0, .72, cz + sz * (d / 2 - .08) - .025, cz + sz * (d / 2 - .08) + .025, M.woodDark);
   col(cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2); mm(cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2, '#c58a50');
 }
-woodTable(1.3, 3.0, .8, 1.2); woodTable(3.35, 3.65, 1.2, .8);
-instances(P_WOOD, [[.72, 2.7, Math.PI / 2], [.72, 3.3, Math.PI / 2], [1.88, 2.7, -Math.PI / 2], [1.88, 3.3, -Math.PI / 2],
-  [3.05, 3.05, 0], [3.65, 3.05, 0], [3.05, 4.25, Math.PI], [3.65, 4.25, Math.PI]]);
+woodTable(1.3, 3.0, .8, 1.2); woodTable(1.3, 4.55, .8, 1.2);
+instances(P_WOOD, [2.7, 3.3, 4.25, 4.85].flatMap(z => [[.72, z, Math.PI / 2], [1.88, z, -Math.PI / 2]]));
+// 흰 소파 + 낮은 원목 테이블 (흰 다리)
+bx(2.9, 4.7, 0, .42, 2.45, 3.3, M.white); bx(2.9, 4.7, .42, .85, 2.45, 2.65, M.white);
+bx(2.9, 3.08, .42, .62, 2.65, 3.3, M.white); bx(4.52, 4.7, .42, .62, 2.65, 3.3, M.white);
+bx(3.25, 4.35, .36, .4, 3.65, 4.15, M.wood);
+for (const x of [3.3, 4.3]) { bx(x - .015, x + .015, 0, .36, 3.68, 3.71, M.white); bx(x - .015, x + .015, 0, .36, 4.09, 4.12, M.white); bx(x - .015, x + .015, 0, .02, 3.68, 4.12, M.white); }
+col(2.9, 4.7, 2.45, 3.3); col(3.25, 4.35, 3.65, 4.15); mm(2.9, 4.7, 2.45, 3.3, '#f4f4f4'); mm(3.25, 4.35, 3.65, 4.15, '#c58a50');
 // 원형 테이블 + 크림 의자
-cyl(.42, .03, 1.15, .72, 4.55, M.white, { seg: 40 }); cyl(.03, .72, 1.15, 0, 4.55, M.gold); cyl(.22, .02, 1.15, 0, 4.55, M.gold);
-col(.73, 1.57, 4.13, 4.97); mm(.73, 1.57, 4.13, 4.97, '#f3f3f3');
-instances(P_CREAM, [0, 2.1, 4.2].map(a => [1.15 + Math.sin(a) * .62, 4.55 + Math.cos(a) * .62, a + Math.PI]));
+cyl(.42, .03, 2.75, .72, 4.75, M.white, { seg: 40 }); cyl(.03, .72, 2.75, 0, 4.75, M.gold); cyl(.22, .02, 2.75, 0, 4.75, M.gold);
+col(2.33, 3.17, 4.33, 5.17); mm(2.33, 3.17, 4.33, 5.17, '#f3f3f3');
+instances(P_CREAM, [1.6, 3.6, 5.4].map(a => [2.75 + Math.sin(a) * .62, 4.75 + Math.cos(a) * .62, a + Math.PI]));
 // 화분
-cyl(.18, .4, 4.7, 0, 5.0, std(0x8a7a6a, .8)); { const s = new THREE.Mesh(new THREE.SphereGeometry(.38, 14, 10), M.tree); s.position.set(4.7, .85, 5.0); s.castShadow = true; scene.add(s); }
+cyl(.18, .4, 5.1, 0, .45, std(0x8a7a6a, .8)); { const s = new THREE.Mesh(new THREE.SphereGeometry(.38, 14, 10), M.tree); s.position.set(5.1, .85, .45); s.castShadow = true; scene.add(s); }
 
 /* ---------------- 로비 (계단 · 엘리베이터 · 화장실) ---------------- */
 const stepM = std(0xb9b6b0, .7);
@@ -539,9 +566,9 @@ col(12.6, W, 0, 3.25); mm(12.6, W, 0, 3.2, '#2d3036');
 }
 
 /* ---------------- 이름표 ---------------- */
-label('카페', 2.7, 2.35, 2.2); label('홀', 5.6, 2.35, 10.6, 1.15); label('주방', 13.6, 2.35, 9.3);
+label('카페', 2.7, 2.35, 2.2); label('홀', 4.7, 2.35, 10.7, 1.15); label('주방', 13.6, 2.35, 9.3);
 label('로비', 9.6, 2.35, 4.2); label('계단', 7.0, 2.6, 1.6, .85); label('엘리베이터', 11.5, 2.35, 1.5, .85);
-label('화장실', 14.1, 2.35, 3.7, .85); label('출입문', 10.25, 2.45, CZ + .5, .8);
+label('화장실', 14.1, 2.35, 3.7, .85); label('출입문', DOOR_X, 2.45, CZ + .5, .8);
 
 /* ================= 카메라 / 조작 ================= */
 const orbit = new OrbitControls(camera, renderer.domElement);
@@ -550,7 +577,7 @@ const HOME = { pos: new THREE.Vector3(-1.5, 15.5, 21.5), target: new THREE.Vecto
 camera.position.copy(HOME.pos); orbit.target.copy(HOME.target); orbit.update();
 
 let mode = 'orbit';
-const player = { x: 10.25, z: 6.9, yaw: 2.5, pitch: -.05, h: 1.58 };
+const player = { x: 11.15, z: 6.6, yaw: 2.2, pitch: -.05, h: 1.58 };
 let tween = null;
 const bodyCl = document.body.classList;
 const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
@@ -680,7 +707,7 @@ function drawMinimap() {
   g2.fillStyle = '#24272c'; g2.fillRect(0, 0, mmc.width, mmc.height);
   for (const [x0, x1, z0, z1, c] of mapRects) { g2.fillStyle = c; g2.fillRect(ox + x0 * k, oy + z0 * k, Math.max(1, (x1 - x0) * k), Math.max(1, (z1 - z0) * k)); }
   g2.fillStyle = 'rgba(255,255,255,.92)'; g2.font = `700 ${Math.round(k * .62)}px -apple-system,"Apple SD Gothic Neo",sans-serif`; g2.textAlign = 'center';
-  for (const [t, x, z] of [['카페', 2.6, 4.3], ['홀', 6.4, 13.4], ['주방', 13.9, 9.2], ['로비', 11.3, 4.6]]) g2.fillText(t, ox + x * k, oy + z * k);
+  for (const [t, x, z] of [['카페', 2.6, 4.3], ['홀', 10.2, 10.4], ['주방', 13.9, 9.2], ['로비', 11.3, 4.6]]) g2.fillText(t, ox + x * k, oy + z * k);
   let px, pz, yaw;
   if (mode === 'walk' || tween) { px = player.x; pz = player.z; yaw = player.yaw; }
   else { px = orbit.target.x; pz = orbit.target.z; const d = orbit.target.clone().sub(camera.position); yaw = Math.atan2(-d.x, -d.z); }
@@ -726,10 +753,10 @@ function frame() {
 
   // 문 자동 열림 (걸어보기)
   const walking = mode === 'walk';
-  doorT += ((walking && Math.hypot(player.x - 10.25, player.z - CZ) < 2.3 ? 1 : 0) - doorT) * Math.min(1, dt * 5);
+  doorT += ((walking && Math.hypot(player.x - DOOR_X, player.z - CZ) < 2.3 ? 1 : 0) - doorT) * Math.min(1, dt * 5);
   doorL.position.x = -.72 * doorT; doorR.position.x = .72 * doorT;
-  cafeT += ((walking && Math.hypot(player.x - CX, player.z - 4.6) < 2.0 ? 1 : 0) - cafeT) * Math.min(1, dt * 5);
-  cafeDoor.rotation.y = -1.5 * cafeT;
+  cafeT += ((walking && Math.hypot(player.x - CX, player.z - CAFE_DOOR_Z) < 2.0 ? 1 : 0) - cafeT) * Math.min(1, dt * 5);
+  cdA.position.x = -.56 * cafeT; cdB.position.x = .56 * cafeT;
 
   // 블라인드
   blindH += ((blindsDown ? 1.0 : .16) - blindH) * Math.min(1, dt * 3);
