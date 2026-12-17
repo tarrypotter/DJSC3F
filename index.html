@@ -457,8 +457,7 @@ function autoDoor(alongX,cx,cz,W){
 }
 /* 카페 모서리 기둥 · 홀 북쪽 유리벽 · 자동문A · 기둥 · 유리(뒤에 정수기·5단 선반) */
 box(0.42,H,0.42,WALL,GX,0,GC); col(GX-0.21,GX+0.21,GC-0.21,GC+0.21);
-glassRun(true,GC,GX+0.21,7.9);
-const doorA=autoDoor(true,8.85,GC,1.9);
+glassRun(true,GC,GX+0.21,9.8);   /* 자동문A는 카페 동쪽 벽으로 이동 (사진 IMG_1124·1120, 평면도) */
 box(0.34,H,0.4,WALL,9.97,0,GC); col(9.8,10.14,GC-0.2,GC+0.2);
 glassRun(true,GC,10.14,11.15);
 const doorB=autoDoor(true,12.1,GC,1.9);   /* 자동문B: 나가면 바로 앞이 엘리베이터 (대표님 #31133) */
@@ -472,25 +471,16 @@ box(KX-GX,0.6,0.22,WALL,(GX+KX)/2,2.6,GC); box(EX-KX,0.6,0.22,WALL,(KX+EX)/2,2.6
 box(0.55,0.7,0.06,STEEL,20.95,1.35,GC-0.16);
 /* 주방 서쪽: 홀과 트인 경계 */
 box(0.2,H,1.5,WALL,KX,0,GC+0.75); col(KX-0.1,KX+0.1,GC,GC+1.5);
-/* 카페 동쪽 벽 (계단실·복도 쪽) + 카페↔복도 단독 여닫이문 */
-wallX(GX,0,7.45,H,WALL,null,1); col(GX-0.05,GX+0.2,0,7.45);
-box(0.02,H,7.45,marbleWall,GX+0.21,0,7.45/2);
-box(0.2,H,1.3,WALL,GX,0,8.15); col(GX-0.05,GX+0.2,8.45,GC);
-box(0.02,H,1.3,marbleWall,GX+0.11,0,8.15);
-const cafeDoor=(()=>{
-  const cz=7.95,W=1.0,x=GX+0.05;
-  const pv=new THREE.Group();pv.position.set(x,0,cz-W/2);S.add(pv);
-  const leaf=new THREE.Group();leaf.position.set(0,0,W/2);pv.add(leaf);
-  const g=grp(0,0,-PI/2,leaf);glassPanel(W,2.3,g);
-  box(0.05,0.85,0.05,STEEL2,0,0.62,W/2-0.08,leaf);
-  const c=col(x-0.09,x+0.09,cz-W/2,cz+W/2);
-  box(W+0.1,0.12,0.16,WALL,x,2.3,cz);
-  const d={L:pv,lw:W,t:0,open:0,c};
-  INTER.push({x,z:cz,r:1.5,label:()=>d.t?'카페 문 닫기':'카페 문 열기',act:()=>{d.t=d.t?0:1;}});
-  return d;})();
+/* 카페 동쪽 벽 (계단실·복도 쪽) + 자동문A: 계단 바로 옆, 열고 들어가면 카페·에어컨이 보임 (대표님 #31133, 사진 IMG_1124·1120) */
+wallX(GX,0,6.2,H,WALL,null,1); col(GX-0.05,GX+0.2,0,6.2);
+box(0.02,H,6.2,marbleWall,GX+0.21,0,3.1);
+box(0.2,H,0.65,WALL,GX,0,8.43); col(GX-0.05,GX+0.2,8.1,GC);
+box(0.02,H,0.65,marbleWall,GX+0.11,0,8.43);
+box(0.24,H-2.5,1.9,WALL,GX,2.5,7.15);
+const doorA=autoDoor(false,GX,7.15,1.9);
 /* ---- 복도 북쪽 벽 (계단실은 트임) ---- */
 {
-  const ops=[{a:11.45,b:12.75,y0:0,y1:2.2},{a:14.3,b:15.25,y0:0,y1:2.1},{a:19.5,b:20.45,y0:0,y1:2.1}];   /* 엘베(계단 바로 옆) · 여자화장실 · 비상구 */
+  const ops=[{a:11.45,b:12.75,y0:0,y1:2.2},{a:14.3,b:15.25,y0:0,y1:2.1}];   /* 엘베(계단 바로 옆) · 여자화장실 */
   wallZ(CZN,STX,EX,HC,marbleWall,ops,1); col(STX,EX,CZN-0.05,CZN+0.15);
   box(1.72,2.5,0.06,BAND,12.1,0,CZN+0.03);
   box(1.3,2.2,0.05,STEEL,12.1,0,CZN+0.0);box(0.02,2.15,0.04,BLACK,12.1,0,CZN-0.01);
@@ -500,23 +490,17 @@ const cafeDoor=(()=>{
   box(0.4,0.4,0.012,M(0xf2b51c),12.1,0,CZN+0.62);
   box(0.55,0.75,0.45,STEEL,13.65,0.85,CZN+0.06);
   box(0.62,0.05,0.5,STEEL,13.65,1.6,CZN+0.06);
-  /* 화장실 문: 불투명 회색 문 + 큰 표지 + 복도로 튀어나온 돌출 표지 (비상구와 구분) */
-  const WCDOOR=M(0xb9b4ac);
-  const rdoor=(x,t,cl,par,rot)=>{const g=par||grp(x,CZN,0);
-    box(0.93,2.06,0.05,WCDOOR,0,0,0.05,g);
-    box(0.98,0.05,0.07,STEEL,0,2.06,0.02,g);box(0.04,2.1,0.06,STEEL,-0.49,0,0.02,g);box(0.04,2.1,0.06,STEEL,0.49,0,0.02,g);
-    box(0.05,0.05,0.12,STEEL,0.36,1.0,0.12,g);box(0.16,0.04,0.04,STEEL,0.3,1.0,0.17,g);
-    const s=new THREE.Mesh(new THREE.PlaneGeometry(0.44,0.18),new THREE.MeshBasicMaterial({map:labelTex(t,cl,'#fff',176,72,24)}));s.position.set(0,1.55,0.081);g.add(s);
-    const ps=new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.2),new THREE.MeshBasicMaterial({map:labelTex(t,cl,'#fff',200,80,26),side:THREE.DoubleSide}));ps.position.set(-0.62,2.35,0.28);ps.rotation.y=PI/2;g.add(ps);
-    box(0.02,0.04,0.3,STEEL,-0.62,2.46,0.15,g);};
-  rdoor(14.78,'여자화장실','#d6402b');
+  /* 화장실 문 (사진 IMG_1121·1123): 스텐 틀 + 반투명 유리문 + 위 채광창 + 동그란 표지 */
+  const rdoor=(x,t,cl,par)=>{const g=par||grp(x,CZN,0);
+    const p=new THREE.Mesh(BG,FROSTG);p.scale.set(0.93,2.06,0.04);p.position.set(0,1.03,0.05);g.add(p);
+    const tp=new THREE.Mesh(BG,FROSTG);tp.scale.set(0.93,0.42,0.03);tp.position.set(0,2.33,0.04);g.add(tp);
+    box(0.98,0.05,0.07,STEEL,0,2.06,0.02,g);box(0.98,0.05,0.07,STEEL,0,2.55,0.02,g);box(0.04,2.6,0.06,STEEL,-0.49,0,0.02,g);box(0.04,2.6,0.06,STEEL,0.49,0,0.02,g);
+    box(0.03,0.9,0.03,STEEL,0.34,0.6,0.12,g);
+    const s=new THREE.Mesh(new THREE.CircleGeometry(0.09,24),new THREE.MeshBasicMaterial({map:labelTex(t,cl,'#fff',96,96,30)}));s.position.set(0,1.82,0.081);g.add(s);};
+  rdoor(14.78,'여','#d6402b');
   /* 남자화장실: 복도 끝 동쪽 벽 (평면도) */
   {const MZ=(CZN+GC)/2;wallX(EX,CZN,GC,HC,marbleWall,[{a:MZ-0.5,b:MZ+0.5,y0:0,y1:2.1}],1);col(EX-0.05,EX+0.4,CZN,GC);
-   rdoor(0,'남자화장실','#2f6db5',grp(EX,MZ,-PI/2));}
-  {const g=grp(19.98,CZN,0);const p=new THREE.Mesh(BG,FROST);p.scale.set(0.9,2.06,0.04);p.position.set(0,1.03,0.05);g.add(p);
-   box(0.96,0.06,0.08,STEEL2,0,2.06,0.02,g);box(0.06,2.1,0.08,STEEL2,-0.48,0,0.02,g);box(0.06,2.1,0.08,STEEL2,0.48,0,0.02,g);
-   box(0.045,0.85,0.05,STEEL2,0.34,0.7,0.12,g);
-   const s=new THREE.Mesh(new THREE.PlaneGeometry(0.4,0.16),new THREE.MeshBasicMaterial({map:labelTex('비상구','#1f9d55','#fff',160,64,26)}));s.position.set(0,2.3,0.06);g.add(s);}
+   rdoor(0,'남','#2f6db5',grp(EX,MZ,-PI/2));}
 }
 /* ---- 계단실 (사진 IMG_1199·1198·1158·1160): 카페 벽을 따라 북쪽으로 곧게 오르는 화강석 계단 + 옆에 내려가는 계단,
         사이에 스텐 난간(파란 수건), 계단 아래 분리수거함, 북쪽 큰 창 ---- */
@@ -546,9 +530,9 @@ const cafeDoor=(()=>{
   /* 계단 앞 분리수거함 3개 (사진: 내려가는 계단 끝·엘리베이터 쪽) */
   for(const [x,c] of [[10.45,0x3a3d42],[10.88,0x33363b]]){box(0.4,0.62,0.42,M(c),x,0,ZF-0.25);box(0.38,0.02,0.4,M(0x8fae4a),x,0.6,ZF-0.25);box(0.42,0.05,0.44,M(0x2c2f34),x,0.62,ZF-0.25);}
   box(0.18,0.5,0.4,M(0xc6e83a),11.12,0.25,ZF-0.25);col(10.22,11.2,ZF-0.5,ZF);
-  const um=grp(7.12,7.3,0);cyl(0.15,0.17,0.42,M(0x8a8d92),0,0,0,14,um);
+  const um=grp(7.12,8.5,0);cyl(0.15,0.17,0.42,M(0x8a8d92),0,0,0,14,um);
   for(let k=0;k<5;k++){const u=cyl(0.03,0.03,0.85,M([0x1d1d1f,0x2a2a2c,0x444444][k%3]),0.02*(k-2),0.4,0.02*(k-3),6,um);u.rotation.z=0.12*(k-2);}
-  col(6.95,7.3,7.12,7.48);
+  col(6.95,7.3,8.32,8.68);
 }
 /* ---- 복도 소품: 명패 매트 · 정수기 · 5단 선반 · 소화기 ---- */
 {
@@ -556,7 +540,7 @@ const cafeDoor=(()=>{
     g.fillStyle='#d8d4cc';g.font="800 52px 'Gothic A1',sans-serif";g.textAlign='center';g.fillText('세상을 섬기는',256,132);
     g.font="800 60px 'Gothic A1',sans-serif";g.fillText('자성교회',256,208);
     g.font="700 24px 'Gothic A1',sans-serif";g.fillStyle='#9a958c';g.fillText('JASUNG BAPTIST CHURCH',256,262);});
-  const mat=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.16),new THREE.MeshLambertMaterial({map:matTex}));mat.rotation.x=-PI/2;mat.position.set(8.85,0.006,8.02);S.add(mat);
+  const mat=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.16),new THREE.MeshLambertMaterial({map:matTex}));mat.rotation.x=-PI/2;mat.rotation.z=PI/2;mat.position.set(7.55,0.006,7.15);S.add(mat);
   /* 정수기 — 홀 쪽, 유리벽·기둥 바로 옆(자동문 오른쪽), 선반·소화기와 나란히. 정면은 홀을 향함 */
   {const x=10.30,z=9.12;
    box(0.38,1.00,0.38,M(0xf2f3f5),x,0.16,z);
@@ -1290,7 +1274,6 @@ function update(dt,t){
   else{const eye=pl.sit?pl.sit.eye:1.6+floorH(pl.x,pl.z);pl.y+=(eye-pl.y)*Math.min(1,dt*8);}
   if(CAMOV){cam.position.set(CAMOV.x,CAMOV.y,CAMOV.z);cam.rotation.set(CAMOV.pitch,CAMOV.yaw,0);if(cam.fov!==CAMOV.fov){cam.fov=CAMOV.fov;cam.updateProjectionMatrix();}}
   else{cam.position.set(pl.x,pl.y+((pl.sit||FLY.on)?0:Math.sin(pl.bob)*0.022),pl.z);cam.rotation.set(pl.pitch,pl.yaw,0);}
-  cafeDoor.open+=(cafeDoor.t-cafeDoor.open)*Math.min(1,dt*3);cafeDoor.L.rotation.y=-cafeDoor.open*PI*0.52;cafeDoor.c.on=cafeDoor.open<0.7;
   for(const d of DOORS){const near=Math.hypot(pl.x-d.cx,pl.z-d.cz)<2.3;d.open+=((near?1:0)-d.open)*Math.min(1,dt*3.5);d.L.position.x=-d.lw/2-d.open*d.lw*0.92;d.R.position.x=d.lw/2+d.open*d.lw*0.92;d.c.on=d.open<0.75;}
   for(const f of FANS){f.s+=((f.on?1:0)-f.s)*Math.min(1,dt*1.2);f.bl.rotation.z-=f.s*dt*16;}
   if(FRIDGE){FRIDGE.open+=(FRIDGE.t-FRIDGE.open)*Math.min(1,dt*4);for(const d of FRIDGE.doors)d.pv.rotation.y=-d.s*FRIDGE.open*1.75;}
