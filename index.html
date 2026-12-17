@@ -467,6 +467,8 @@ glassRun(true,GC,KX,15.6);
 const doorB=autoDoor(true,16.55,GC,1.9);
 glassRun(true,GC,17.5,20.4);
 box(1.2,H,0.24,WALL,21.0,0,GC); col(20.4,EX,GC-0.12,GC+0.12);
+/* 유리벽 위 흰 띠: 복도 드롭천장(2.6m)과 홀 천장(3.2m) 사이 */
+box(KX-GX,0.6,0.22,WALL,(GX+KX)/2,2.6,GC); box(EX-KX,0.6,0.22,WALL,(KX+EX)/2,2.6,GC);
 box(0.55,0.7,0.06,STEEL,20.95,1.35,GC-0.16);
 /* 주방 서쪽: 홀과 트인 경계 */
 box(0.2,H,1.5,WALL,KX,0,GC+0.75); col(KX-0.1,KX+0.1,GC,GC+1.5);
@@ -542,24 +544,24 @@ const cafeDoor=(()=>{
     g.font="700 24px 'Gothic A1',sans-serif";g.fillStyle='#9a958c';g.fillText('JASUNG BAPTIST CHURCH',256,262);});
   const mat=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.16),new THREE.MeshLambertMaterial({map:matTex}));mat.rotation.x=-PI/2;mat.position.set(8.85,0.006,8.02);S.add(mat);
   /* 정수기 (유리벽 안쪽 · 선반 왼쪽 · 소화기 오른쪽) */
-  {const x=9.86,z=8.36;
+  {const x=10.35,z=8.42;
    box(0.34,0.98,0.36,M(0xf2f3f5),x,0.16,z);box(0.36,0.16,0.38,M(0x9fc6dd),x,1.14,z);
    box(0.3,0.1,0.02,M(0x1d1f22),x,0.62,z-0.19);box(0.06,0.06,0.03,M(0x3a8f5c),x-0.08,0.66,z-0.2);box(0.06,0.06,0.03,M(0xd8322a),x+0.08,0.66,z-0.2);
    box(0.28,0.12,0.2,M(0xd9dde0),x,1.0,z-0.1);box(0.32,0.06,0.3,M(0x55585c),x,0.08,z);
    box(0.3,0.02,0.24,STEEL2,x,0.5,z-0.14);
    col(x-0.19,x+0.19,z-0.2,z+0.2);}
   /* 5단 검은 메탈 선반 */
-  {const x=11.05,z=8.42,w=1.15,d=0.42;
+  {const x=11.3,z=8.44,w=1.15,d=0.42;
    for(const a of [-1,1])for(const b of [-1,1])box(0.035,1.85,0.035,M(0x1d1d1f),x+a*(w/2-0.02),0,z+b*(d/2-0.02));
    for(const y of [0.12,0.55,0.98,1.4,1.83]){box(w,0.022,d,M(0x26262a),x,y,z);
      if(y<1.8)for(let k=0;k<5;k++){const cx=x-0.42+k*0.21;
        if(y>1.2)cyl(0.09,0.09,0.05,M(0xffffff),cx,y+0.02,z-0.04,14);
        else cyl(0.075,0.07,0.11+rnd()*0.09,STEEL,cx,y+0.02,z-0.02,14);}}
    col(x-w/2,x+w/2,z-d/2,z+d/2);}
-  cyl(0.075,0.075,0.5,M(0xd8322a),12.05,0,8.46,14);
-  cyl(0.03,0.03,0.1,M(0x1d1f22),12.05,0.5,8.46,10);
-  const sg=new THREE.Mesh(new THREE.PlaneGeometry(0.16,0.22),new THREE.MeshBasicMaterial({map:labelTex('소화기','#d8322a','#fff',80,110,18)}));sg.position.set(12.05,1.5,8.73);sg.rotation.y=PI;S.add(sg);
-  col(11.98,12.12,8.4,8.52);
+  cyl(0.075,0.075,0.5,M(0xd8322a),12.25,0,8.48,14);
+  cyl(0.03,0.03,0.1,M(0x1d1f22),12.25,0.5,8.48,10);
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(0.16,0.22),new THREE.MeshBasicMaterial({map:labelTex('소화기','#d8322a','#fff',80,110,18)}));sg.position.set(12.25,1.5,8.73);sg.rotation.y=PI;S.add(sg);
+  col(12.18,12.32,8.42,8.54);
   box(0.26,0.24,0.3,M(0x2f6db5),9.6,0,8.3);
   glassRun(false,EX,7.15,8.65);
   for(const x of [8.0,11.0,14.0,17.0,20.0])cyl(0.17,0.17,0.05,panelMat,x,HC-0.06,7.9,20);
