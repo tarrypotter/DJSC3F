@@ -819,14 +819,7 @@ function bigFridge(x,z,yaw){
   col(4.7,5.32,DZ-0.82,DZ);
   for(let k=0;k<3;k++){const c=grp(5.75+k*0.1,DZ-0.3,0);const p=box(0.45,0.85,0.05,M(0xe8e8e6),0,0,0,c);p.rotation.x=0.2;}
   col(5.55,6.1,DZ-0.5,DZ);
-  /* 서쪽 창가 홀 쪽: 검은 철제 캐비닛 + 빨간 카트(간식 상자) */
-  box(0.62,2.0,0.95,M(0x3c3f44),0.35,0,10.2);box(0.66,0.05,0.99,M(0x2a2c30),0.35,2.0,10.2);col(0.05,0.66,9.72,10.68);
-  {const x=1.45,z=9.65;
-   for(const a of [-1,1])for(const b of [-1,1])box(0.03,0.9,0.03,M(0xd8322a),x+a*0.3,0,z+b*0.22);
-   box(0.68,0.04,0.5,M(0xd8322a),x,0.86,z);box(0.62,0.03,0.44,M(0xc02a22),x,0.34,z);
-   box(0.5,0.22,0.34,M(0xe8e4d8),x,0.9,z);box(0.3,0.06,0.2,M(0xd0a040),x,1.12,z);
-   col(x-0.36,x+0.36,z-0.27,z+0.27);
-   INTER.push({x,z,r:1.2,label:()=>'카트 살펴보기',act:()=>toast('간식 상자와 음료가 담긴 빨간 카트예요')});}
+  /* 에어컨 앞은 비어 있음 (사진 IMG_1170: 에어컨 앞엔 테이블만) — 검은 캐비닛·빨간 카트 삭제 */
   box(0.45,0.25,0.38,M(0x2a2a2c),6.9,0,DZ-0.35);
   const ck=new THREE.Mesh(new THREE.CircleGeometry(0.22,40),new THREE.MeshBasicMaterial({map:clockTex}));ck.position.set(6.5,2.5,DZ-0.55);ck.rotation.y=PI;S.add(ck);
 }
