@@ -298,12 +298,14 @@ const _mL=MK();
   box(2.53,4.4,SZ,marbleWall,11.535,0,SZ/2); col(10.25,12.8,0,SZ+1.0); box(2.55,2.6,1.0,marbleWall,11.525,0,SZ+0.5); box(2.55,0.1,0.02,BLACK,11.525,0,SZ+1.01); box(0.02,0.1,1.0,BLACK,10.24,0,SZ+0.5);
   box(0.04,0.95,0.32,STEEL,10.25,1.05,4.55);cyl(0.06,0.06,0.04,M(0xd8202a),10.22,1.8,4.55,16).rotation.z=PI/2;cyl(0.08,0.08,0.05,M(0xd8202a),10.22,1.25,4.55,16).rotation.z=PI/2;
   box(0.03,0.12,0.18,M(0xc8202a),10.25,2.3,4.0);
+  /* 엘리베이터: 계단 바로 옆(쓰레기통 옆), 남쪽(홀 쪽)을 향함 — 영상 기준 */
   box(2.2,2.6,SZ+1.0,marbleWall,13.9,0,(SZ+1.0)/2); col(12.8,15,0,SZ+1.0);
-  box(1.5,2.25,0.06,STEEL,13.9,0,SZ+1.03);box(0.02,2.2,0.08,BLACK,13.9,0,SZ+1.05);box(1.7,0.1,0.1,STEEL,13.9,2.25,SZ+1.04);
-  box(0.1,2.35,0.1,STEEL,13.1,0,SZ+1.04);box(0.1,2.35,0.1,STEEL,14.7,0,SZ+1.04);
-  box(0.14,0.32,0.03,M(0x1b1d22),14.88,1.1,SZ+1.04);box(0.04,0.08,0.01,M(0xff5a2a),14.88,1.32,SZ+1.06);
-  box(0.25,1.0,0.06,STEEL2,12.6,0.6,SZ+1.04);
-  box(0.6,0.012,0.6,M(0xf2b51c),13.9,0,SZ+1.7);
+  {const EXX=11.55;
+  box(1.3,2.2,0.06,STEEL,EXX,0,SZ+1.03);box(0.02,2.15,0.08,BLACK,EXX,0,SZ+1.05);box(1.5,0.1,0.1,STEEL,EXX,2.2,SZ+1.04);
+  box(0.1,2.3,0.1,STEEL,EXX-0.7,0,SZ+1.04);box(0.1,2.3,0.1,STEEL,EXX+0.7,0,SZ+1.04);
+  box(0.14,0.32,0.03,M(0x1b1d22),EXX+0.98,1.1,SZ+1.04);box(0.04,0.08,0.01,M(0xff5a2a),EXX+0.98,1.32,SZ+1.06);
+  box(0.6,0.012,0.6,M(0xf2b51c),EXX+0.5,0,SZ+1.8);
+  for(const [x,t] of [[EXX-0.2,'⚠'],[EXX+0.2,'⚠']])box(0.1,0.1,0.01,M(0xd8202a),x,1.45,SZ+1.07);}
   /* restroom block with women's door, corridor end with men's door */
   wallX(15,SZ,RZ,2.6,marbleWall,null,1); col(14.95,15.3,SZ,RZ);
   box(CX-15,2.6,RZ,marbleWall,(15+CX)/2,0,RZ/2); col(15,CX,0,RZ);
@@ -337,11 +339,22 @@ function door(alongX,cx,cz,W){
   const d={L,R:Rr,lw,cx,cz,open:0,c};DOORS.push(d);DYN.push(L,Rr);return d;}
 
 box(0.42,H,0.42,WALL,GX,0,GC); col(GX-0.21,GX+0.21,GC-0.21,GC+0.21);   /* corner pillar */
-partition(true,GC,7.01,7.95); box(0.4,H,0.4,WALL,10.05,0,GC);col(9.85,10.25,GC-0.2,GC+0.2);partition(true,GC,10.25,12.1);
-door(true,8.9,GC,1.9); partition(true,GC,12.1,14.5);
-box(0.4,H,0.4,WALL,14.7,0,GC); col(14.5,14.9,GC-0.2,GC+0.2);
-partition(true,GC,14.9,17.4);
-door(false,GX,7.6,1.8);
+/* 홀 북쪽 벽(영상 기준): 카페 모서리 기둥 · 유리 + 홀 자동문(유일한 자동문) · 기둥(정수기) · 유리(검은 선반) · 흰 벽 */
+partition(true,GC,7.01,7.95); box(0.4,H,0.4,WALL,10.05,0,GC);col(9.85,10.25,GC-0.2,GC+0.2);partition(true,GC,10.25,13.6);
+door(true,8.9,GC,1.9);
+box(0.25,H,0.25,WALL,13.7,0,GC);
+box(17.4-13.8,H,0.2,WALL,(13.8+17.4)/2,0,GC); col(13.6,17.4,GC-0.12,GC+0.12); box(17.4-13.8,0.09,0.02,BLACK,(13.8+17.4)/2,0,GC+0.11);
+/* 카페 문: 수동 미닫이 (자동문 아님) */
+const cafeDoor=(()=>{const cz=7.6,W=1.8,lw=W/2;const g=grp(GX,cz,PI/2);
+  const t=glassPanel(W,H-2.4,g,false);t.position.set(0,2.4,0);
+  const L=new THREE.Group(),Rr=new THREE.Group();g.add(L,Rr);
+  glassPanel(lw+0.03,2.4,L,true);glassPanel(lw+0.03,2.4,Rr,true);
+  L.position.set(-lw/2,0,0.045);Rr.position.set(lw/2,0,-0.045);
+  box(0.03,0.7,0.05,STEEL2,lw/2-0.07,0.75,0.05,L);box(0.03,0.7,0.05,STEEL2,lw/2-0.07,0.75,-0.05,L);
+  const c=col(GX-0.08,GX+0.08,cz-W/2,cz+W/2);DYN.push(L,Rr);
+  const d={L,lw,open:0,t:0,c};
+  INTER.push({x:GX,z:cz,r:1.6,label:()=>d.t?'카페 문 닫기':'카페 문 열기',act:()=>{d.t=d.t?0:1;}});
+  return d;})();
 for(const [x,z,r] of [[GX-0.8,7.6,PI/2],[GX+0.85,7.6,PI/2],[8.9,GC+0.8,0]])box(1.2,0.012,0.75,M(0x3a3634),x,0,z).rotation.y=r;
 
 /* lights */
@@ -459,14 +472,16 @@ const _mB=MK();
 /* ---------- HALL: 접이식 테이블 3줄, 줄마다 2개씩 두 묶음 (가운데 통로) ----------
    출입문(x≈8.9) 앞과 주방 앞은 비워 둠. 아래 z 는 shiftZ 전 좌표(화면 좌표 = z + 2) */
 {
-  const T=1.83, D=0.76, rows=[9.4,11.9,14.4];
-  const groups=[[0.7,0.7+2*T,rows[0]],[5.2,5.2+2*T,rows[0]],
-                [0.7,0.7+2*T,rows[1]],[5.2,5.2+2*T,rows[1]],
-                [3.3,3.3+2*T,rows[2]],[7.6,7.6+2*T,rows[2]]];
+  /* 영상 기준: 서쪽 창가에서 동쪽으로 길게 뻗은 3줄, 줄마다 중간이 끊겨 있음. 출입문 앞은 비어 있음 */
+  const T=1.83, D=0.76, rows=[9.8,12.4,15.0];
+  const seg=(x0,n,z)=>[x0,x0+n*T,z];
+  const groups=[seg(1.0,2,rows[0]),seg(5.6,1,rows[0]),
+                seg(1.0,2,rows[1]),seg(5.6,3,rows[1]),
+                seg(3.6,2,rows[2]),seg(8.2,2,rows[2])];
   const tops=[],legs=[],chairs=[];
   for(const [x0,x1,zc] of groups){
     const z0=zc-D/2,z1=zc+D/2;
-    for(let k=0;k<2;k++){const tx=x0+T*(k+.5);tops.push([tx,zc,T-0.012,D]);for(const lx of [-1,1])for(const lz of [-1,1])legs.push([tx+lx*(T/2-0.08),zc+lz*(D/2-0.08)]);
+    for(let k=0,nT=Math.round((x1-x0)/T);k<nT;k++){const tx=x0+T*(k+.5);tops.push([tx,zc,T-0.012,D]);for(const lx of [-1,1])for(const lz of [-1,1])legs.push([tx+lx*(T/2-0.08),zc+lz*(D/2-0.08)]);
       for(const dx of [-0.6,0,0.6]){
         if(rnd()<0.9)chairs.push([tx+dx+(rnd()-.5)*0.08,z0-0.42-rnd()*0.05,PI+(rnd()-.5)*0.2]);
         if(rnd()<0.9)chairs.push([tx+dx+(rnd()-.5)*0.08,z1+0.42+rnd()*0.05,(rnd()-.5)*0.2]);}}
@@ -639,7 +654,7 @@ function updateAct(){cur=pickAction();const l=cur?(cur.it.label(cur.arg)):'';if(
 function collide(){const r=0.27;for(let it=0;it<3;it++)for(const c of COL){if(!c.on)continue;const nx=Math.max(c.x0,Math.min(pl.x,c.x1)),nz=Math.max(c.z0,Math.min(pl.z,c.z1));const dx=pl.x-nx,dz=pl.z-nz,d2=dx*dx+dz*dz;
   if(d2<r*r){if(d2>1e-9){const d=Math.sqrt(d2);pl.x=nx+dx/d*r;pl.z=nz+dz/d*r;}else{const l=pl.x-c.x0,rr=c.x1-pl.x,b=pl.z-c.z0,t=c.z1-pl.z,m=Math.min(l,rr,b,t);if(m===l)pl.x=c.x0-r;else if(m===rr)pl.x=c.x1+r;else if(m===b)pl.z=c.z0-r;else pl.z=c.z1+r;}}}}
 function floorH(x,z){if(z<3.8+SH&&z>SH){const n=Math.min(9,Math.floor((3.8+SH-z)/0.3)+1)*0.17;if(x>6.9&&x<8.44)return n;if(x>8.5&&x<10.22)return -n;}return 0;}
-function zoneOf(x,z){if(x>6.9&&x<10.22&&z<3.8+SH)return['계단',x<8.45?'위층으로 올라가는 계단':'아래층으로 내려가는 계단'];if(x>6.85&&z<GC-0.05)return x<15?['로비','계단 · 엘리베이터 · 자동문']:['복도','여자화장실 · 끝에 남자화장실'];if(x<6.8&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(x>15.4)return['주방','냉장고와 선풍기를 조작해 보세요'];return['식당 홀','빈 자리에 앉아 보세요'];}
+function zoneOf(x,z){if(x>6.9&&x<10.22&&z<3.8+SH)return['계단',x<8.45?'위층으로 올라가는 계단':'아래층으로 내려가는 계단'];if(x>6.85&&z<GC-0.05)return x<15?['로비','계단 · 엘리베이터 · 카페 문']:['복도','여자화장실 · 끝에 남자화장실'];if(x<6.8&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(x>15.4)return['주방','냉장고와 선풍기를 조작해 보세요'];return['식당 홀','빈 자리에 앉아 보세요'];}
 
 /* ---------- minimap ---------- */
 const mapC=$('map'),mg=mapC.getContext('2d'),MW=300,MH=279;
@@ -651,11 +666,11 @@ const mapBase=document.createElement('canvas');mapBase.width=MW;mapBase.height=M
   rect(0,6.8,0,8.75,'rgba(217,163,95,.28)');rect(15.4,19.575,8.75,20.05,'rgba(230,180,190,.2)');
   for(const t of TABLES)rect(t.x0-0.1,t.x1+0.1,t.z0-0.1,t.z1+0.1,'rgba(240,238,232,.75)');
   rect(2.25,4.6,0.05,0.65,'#9aa0a6');rect(1.6,4.85,2.3,2.98,'#d9a35f');rect(4.85,6.7,2.55,3.55,'#d9a35f');rect(0.55,1.6,2.3,2.98,'#f0ece4');rect(4.85,5.55,0.55,2.55,'#d9a35f');rect(0.29,0.95,0.85,2.25,'#d9a35f');rect(5.85,6.75,3.73,5.77,'#f0ece4');
-  rect(18.76,19.575,9.4,16.35,'#c9ced3');rect(18.7,19.54,16.64,17.96,'#e2e6ea');rect(13.1,14.7,5.6,5.8,'#c9ced3');rect(19.2,20.2,6.85,7.0,'#d6402b');rect(21.45,21.6,7.4,8.4,'#2f6db5');
+  rect(18.76,19.575,9.4,16.35,'#c9ced3');rect(18.7,19.54,16.64,17.96,'#e2e6ea');rect(10.85,12.25,5.6,5.8,'#c9ced3');rect(19.2,20.2,6.85,7.0,'#d6402b');rect(21.45,21.6,7.4,8.4,'#2f6db5');
   g.fillStyle='#9fd6ff';g.fillRect(mx(0)-2,my(0),3,my(20.05)-my(0));g.fillRect(mx(0),my(20.05)-1,mx(19.575)-mx(0),3);
-  g.fillStyle='#2fbf7a';g.fillRect(mx(6.8),my(8.75)-1,mx(17.4)-mx(6.8),3);
-  g.fillStyle='#7fd0ff';g.fillRect(mx(6.8)-3,my(6.7),6,my(8.5)-my(6.7));g.fillRect(mx(7.95),my(8.75)-3,mx(9.85)-mx(7.95),6);
-  g.font="700 14px 'Gothic A1',sans-serif";g.fillStyle='rgba(255,255,255,.92)';g.fillText('카페',mx(2.6),my(4.4));g.fillText('홀',mx(12.2),my(13.2));g.fillText('주방',mx(16.6),my(14.4));g.fillText('로비',mx(10.6),my(7.6));g.fillText('화장실',mx(16.4),my(4.8));}
+  g.fillStyle='#2fbf7a';g.fillRect(mx(6.8),my(8.75)-1,mx(13.6)-mx(6.8),3);g.fillStyle='#e8e4da';g.fillRect(mx(13.6),my(8.75)-1,mx(19.575)-mx(13.6),3);
+  g.fillStyle='#c9b48a';g.fillRect(mx(6.8)-3,my(6.7),6,my(8.5)-my(6.7));g.fillStyle='#7fd0ff';g.fillRect(mx(7.95),my(8.75)-3,mx(9.85)-mx(7.95),6);
+  g.font="700 14px 'Gothic A1',sans-serif";g.fillStyle='rgba(255,255,255,.92)';g.fillText('카페',mx(2.6),my(4.4));g.fillText('홀',mx(12.2),my(13.2));g.fillText('주방',mx(16.6),my(14.4));g.fillText('로비',mx(10.6),my(7.6));g.fillText('화장실',mx(16.4),my(4.8));g.font="700 11px 'Gothic A1',sans-serif";g.fillText('엘베',mx(10.9),my(5.4));g.fillText('자동문',mx(7.6),my(10.0));}
 function drawMap(){mg.clearRect(0,0,MW,MH);mg.drawImage(mapBase,0,0);const px=mx(pl.x),py=my(pl.z),fx=-Math.sin(pl.yaw),fz=-Math.cos(pl.yaw);
   mg.save();mg.translate(px,py);mg.rotate(Math.atan2(fz,fx));mg.fillStyle='rgba(255,207,46,.22)';mg.beginPath();mg.moveTo(0,0);mg.arc(0,0,34,-0.6,0.6);mg.fill();mg.fillStyle='#ffcf2e';mg.beginPath();mg.moveTo(10,0);mg.lineTo(-6,-6);mg.lineTo(-3,0);mg.lineTo(-6,6);mg.fill();mg.restore();}
 
@@ -691,6 +706,7 @@ function update(dt,t){
   const eye=pl.sit?pl.sit.eye:1.6+floorH(pl.x,pl.z);
   pl.y+=(eye-pl.y)*Math.min(1,dt*8);
   cam.position.set(pl.x,pl.y+(pl.sit?0:Math.sin(pl.bob)*0.022),pl.z);cam.rotation.set(pl.pitch,pl.yaw,0);
+  cafeDoor.open+=(cafeDoor.t-cafeDoor.open)*Math.min(1,dt*3);cafeDoor.L.position.x=-cafeDoor.lw/2+cafeDoor.open*cafeDoor.lw*0.95;cafeDoor.c.on=cafeDoor.open<0.7;
   for(const d of DOORS){const near=Math.hypot(pl.x-d.cx,pl.z-d.cz)<2.3;d.open+=((near?1:0)-d.open)*Math.min(1,dt*3.5);d.L.position.x=-d.lw/2-d.open*d.lw*0.92;d.R.position.x=d.lw/2+d.open*d.lw*0.92;d.c.on=d.open<0.75;}
   for(const f of FANS){f.s+=((f.on?1:0)-f.s)*Math.min(1,dt*1.2);f.bl.rotation.z-=f.s*dt*16;}
   if(FRIDGE){FRIDGE.open+=(FRIDGE.t-FRIDGE.open)*Math.min(1,dt*4);for(const d of FRIDGE.doors)d.pv.rotation.y=-d.s*FRIDGE.open*1.75;}
