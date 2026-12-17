@@ -761,9 +761,10 @@ function bigFridge(x,z,yaw){
    자동문 앞(복도로 나가는 길)과 주방 앞 통로는 비어 있음 */
 {
   const T=1.83, D=0.76;
-  const groups=[[1.25,2,10.35],[5.85,2,10.35],
-                [1.25,2,12.6],[5.85,2,12.6],[10.2,1,12.6],
-                [2.6,2,14.85],[7.2,2,14.85]];
+  /* 첫 줄을 유리벽·자동문에서 1.6m 이상 띄움 (대표님 지적: 문과 테이블이 너무 붙어 있음) */
+  const groups=[[1.25,2,11.15],[5.85,2,11.15],
+                [1.25,2,13.4],[5.85,2,13.4],[10.2,1,13.4],
+                [2.6,2,15.65],[7.2,2,15.65]];
   const tops=[],legs=[],chairs=[];
   for(const [x0,n,zc] of groups){
     const x1=x0+n*T, z0=zc-D/2, z1=zc+D/2;
@@ -939,7 +940,7 @@ for(const o of DYN)o.traverse(c=>c.matrixAutoUpdate=true);
 cam.traverse(c=>c.matrixAutoUpdate=true);
 
 /* ---------- player & controls ---------- */
-const pl={x:8.6,z:13.45,yaw:-0.22,pitch:-0.05,y:1.6,sit:null,bob:0};
+const pl={x:8.6,z:14.5,yaw:-0.22,pitch:-0.05,y:1.6,sit:null,bob:0};
 const keys={};let joy=null,look=null,started=false;
 addEventListener('keydown',e=>{
   if(e.code==='Escape'){if(typeof closeKiosk==='function')closeKiosk();return;}
@@ -1024,7 +1025,7 @@ $('bLight').onclick=()=>{lightsOn=!lightsOn;applyLights();toast(lightsOn?'조명
 let blindsDown=true;
 function applyBlinds(){$('bBlind').setAttribute('aria-pressed',blindsDown);BL.target=blindsDown?1.4:0.18;}
 $('bBlind').onclick=()=>{blindsDown=!blindsDown;applyBlinds();toast(blindsDown?'블라인드를 내렸어요':'블라인드를 올렸어요');};
-const WARPS=[['카페 카운터 앞',3.9,4.3,0],['식당 홀',7.4,13.5,0],['자동문 앞 (복도로)',8.85,10.2,0],['주방 (냉장고 앞)',19.4,13.6,-PI/2],['복도 (유리벽)',12.4,7.85,-PI/2],['계단실',9.0,6.78,1.2]];
+const WARPS=[['카페 카운터 앞',3.9,4.3,0],['식당 홀',7.4,14.5,0],['자동문 앞 (복도로)',8.85,10.2,0],['주방 (냉장고 앞)',19.4,13.6,-PI/2],['복도 (유리벽)',12.4,7.85,-PI/2],['계단실',9.0,6.78,1.2]];
 $('warp').innerHTML=WARPS.map((w,i)=>`<button data-i="${i}">${w[0]}</button>`).join('');
 $('warp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=WARPS[+b.dataset.i];pl.sit=null;pl.x=w[1];pl.z=w[2];pl.yaw=w[3];pl.pitch=-0.05;toggleWarp(false);});
 function toggleWarp(on){$('warp').classList.toggle('on',on);$('bWarp').setAttribute('aria-expanded',on);}
