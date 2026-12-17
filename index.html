@@ -586,8 +586,9 @@ const sleeveMat=new THREE.MeshLambertMaterial({map:sleeveTex,side:THREE.DoubleSi
 function icedCup(){                  /* 아이스 전용: 투명 컵·음료·얼음·돔뚜껑·검은 빨대·크라프트 홀더 */
   const g=new THREE.Group();
   const body=new THREE.Mesh(new THREE.CylinderGeometry(0.047,0.034,0.155,20,1,true),CUPGLASS);body.position.y=0.0775;g.add(body);
-  const dr=new THREE.Mesh(new THREE.CylinderGeometry(0.0415,0.0305,0.128,18),new THREE.MeshLambertMaterial({color:0xb0741f}));dr.position.y=0.067;g.add(dr);
-  for(let k=0;k<6;k++){const s=0.015+rnd()*0.008;const b=new THREE.Mesh(BG,CUPICE);b.scale.set(s*1.5,s,s*1.2);b.position.set((rnd()-.5)*0.05,0.085+rnd()*0.035,(rnd()-.5)*0.05);b.rotation.set(rnd()*3,rnd()*3,rnd()*3);g.add(b);}
+  const dr=new THREE.Mesh(new THREE.CylinderGeometry(0.0375,0.0275,0.118,18),new THREE.MeshLambertMaterial({color:0x8d4c10,transparent:true,opacity:.95}));dr.position.y=0.062;g.add(dr);
+  const sf=new THREE.Mesh(new THREE.CircleGeometry(0.0375,18),new THREE.MeshLambertMaterial({color:0xa9641c}));sf.rotation.x=-PI/2;sf.position.y=0.1215;g.add(sf);
+  for(let k=0;k<4;k++){const s=0.012+rnd()*0.006;const b=new THREE.Mesh(BG,CUPICE);b.scale.set(s*1.6,s*0.85,s*1.3);b.position.set((rnd()-.5)*0.042,0.126+rnd()*0.012,(rnd()-.5)*0.042);b.rotation.set(rnd()*3,rnd()*3,rnd()*3);g.add(b);}
   const sl=new THREE.Mesh(new THREE.CylinderGeometry(0.0485,0.0465,0.064,20,1,true),sleeveMat);sl.position.y=0.042;g.add(sl);
   const rim=new THREE.Mesh(new THREE.CylinderGeometry(0.0505,0.0505,0.013,22,1,true),CUPGLASS);rim.position.y=0.157;g.add(rim);
   const dome=new THREE.Mesh(new THREE.SphereGeometry(0.0505,20,10,0,Math.PI*2,0,Math.PI/2),CUPGLASS);dome.position.y=0.162;g.add(dome);
@@ -981,7 +982,7 @@ function updateAct(){cur=pickAction();const l=cur?(cur.it.label(cur.arg)):'';if(
 function collide(){const r=0.27;for(let it=0;it<3;it++)for(const c of COL){if(!c.on)continue;const nx=Math.max(c.x0,Math.min(pl.x,c.x1)),nz=Math.max(c.z0,Math.min(pl.z,c.z1));const dx=pl.x-nx,dz=pl.z-nz,d2=dx*dx+dz*dz;
   if(d2<r*r){if(d2>1e-9){const d=Math.sqrt(d2);pl.x=nx+dx/d*r;pl.z=nz+dz/d*r;}else{const l=pl.x-c.x0,rr=c.x1-pl.x,b=pl.z-c.z0,t=c.z1-pl.z,m=Math.min(l,rr,b,t);if(m===l)pl.x=c.x0-r;else if(m===rr)pl.x=c.x1+r;else if(m===b)pl.z=c.z0-r;else pl.z=c.z1+r;}}}}
 function floorH(x,z){return 0;}
-function zoneOf(x,z){if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실 · 비상구'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x<GX&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
+function zoneOf(x,z){if(x<GX&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실 · 비상구'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
 
 /* ---------- minimap ---------- */
 const mapC=$('map'),mg=mapC.getContext('2d'),MW=300,MH=279;
