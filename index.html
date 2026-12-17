@@ -573,14 +573,7 @@ const cafeDoor=(()=>{
   cyl(0.075,0.075,0.5,M(0xd8322a),10.86,0,9.10,14);
   cyl(0.03,0.03,0.1,M(0x1d1f22),10.86,0.5,9.10,10);
   col(10.79,10.93,9.03,9.17);
-  /* 5단 검은 메탈 선반 */
-  {const x=11.3,z=8.44,w=1.15,d=0.42;
-   for(const a of [-1,1])for(const b of [-1,1])box(0.035,1.85,0.035,M(0x1d1d1f),x+a*(w/2-0.02),0,z+b*(d/2-0.02));
-   for(const y of [0.12,0.55,0.98,1.4,1.83]){box(w,0.022,d,M(0x26262a),x,y,z);
-     if(y<1.8)for(let k=0;k<5;k++){const cx=x-0.42+k*0.21;
-       if(y>1.2)cyl(0.09,0.09,0.05,M(0xffffff),cx,y+0.02,z-0.04,14);
-       else cyl(0.075,0.07,0.11+rnd()*0.09,STEEL,cx,y+0.02,z-0.02,14);}}
-   col(x-w/2,x+w/2,z-d/2,z+d/2);}
+  /* 복도 검은 선반은 사진(IMG_1159)에 없어서 삭제 (대표님 #31090) */
   const sg=new THREE.Mesh(new THREE.PlaneGeometry(0.16,0.22),new THREE.MeshBasicMaterial({map:labelTex('소화기','#d8322a','#fff',80,110,18)}));sg.position.set(10.86,1.5,8.74);sg.rotation.y=PI;S.add(sg);
   box(0.26,0.24,0.3,M(0x2f6db5),9.6,0,8.3);
   glassRun(false,EX,7.15,8.65);
