@@ -1322,6 +1322,11 @@ requestAnimationFrame(loop);
 window.__sim={pl,cup,keys,update,cam,S,R,KS,KV,openKiosk,closeKiosk,TABLET,start:()=>$('go').click(),
   view:(x,y,z,yaw,pitch,fov)=>{CAMOV={x,y,z,yaw,pitch,fov:fov||70};},clearView:()=>{CAMOV=null;} };
 
+/* 개발용: #view=x,y,z,yaw,pitch,fov 로 열면 그 시점으로 바로 시작 (검증 캡처용) */
+{const m=/view=([-\d.]+),([-\d.]+),([-\d.]+),([-\d.]+),([-\d.]+),([-\d.]+)/.exec(location.hash||'');
+ if(m){CAMOV={x:+m[1],y:+m[2],z:+m[3],yaw:+m[4],pitch:+m[5],fov:+m[6]};
+   $('go').onclick();$('intro').style.display='none';
+   setTimeout(()=>{cam.position.set(CAMOV.x,CAMOV.y,CAMOV.z);cam.rotation.set(CAMOV.pitch,CAMOV.yaw,0);cam.fov=CAMOV.fov;cam.updateProjectionMatrix();R.render(S,cam);},60);}}
 $('load').textContent='준비 완료';
 $('go').disabled=false;
 $('go').onclick=()=>{started=true;$('intro').style.display='none';$('hud').classList.add('on');};
