@@ -519,6 +519,9 @@ const cafeDoor=(()=>{
   for(let i=0;i<9;i++){const x=10.35-0.31*i;box(0.31,0.17,1.62,M(0xc2c0bb),x,1.53+0.17*i,zc-1.62);}
   box(0.78,1.53,1.62,M(0xc2c0bb),10.85,0,zc-1.62);
   col(7.55,11.25,4.4,6.2); col(7.55,11.25,3.6,4.5);
+  {const Lr=Math.hypot(2.79,1.53),an=Math.atan2(1.53,2.79);
+   const s1=box(Lr,0.18,0.16,M(0xcfccc6),9.15,0,zc+0.73);s1.rotation.z=an;const s2=box(Lr,0.18,0.16,M(0xcfccc6),9.15,1.53,zc-0.73-1.62+1.62);s2.rotation.z=-an;s2.position.y=1.62;
+   const u1=box(0.18,0.2,1.62,M(0xcfccc6),7.62,0,zc);const u2=box(0.18,0.2,1.62,M(0xcfccc6),10.5,1.53,zc-1.62+0.0);}
   const sl=Math.atan2(1.53,2.79), Lr=Math.hypot(2.79,1.53);
   const hr=box(0.05,0.05,Lr,STEEL,9.15,0,zc+0.79);hr.rotation.z=-sl;hr.rotation.y=PI/2;hr.position.y=1.72;
   for(let i=1;i<9;i+=2)cyl(0.018,0.018,0.95,STEEL,7.75+0.31*i,0.17*(i+1),zc+0.79,8);
@@ -528,7 +531,7 @@ const cafeDoor=(()=>{
   for(let i=1;i<9;i+=2)cyl(0.018,0.018,0.95,STEEL,10.35-0.31*i,1.53+0.17*i,zc-1.62+0.79,8);
   box(0.34,0.3,0.34,M(0xe8c11c),10.9,1.53,zc-0.4);
   box(0.4,0.3,0.35,M(0xc8a06a),10.3,1.53,zc-1.2);
-  for(const [x,c] of [[9.55,0x3a3d42],[10.15,0x33363b]]){box(0.42,0.62,0.42,M(c),x,0,6.6);box(0.44,0.1,0.44,M(0xa8d94f),x,0.62,6.6);}
+  for(const [x,c] of [[9.55,0x3a3d42],[10.15,0x33363b]]){box(0.42,0.62,0.42,M(c),x,0,6.6);box(0.4,0.02,0.4,M(0x8fae4a),x,0.6,6.6);box(0.44,0.05,0.44,M(0x2c2f34),x,0.62,6.6);}
   col(9.3,10.4,6.35,6.85);
   box(0.4,0.5,0.4,M(0x2f6db5),11.0,0,4.55);
   for(let k=0;k<4;k++){const p=cyl(0.015,0.015,1.1,M([0x48a868,0x2f6db5,0xd6402b,0xe8c11c][k]),10.98+k*0.05,0.4,4.45+k*0.07,6);p.rotation.x=0.18;}
