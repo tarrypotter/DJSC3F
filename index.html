@@ -514,10 +514,10 @@ const cafeDoor=(()=>{
 /* ---- 계단실: 동쪽으로 오르는 계단 + 꺾인 위층 ---- */
 {
   const zc=5.35;
-  for(let i=0;i<9;i++){const x=7.75+0.31*i,h=0.17*(i+1);box(0.31,h,1.62,graniteMat,x,0,zc);box(0.33,0.03,1.62,M(0x9ea2a6),x,h-0.03,zc);}
-  box(0.78,1.53,1.62,graniteMat,10.85,0,zc);
-  for(let i=0;i<9;i++){const x=10.35-0.31*i;box(0.31,0.17,1.62,graniteMat,x,1.53+0.17*i,zc-1.62);}
-  box(0.78,1.53,1.62,graniteMat,10.85,0,zc-1.62);
+  for(let i=0;i<9;i++){const x=7.75+0.31*i,h=0.17*(i+1);box(0.31,h,1.62,M(0xc2c0bb),x,0,zc);box(0.33,0.03,1.62,M(0x9b9994),x,h-0.03,zc);}
+  box(0.78,1.53,1.62,M(0xc2c0bb),10.85,0,zc);
+  for(let i=0;i<9;i++){const x=10.35-0.31*i;box(0.31,0.17,1.62,M(0xc2c0bb),x,1.53+0.17*i,zc-1.62);}
+  box(0.78,1.53,1.62,M(0xc2c0bb),10.85,0,zc-1.62);
   col(7.55,11.25,4.4,6.2); col(7.55,11.25,3.6,4.5);
   const sl=Math.atan2(1.53,2.79), Lr=Math.hypot(2.79,1.53);
   const hr=box(0.05,0.05,Lr,STEEL,9.15,0,zc+0.79);hr.rotation.z=-sl;hr.rotation.y=PI/2;hr.position.y=1.72;
@@ -580,13 +580,13 @@ const sleeveTex=ctex(512,256,(g)=>{g.fillStyle='#c29a6b';g.fillRect(0,0,512,256)
   g.fillStyle='#3a2614';g.font="700 21px 'Gothic A1',sans-serif";g.fillText('음료가 매우 뜨거우니 주의하세요',214,74);
   g.font="700 15px 'Gothic A1',sans-serif";g.fillText('Careful, this beverage is very HOT!',214,98);
   g.font="800 30px 'Gothic A1',sans-serif";g.fillStyle='#4a3018';g.fillText('자성교회 카페',214,140);});
-const CUPGLASS=new THREE.MeshLambertMaterial({color:0xe6f3f8,transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide});
+const CUPGLASS=new THREE.MeshLambertMaterial({color:0xdceef6,transparent:true,opacity:.2,depthWrite:false,side:THREE.DoubleSide});
 const CUPICE=new THREE.MeshLambertMaterial({color:0xf2fbff,transparent:true,opacity:.55,depthWrite:false});
 const sleeveMat=new THREE.MeshLambertMaterial({map:sleeveTex,side:THREE.DoubleSide});
 function icedCup(){                  /* 아이스 전용: 투명 컵·음료·얼음·돔뚜껑·검은 빨대·크라프트 홀더 */
   const g=new THREE.Group();
   const body=new THREE.Mesh(new THREE.CylinderGeometry(0.047,0.034,0.155,20,1,true),CUPGLASS);body.position.y=0.0775;g.add(body);
-  const dr=new THREE.Mesh(new THREE.CylinderGeometry(0.0415,0.0305,0.108,18),new THREE.MeshLambertMaterial({color:0xbf7626,transparent:true,opacity:.92}));dr.position.y=0.057;g.add(dr);
+  const dr=new THREE.Mesh(new THREE.CylinderGeometry(0.0415,0.0305,0.128,18),new THREE.MeshLambertMaterial({color:0xb0741f}));dr.position.y=0.067;g.add(dr);
   for(let k=0;k<6;k++){const s=0.015+rnd()*0.008;const b=new THREE.Mesh(BG,CUPICE);b.scale.set(s*1.5,s,s*1.2);b.position.set((rnd()-.5)*0.05,0.085+rnd()*0.035,(rnd()-.5)*0.05);b.rotation.set(rnd()*3,rnd()*3,rnd()*3);g.add(b);}
   const sl=new THREE.Mesh(new THREE.CylinderGeometry(0.0485,0.0465,0.064,20,1,true),sleeveMat);sl.position.y=0.042;g.add(sl);
   const rim=new THREE.Mesh(new THREE.CylinderGeometry(0.0505,0.0505,0.013,22,1,true),CUPGLASS);rim.position.y=0.157;g.add(rim);
