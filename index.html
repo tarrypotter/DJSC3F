@@ -917,7 +917,7 @@ function updateAct(){cur=pickAction();const l=cur?(cur.it.label(cur.arg)):'';if(
 function collide(){const r=0.27;for(let it=0;it<3;it++)for(const c of COL){if(!c.on)continue;const nx=Math.max(c.x0,Math.min(pl.x,c.x1)),nz=Math.max(c.z0,Math.min(pl.z,c.z1));const dx=pl.x-nx,dz=pl.z-nz,d2=dx*dx+dz*dz;
   if(d2<r*r){if(d2>1e-9){const d=Math.sqrt(d2);pl.x=nx+dx/d*r;pl.z=nz+dz/d*r;}else{const l=pl.x-c.x0,rr=c.x1-pl.x,b=pl.z-c.z0,t=c.z1-pl.z,m=Math.min(l,rr,b,t);if(m===l)pl.x=c.x0-r;else if(m===rr)pl.x=c.x1+r;else if(m===b)pl.z=c.z0-r;else pl.z=c.z1+r;}}}}
 function floorH(x,z){return 0;}
-function zoneOf(x,z){if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실 · 비상구'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x<GX)return['카페','카운터에서 커피를 주문해 보세요'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
+function zoneOf(x,z){if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실 · 비상구'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x<GX&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
 
 /* ---------- minimap ---------- */
 const mapC=$('map'),mg=mapC.getContext('2d'),MW=300,MH=279;
@@ -1205,7 +1205,7 @@ function startBarista(order){
 }
 
 /* ---------- loop ---------- */
-let last=performance.now(),zoneName='';
+let last=performance.now(),zoneName='',CAMOV=null;
 function update(dt,t){
   let ix=0,iy=0,run=keys.ShiftLeft||keys.ShiftRight;
   if(keys.KeyW||keys.ArrowUp)iy+=1;if(keys.KeyS||keys.ArrowDown)iy-=1;if(keys.KeyD)ix+=1;if(keys.KeyA)ix-=1;
@@ -1221,7 +1221,8 @@ function update(dt,t){
   if(!started){pl.yaw+=dt*0.06;}
   if(FLY.on)stepFly(dt);
   else{const eye=pl.sit?pl.sit.eye:1.6+floorH(pl.x,pl.z);pl.y+=(eye-pl.y)*Math.min(1,dt*8);}
-  cam.position.set(pl.x,pl.y+((pl.sit||FLY.on)?0:Math.sin(pl.bob)*0.022),pl.z);cam.rotation.set(pl.pitch,pl.yaw,0);
+  if(CAMOV){cam.position.set(CAMOV.x,CAMOV.y,CAMOV.z);cam.rotation.set(CAMOV.pitch,CAMOV.yaw,0);if(cam.fov!==CAMOV.fov){cam.fov=CAMOV.fov;cam.updateProjectionMatrix();}}
+  else{cam.position.set(pl.x,pl.y+((pl.sit||FLY.on)?0:Math.sin(pl.bob)*0.022),pl.z);cam.rotation.set(pl.pitch,pl.yaw,0);}
   cafeDoor.open+=(cafeDoor.t-cafeDoor.open)*Math.min(1,dt*3);cafeDoor.L.rotation.y=-cafeDoor.open*PI*0.52;cafeDoor.c.on=cafeDoor.open<0.7;
   for(const d of DOORS){const near=Math.hypot(pl.x-d.cx,pl.z-d.cz)<2.3;d.open+=((near?1:0)-d.open)*Math.min(1,dt*3.5);d.L.position.x=-d.lw/2-d.open*d.lw*0.92;d.R.position.x=d.lw/2+d.open*d.lw*0.92;d.c.on=d.open<0.75;}
   for(const f of FANS){f.s+=((f.on?1:0)-f.s)*Math.min(1,dt*1.2);f.bl.rotation.z-=f.s*dt*16;}
@@ -1252,7 +1253,8 @@ function update(dt,t){
 }
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt,now/1000);if(KV.state!=='shown')R.render(S,cam);}
 requestAnimationFrame(loop);
-window.__sim={pl,cup,keys,update,cam,S,R,KS,KV,openKiosk,closeKiosk,TABLET,start:()=>$('go').click()};
+window.__sim={pl,cup,keys,update,cam,S,R,KS,KV,openKiosk,closeKiosk,TABLET,start:()=>$('go').click(),
+  view:(x,y,z,yaw,pitch,fov)=>{CAMOV={x,y,z,yaw,pitch,fov:fov||70};},clearView:()=>{CAMOV=null;} };
 
 $('load').textContent='준비 완료';
 $('go').disabled=false;
