@@ -521,26 +521,26 @@ const doorA=autoDoor(false,GX,7.15,1.9);
    box(X1-X0+0.3,HC,0.15,TL,(X0+X1)/2,0,ZS+0.075);col(X0,X1,ZS,ZS+0.15);               /* 남벽 */
    {const lp=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.5),panelMat);lp.rotation.x=PI/2;lp.position.set(X0+1.4,HC-0.01,6.8);S.add(lp);
     const l2=lp.clone();l2.position.set(X0+1.4,HC-0.01,4.6);S.add(l2);}
-   /* 세면대 1개 + 거울: 문 열었을 때 보이는 끝쪽 벽(동벽), 큰 볼일 칸을 바라보는 북쪽 자리 (대표님 #34802·#34918·#34919) */
-   {const sz=4.3;box(0.55,0.08,0.8,M(0xe9e6e0),X1-0.28,0.8,sz);box(0.04,0.8,0.8,PM,X1-0.54,0,sz);
-    cyl(0.17,0.13,0.06,WH,X1-0.3,0.84,sz,20);box(0.04,0.18,0.04,STEEL,X1-0.07,0.88,sz);box(0.14,0.03,0.03,STEEL,X1-0.13,1.04,sz);
-    const mr=new THREE.Mesh(new THREE.PlaneGeometry(0.7,0.8),M(0xcfd9de));mr.position.set(X1-0.006,1.55,sz);mr.rotation.y=-PI/2;S.add(mr);
-    col(X1-0.57,X1,sz-0.42,sz+0.42);}
+   /* 대표님 최신 배치도 (사진 IMG_1229) 기준 */
+   /* 세면대: 들어가서 오른쪽 벽(남벽)의 끝(창문 쪽) */
+   {const sx=X1-0.55;box(0.9,0.08,0.55,M(0xe9e6e0),sx,0.8,ZS-0.28);box(0.9,0.8,0.04,PM,sx,0,ZS-0.54);
+    cyl(0.17,0.13,0.06,WH,sx,0.84,ZS-0.3,20);box(0.04,0.18,0.04,STEEL,sx,0.88,ZS-0.07);box(0.03,0.03,0.14,STEEL,sx,1.04,ZS-0.13);
+    box(0.8,0.9,0.01,M(0xcfd9de),sx,1.12,ZS-0.006);col(sx-0.47,sx+0.47,ZS-0.57,ZS);}
    /* 정면 끝벽(동벽) 가운데 창문 */
-   {const wz=(ZN+ZS)/2;box(0.1,0.08,1.8,M(0x2a2c30),X1-0.02,1.4,wz);box(0.1,0.08,1.8,M(0x2a2c30),X1-0.02,2.3,wz);
+   {const wz=6.0;box(0.1,0.08,1.8,M(0x2a2c30),X1-0.02,1.4,wz);box(0.1,0.08,1.8,M(0x2a2c30),X1-0.02,2.3,wz);
     for(const dz of [-0.88,0,0.88])box(0.1,0.9,0.06,M(0x2a2c30),X1-0.02,1.44,wz+dz);
     const g=new THREE.Mesh(new THREE.PlaneGeometry(1.7,0.85),new THREE.MeshBasicMaterial({color:0xcfe3ee}));g.position.set(X1-0.035,1.86,wz);g.rotation.y=-PI/2;S.add(g);}
    /* 소변기 2개 (문 있는 서벽을 따라 왼쪽=북쪽으로, 동쪽을 봄) */
    for(const z of [6.15,5.45]){box(0.32,0.62,0.36,WH,X0+0.16,0.45,z);box(0.05,0.4,0.28,M(0xe6e6e6),X0+0.33,0.55,z);cyl(0.02,0.02,0.3,STEEL,X0+0.06,1.07,z,8);}
    box(0.45,0.75,0.03,PM,X0+0.23,0.5,5.8);col(X0,X0+0.36,5.1,6.5);
-   /* 큰 볼일 칸 (북서 모서리): 세면대가 바라보는 쪽(남쪽 면)에 칸 문, 들어가면 왼쪽(서쪽)에 대변기 (대표님 #34797) */
-   {const SX1=X0+1.5,SZ1=4.95,DA=X0+0.62,DB=X0+1.42;
-    box(0.03,1.95,SZ1-ZN,PM,SX1,0.1,(ZN+SZ1)/2);                                        /* 동쪽 칸막이 */
-    box(DA-X0,1.95,0.03,PM,(X0+DA)/2,0.1,SZ1);box(SX1-DB,1.95,0.03,PM,(DB+SX1)/2,0.1,SZ1);   /* 남쪽 칸막이 + 문 자리 */
-    const dg=grp(DB,SZ1,PI+0.6);box(DB-DA,1.85,0.03,PM,(DB-DA)/2,0.12,0,dg);box(0.04,0.12,0.02,STEEL,DB-DA-0.08,1.0,0.03,dg);   /* 살짝 열린 칸 문 */
-    const cz=(ZN+SZ1)/2-0.05;cyl(0.17,0.14,0.4,WH,X0+0.6,0,cz,18);box(0.18,0.42,0.38,WH,X0+0.1,0.38,cz);box(0.44,0.03,0.36,M(0xf6f6f6),X0+0.55,0.4,cz);
-    box(0.12,0.12,0.08,M(0xe8e8e8),X0+0.06,0.75,cz+0.45);
-    col(SX1-0.03,SX1+0.03,ZN,SZ1);col(X0,DA,SZ1-0.03,SZ1+0.03);col(DB,SX1,SZ1-0.03,SZ1+0.03);col(X0,X0+0.85,cz-0.25,cz+0.25);}
+   /* 큰 볼일 칸: 소변기 왼쪽(북쪽)에 문 있는 벽→창문 벽까지 칸막이, 칸 문은 칸막이의 창문 쪽 끝,
+      들어가서 왼쪽 모서리(문 있는 벽 쪽)에 대변기 */
+   {const PZ=5.0,DA=X1-1.05,DB=X1-0.2;
+    box(DA-X0,1.95,0.03,PM,(X0+DA)/2,0.1,PZ);box(X1-DB,1.95,0.03,PM,(DB+X1)/2,0.1,PZ);   /* 칸막이 + 칸 문 자리 */
+    const dg=grp(DB,PZ,PI+0.55);box(DB-DA,1.85,0.03,M(0xa9b4c0),(DB-DA)/2,0.12,0,dg);box(0.04,0.14,0.04,STEEL,DB-DA-0.08,1.0,0.03,dg);   /* 살짝 열린 칸 문 */
+    const cz=(ZN+PZ)/2;cyl(0.17,0.14,0.4,WH,X0+0.6,0,cz,18);box(0.18,0.42,0.38,WH,X0+0.1,0.38,cz);box(0.44,0.03,0.36,M(0xf6f6f6),X0+0.55,0.4,cz);
+    box(0.12,0.12,0.08,M(0xe8e8e8),X0+0.4,0.75,ZN+0.06);
+    col(X0,DA,PZ-0.03,PZ+0.03);col(DB,X1,PZ-0.03,PZ+0.03);col(X0,X0+0.85,cz-0.25,cz+0.25);}
   }
 }
 
