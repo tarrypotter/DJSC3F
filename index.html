@@ -201,7 +201,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
             <div class="ks-lines" id="ksLines"></div>
             <div class="ks-cust">
               <input id="ksName" class="ks-in" type="text" placeholder="이름" maxlength="12" autocomplete="off">
-              <input id="ksAge" class="ks-in" type="text" inputmode="numeric" placeholder="나이" maxlength="2" autocomplete="off">
+              <input id="ksAge" class="ks-in" type="text" inputmode="numeric" placeholder="나이" maxlength="3" autocomplete="off">
             </div>
             <div class="ks-note">나이에 따라 대학부·청년처 가격이 적용됩니다</div>
             <div class="ks-total"><span>합계</span><b id="ksTotal">0원</b></div>
@@ -1398,12 +1398,12 @@ $('ksLines').onclick=e=>{
   else if(dec){const k=dec.dataset.dec,c=KS.cart[k];if(c){c.qty--;if(c.qty<1)delete KS.cart[k];ksRender();}}
 };
 $('ksName').oninput=e=>{KS.name=e.target.value;};
-$('ksAge').oninput=e=>{const v=e.target.value.replace(/[^0-9]/g,'').slice(0,2);e.target.value=v;KS.age=Number(v)||0;ksRender();};
+$('ksAge').oninput=e=>{const v=e.target.value.replace(/[^0-9]/g,'').slice(0,3);e.target.value=v;KS.age=Number(v)||0;ksRender();};
 function ksSubmit(){
   const items=ksItems();
   if(!items.length){ksToast('주문할 음료를 골라 주세요');return;}
   if(!KS.name.trim()){ksToast('이름을 입력해 주세요');$('ksName').focus();return;}
-  if(!KS.age||KS.age<15||KS.age>99){ksToast('나이를 15~99 사이로 입력해 주세요');$('ksAge').focus();return;}
+  if(!KS.age){ksToast('나이를 입력해 주세요');$('ksAge').focus();return;}
   const no=String(Math.floor(10+Math.random()*90));
   const order={no,name:KS.name.trim(),age:KS.age,lines:items.map(c=>{const m=KSMENU_BY[c.id];return {name:m.name,opt:c.opt,qty:c.qty,price:ksPrice(m)};})};
   order.total=order.lines.reduce((a,i)=>a+i.price*i.qty,0);
