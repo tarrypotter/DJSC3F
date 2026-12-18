@@ -400,7 +400,7 @@ blindTex.repeat.set(1,BL.len/0.11);
   const FM=tmat(ctex(256,256,(g,w,h)=>{g.fillStyle='#ddd5c6';g.fillRect(0,0,w,h);g.strokeStyle='rgba(120,108,92,.35)';g.lineWidth=2;for(let y=0;y<=h;y+=32){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}for(let x=0;x<=w;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();}}),10,2.5);
   ob(BX1+0.6,-GY,0.3,FM,(BX1-0.6)/2+0.3,GY,-0.35);ob(BX1+0.6,-GY,0.3,FM,(BX1-0.6)/2+0.3,GY,BZ1+0.15);
   ob(0.3,-GY,BZ1+0.6,FM,-0.35,GY,BZ1/2);ob(0.3,-GY,BZ1+0.6,FM,BX1+0.15,GY,BZ1/2);
-  ob(BX1+1.2,0.3,BZ1+1.2,M(0x8d8f92),BX1/2,-0.3,BZ1/2).material=M(0x8d8f92);
+  ob(BX1+1.2,0.28,BZ1+1.2,M(0x8d8f92),BX1/2,-0.33,BZ1/2);   /* 바닥판: 실내 바닥(y=0)과 겹치지 않게 살짝 아래 */
   const GL2=M(0x3c4855),GLS=new THREE.MeshLambertMaterial({color:0x2c3a48,emissive:0x101820});
   for(const z of [2,6,10,14])ob(0.04,1.5,2.6,GL2,BX1+0.32,GY+3.9,z+1.3);             /* 2층 빈 창 (동쪽) */
   for(const x of [2,6.5,11,15.5])ob(2.6,1.5,0.04,GL2,x+1.3,GY+3.9,BZ1+0.32);           /* 2층 빈 창 (남쪽) */
@@ -1161,7 +1161,7 @@ function stTable(x,z,lx,lz){
    for(let k=0;k<3;k++)box(0.44,0.03,0.06,M(0xa07a4a),0,0.35+k*0.3,0,l);col(14.05,14.55,16.6,17.1);}
   box(0.5,0.65,0.06,STEEL,15.6,1.35,GC+0.13);
 }
-fan(EX-1.25,16.6,-PI/2+0.35,true); fan(14.85,17.55,PI-0.5,true); fan(13.4,16.95,PI-0.4,true);
+fan(EX-1.25,16.6,-PI/2+0.35,true); fan(9.45,GC+0.45,0.2,false);   /* 홀 북쪽 유리벽 앞, 자동문 왼쪽 기둥 옆 흰 스탠드 선풍기 (사진 IMG_1112·1114) */ fan(14.85,17.55,PI-0.5,true); fan(13.4,16.95,PI-0.4,true);
 /* ---------- 천장 조명 패널 (홀·주방·카페) ---------- */
 {
   const pos=[];
