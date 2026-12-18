@@ -410,8 +410,8 @@ blindTex.repeat.set(1,BL.len/0.11);
   ob(0.9,0.06,BZ1-4,M(0x2a7fd6),BX1+0.75,GY+2.55,BZ1/2);                                 /* 차양 */
   /* 남쪽 골목 */
   pl(80,6,M(0x5b5e63),BX1-30,GY+0.01,DZ+4.6,-PI/2);
-  pl(60,10,M(0x8f9296),BX1-14,GY+0.012,DZ+12.5,-PI/2);   /* 빌라 앞 주차장 */
-  [[0xf4f4f2,4],[0x2b2d31,7.5],[0xb7bcc2,11],[0x6a7f99,14.5]].forEach(([c,x])=>{const g=grp(BX1-x,DZ+12.5,0,OUT);box(1.8,0.75,4.4,M(c),0,GY+0.3,0,g);box(1.6,0.6,2.3,M(c),0,GY+1.05,-0.2,g);box(1.62,0.45,2.0,M(0x30373f),0,GY+1.12,-0.2,g);});
+  pl(40,10,M(0x8f9296),BX1-30,GY+0.012,DZ+12.5,-PI/2);   /* 빌라 앞 주차장 */
+  [[0xf4f4f2,4],[0x2b2d31,7.5],[0xb7bcc2,11],[0x6a7f99,14.5]].forEach(([c,x])=>{const g=grp(BX1-16-x,DZ+12.5,0,OUT);box(1.8,0.75,4.4,M(c),0,GY+0.3,0,g);box(1.6,0.6,2.3,M(c),0,GY+1.05,-0.2,g);box(1.62,0.45,2.0,M(0x30373f),0,GY+1.12,-0.2,g);});
   /* 대종로 큰길 (동쪽, 남북 방향) + 인도 */
   const roadTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#4b4e53';g.fillRect(0,0,w,h);g.fillStyle='#f2c230';g.fillRect(124,0,3,h);g.fillRect(130,0,3,h);g.fillStyle='#eeeeea';for(const x of [42,84,170,212])for(let y=0;y<h;y+=64)g.fillRect(x,y,3,34);});
   pl(15,170,tmat(roadTex,1,16),BX1+11.5,GY+0.02,10,-PI/2);
@@ -441,10 +441,10 @@ blindTex.repeat.set(1,BL.len/0.11);
    pl(8,1.2,sign('충일교회','#ffffff','#2a2a2a',8,1.2),x-6.02,GY+9,z,0,-PI/2);}
   /* 옥계빌라맨션 A·B동 (남쪽 골목 건너, 5층) */
   const aptTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#e6e1d6';g.fillRect(0,0,w,h);for(let y=10;y<h;y+=51)for(let x=8;x<w;x+=64){g.fillStyle='#5a6774';g.fillRect(x,y,48,28);g.fillStyle='#b9b2a4';g.fillRect(x-4,y+30,56,8);}});
-  for(const [nm,cz,cx] of [['A동',DZ+24,BX1+2],['B동',DZ+44,BX1-2]]){const g=grp(cx,cz,-0.12,OUT);
-    box(34,15.5,11,tmat(aptTex,6,1),0,GY,0,g);box(34.4,0.4,11.4,M(0x9a8f80),0,GY+15.5,0,g);
-    const lb=new THREE.Mesh(new THREE.PlaneGeometry(6,1.1),sign('옥계빌라맨션 '+nm,'#e6e1d6','#3a3a3a',6,1.1));lb.position.set(17.02,GY+13.2,0);lb.rotation.y=PI/2;g.add(lb);
-    const lb2=lb.clone();lb2.position.set(0,GY+14.3,-5.52);lb2.rotation.y=PI;g.add(lb2);}
+  for(const [nm,cz,cx] of [['A동',DZ+16,BX1+9],['B동',DZ+36,BX1+4]]){const g=grp(cx,cz,-0.35,OUT);   /* 골목 5~6m 건너 4층, 지도처럼 북서→남동 비스듬히 (피클 #35398 수치 반영) */
+    box(34,12.4,11,tmat(aptTex,6,0.8),0,GY,0,g);box(34.4,0.4,11.4,M(0x9a8f80),0,GY+12.4,0,g);
+    const lb=new THREE.Mesh(new THREE.PlaneGeometry(6,1.1),sign('옥계빌라맨션 '+nm,'#e6e1d6','#3a3a3a',6,1.1));lb.position.set(17.02,GY+10.4,0);lb.rotation.y=PI/2;g.add(lb);
+    const lb2=lb.clone();lb2.position.set(0,GY+11.4,-5.52);lb2.rotation.y=PI;g.add(lb2);}
   /* 서·남서·북서 주택가: 붉은 기와 박공지붕 2~3층 */
   const hm=[M(0xeeeae2),M(0xe2d6c2),M(0xd6d9dc),M(0xc9b49a)];
   const roofM=tmat(roofTex,0.35,0.35,{side:THREE.DoubleSide});
