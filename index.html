@@ -1122,7 +1122,7 @@ function updateAct(){cur=pickAction();const l=cur?(cur.it.label(cur.arg)):'';if(
 function collide(){const r=0.27;for(let it=0;it<3;it++)for(const c of COL){if(!c.on)continue;const nx=Math.max(c.x0,Math.min(pl.x,c.x1)),nz=Math.max(c.z0,Math.min(pl.z,c.z1));const dx=pl.x-nx,dz=pl.z-nz,d2=dx*dx+dz*dz;
   if(d2<r*r){if(d2>1e-9){const d=Math.sqrt(d2);pl.x=nx+dx/d*r;pl.z=nz+dz/d*r;}else{const l=pl.x-c.x0,rr=c.x1-pl.x,b=pl.z-c.z0,t=c.z1-pl.z,m=Math.min(l,rr,b,t);if(m===l)pl.x=c.x0-r;else if(m===rr)pl.x=c.x1+r;else if(m===b)pl.z=c.z0-r;else pl.z=c.z1+r;}}}}
 function floorH(x,z){if(z>0&&z<5.5){const i=Math.min(12,Math.floor((5.5-z)/0.3)+1);if(x>8.5&&x<10.1){if(z>=3.75)return 0;return -0.17*Math.min(12,Math.floor((3.75-z)/0.3)+1);}if(x>6.95&&x<8.42)return 0.17*i;}return 0;}
-function zoneOf(x,z){if(z<CZN-0.02&&z>3.9&&x>11.4&&x<12.85)return['엘리베이터','1층 버튼을 눌러 보세요'];if(z<CZN-0.02&&x>13.1&&x<16.6)return['여자화장실','세면대 1개 · 걸레 세면대 1개 · 볼일 칸 2개'];if(x>EX&&z<GC)return['남자화장실','세면대 1개 · 볼일 칸 · 소변기 2개'];if(x<GX&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
+function zoneOf(x,z){if(z<CZN-0.02&&z>3.9&&x>11.4&&x<12.85)return['엘리베이터','1·2·3층 버튼을 눌러 보세요'];if(z<CZN-0.02&&x>13.1&&x<16.6)return['여자화장실','세면대 1개 · 걸레 세면대 1개 · 볼일 칸 2개'];if(x>EX&&z<GC)return['남자화장실','세면대 1개 · 볼일 칸 · 소변기 2개'];if(x<GX&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
 
 /* ---------- minimap ---------- */
 const mapC=$('map'),mg=mapC.getContext('2d'),MW=300,MH=279;
@@ -1150,7 +1150,7 @@ const mapBase=document.createElement('canvas');mapBase.width=MW;mapBase.height=M
   g.font="700 13px 'Gothic A1',sans-serif";g.fillStyle='rgba(255,255,255,.92)';
   g.fillText('카페',mx(2.6),my(4.6));g.fillText('홀',mx(6.6),my(16.0));g.fillText('주방',mx(17.0),my(17.2));
   g.font="700 10px 'Gothic A1',sans-serif";
-  g.fillText('복도',mx(13.0),my(8.15));g.fillText('계단',mx(8.0),my(3.0));g.fillText('엘베',mx(11.6),my(5.2));
+  g.fillText('복도',mx(13.0),my(8.15));g.fillText('계단',mx(8.0),my(3.0));g.fillText('엘베',mx(11.6),my(5.2));g.fillText('여',mx(14.6),my(3.6));g.fillText('남',mx(EX+1.2),my(6.4));
   g.fillText('자동문',mx(7.6),my(6.9));g.fillText('자동문',mx(12.1),my(9.4));g.fillText('정수기',mx(13.6),my(9.6));}
 function drawMap(){mg.clearRect(0,0,MW,MH);mg.drawImage(mapBase,0,0);const px=mx(pl.x),py=my(pl.z),fx=-Math.sin(pl.yaw),fz=-Math.cos(pl.yaw);
   mg.save();mg.translate(px,py);mg.rotate(Math.atan2(fz,fx));mg.fillStyle='rgba(255,207,46,.22)';mg.beginPath();mg.moveTo(0,0);mg.arc(0,0,34,-0.6,0.6);mg.fill();mg.fillStyle='#ffcf2e';mg.beginPath();mg.moveTo(10,0);mg.lineTo(-6,-6);mg.lineTo(-3,0);mg.lineTo(-6,6);mg.fill();mg.restore();}
@@ -1162,7 +1162,7 @@ $('bLight').onclick=()=>{lightsOn=!lightsOn;applyLights();toast(lightsOn?'조명
 let blindsDown=true;
 function applyBlinds(){$('bBlind').setAttribute('aria-pressed',blindsDown);BL.target=blindsDown?1.4:0.18;}
 $('bBlind').onclick=()=>{blindsDown=!blindsDown;applyBlinds();toast(blindsDown?'블라인드를 내렸어요':'블라인드를 올렸어요');};
-const WARPS=[['카페 카운터 앞',3.9,4.3,0],['식당 홀',7.4,11.0,PI],['자동문 앞 (엘리베이터 쪽)',12.1,10.2,0],['주방 (냉장고 앞)',16.1,14.6,-PI/2],['복도 (유리벽)',12.4,7.85,-PI/2],['계단실',9.3,6.4,0.3],['엘리베이터 앞',12.1,7.0,0],['여자화장실',14.3,4.3,-0.3]];
+const WARPS=[['카페 카운터 앞',3.9,4.3,0],['식당 홀',7.4,11.0,PI],['자동문 앞 (엘리베이터 쪽)',12.1,10.2,0],['주방 (냉장고 앞)',16.1,14.6,-PI/2],['복도 (유리벽)',12.4,7.85,-PI/2],['계단실',9.3,6.4,0.3],['엘리베이터 앞',12.1,7.0,0],['여자화장실',14.3,4.3,-0.3],['남자화장실',19.6,7.2,-PI/2+0.4]];
 $('warp').innerHTML=WARPS.map((w,i)=>`<button data-i="${i}">${w[0]}</button>`).join('');
 $('warp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=WARPS[+b.dataset.i];pl.sit=null;pl.x=w[1];pl.z=w[2];pl.yaw=w[3];pl.pitch=-0.05;toggleWarp(false);});
 function toggleWarp(on){$('warp').classList.toggle('on',on);$('bWarp').setAttribute('aria-expanded',on);}
