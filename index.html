@@ -667,6 +667,14 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
   box(0.66,2.2,0.04,STEEL,0,0,0.02,L); box(0.66,2.2,0.04,STEEL,0,0,-0.02,Rr);
   const c=col(11.45,12.75,CZN-0.02,CZN+0.2);
   DOORS.push({L,R:Rr,lw:0.65,cx,cz:CZN,open:0,c,trig:()=>EL.want});DYN.push(L,Rr);
+  EL.door=DOORS[DOORS.length-1];
+  /* 다른 층 도착 시 문 밖으로 보이는 그 층 로비 (대표님 #35449: 내려가면 알아서 문 열림) — 나갈 수는 없음 */
+  {const OF=new THREE.Group();OF.visible=false;S.add(OF);EL.of=OF;
+   box(1.7,0.01,1.6,M(0xbfb6a6),cx,0.012,CZN+0.83,OF);box(1.7,2.6,0.05,M(0xeeece6),cx,0,CZN+1.63,OF);
+   box(0.05,2.6,1.6,M(0xe4e1da),cx-0.85,0,CZN+0.83,OF);box(0.05,2.6,1.6,M(0xe4e1da),cx+0.85,0,CZN+0.83,OF);box(1.7,0.04,1.6,M(0xf4f4f2),cx,2.6,CZN+0.83,OF);
+   const sg=new THREE.MeshBasicMaterial({map:labelTex('1층','#ffffff','#1f2a36',256,96,40)});const sp=new THREE.Mesh(new THREE.PlaneGeometry(1.0,0.38),sg);sp.position.set(cx,1.75,CZN+1.6);sp.rotation.y=PI;OF.add(sp);
+   EL.ofSign=(t)=>{const o=sg.map;sg.map=labelTex(t,'#ffffff','#1f2a36',256,96,t.length>6?26:40);sg.needsUpdate=true;o.dispose();};
+   EL.block=col(11.45,12.75,CZN-0.06,CZN+0.03);EL.block.on=false;}
   const dm=new THREE.MeshBasicMaterial({map:labelTex('1','#111','#ff6a2a',64,48,36)});
   const dp=new THREE.Mesh(new THREE.PlaneGeometry(0.24,0.17),dm);dp.position.set(cx,2.45,CZN+0.215);S.add(dp);
   const di=new THREE.Mesh(new THREE.PlaneGeometry(0.2,0.14),dm);di.rotation.y=PI;di.position.set(cx,2.2,CZN-0.03);S.add(di);
@@ -682,26 +690,36 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
   INTER.push({x:13.0,z:CZN+0.55,r:1.3,label:()=>EL.moving?'엘리베이터가 오는 중이에요':'엘리베이터 부르기',act:()=>elCall()});
   INTER.push({x:cx,z:ZC,r:0.8,label:()=>EL.moving?'운행 중…':'층 버튼 누르기',act:()=>elPanel(true)});
 }
-function elCall(){if(EL.moving)return;EL.atOther=false;if(EL.floor===3){EL.want=true;EL.hold=5;}else{EL.target=3;EL.moving=true;EL.t=0;toast('엘리베이터를 불렀어요');}}
-/* 실제 OTIS 조작반처럼 1·2·3층 + 열림/닫힘 (사진 IMG_1217~1224) */
-['3','열림','2','닫힘','1'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{if(t==='열림'){elPanel(false);if(!EL.moving&&EL.floor===3){EL.want=true;EL.hold=4;}}else if(t==='닫힘'){elPanel(false);EL.hold=0;}else elRide(+t);};$('elBtns').appendChild(b);});
+/* 실제 엘리베이터처럼 (대표님 #35447·#35449):
+   문 앞 호출 버튼 → 문 열림 → 타서 층 버튼 → 잠시 뒤(또는 닫힘 누르면 바로) 문 닫히고 운행 → 도착하면 저절로 문 열림.
+   열림 버튼을 누르고 있으면 계속 열려 있음. 문 사이에 서 있으면 안 닫힘 */
+function elCall(){if(EL.moving||EL.pending)return;if(EL.floor===3){EL.want=true;EL.hold=Math.max(EL.hold,5);toast('문이 열려요');}else{EL.target=3;EL.pending=true;toast('엘리베이터를 불렀어요');}}
+['3','열림','2','닫힘','1'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+  if(t==='열림'){b.onpointerdown=()=>{EL.openHeld=true;elOpen();};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>{EL.openHeld=false;};b.onclick=()=>elOpen();}
+  else if(t==='닫힘')b.onclick=()=>{if(!EL.moving){EL.hold=0;EL.openHeld=false;}};
+  else b.onclick=()=>elRide(+t);
+  $('elBtns').appendChild(b);});
 $('elClose').onclick=()=>elPanel(false);
+function elOpen(){if(EL.moving)return;EL.want=true;EL.hold=Math.max(EL.hold,4);}
 function elPanel(on){const el=$('elPanel');el.classList.toggle('on',on);}
-function elRide(f){elPanel(false);if(EL.moving)return;if(f===EL.floor){EL.want=true;EL.hold=4;return;}EL.want=false;EL.target=f;EL.moving=true;EL.t=-1.6;toast(f+'층 버튼을 눌렀어요. 문이 닫혀요');}
+function elRide(f){if(EL.moving)return;if(f===EL.floor&&!EL.pending){elOpen();return;}EL.target=f;EL.pending=true;EL.hold=Math.min(EL.hold,2.5);toast(f+'층 버튼을 눌렀어요');}
 function elUpdate(dt){
-  /* 엘리베이터 안에 서면 층 버튼판이 저절로 뜨고, 밖으로 나가면 사라짐 (대표님 #35194) */
-  {const inCar=pl.x>11.45&&pl.x<12.8&&pl.z>3.95&&pl.z<CZN-0.05,on=$('elPanel').classList.contains('on');
-   if(inCar&&!EL.auto&&!EL.moving){elPanel(true);EL.auto=true;}
-   if(!inCar){if(on)elPanel(false);EL.auto=false;}}
-  const inDoor=pl.x>11.35&&pl.x<12.85&&pl.z>CZN-0.6&&pl.z<CZN+0.6;
-  const near=Math.hypot(pl.x-12.1,pl.z-(CZN+0.6))<1.5;
-  EL.btn.color.setHex(EL.moving&&EL.target===3?0xff8a2a:0x553322);
-  if(!EL.moving&&EL.floor===3&&near&&!EL.want&&pl.z>CZN){EL.want=true;EL.hold=4;}
+  const inCar=pl.x>11.45&&pl.x<12.8&&pl.z>3.95&&pl.z<CZN-0.05;
+  /* 엘리베이터 안에 서면 층 버튼판이 뜨고, 밖으로 나가면 사라짐 */
+  {const on=$('elPanel').classList.contains('on');if(inCar&&!EL.auto){elPanel(true);EL.auto=true;}if(!inCar){if(on)elPanel(false);EL.auto=false;}}
+  const inDoor=pl.x>11.35&&pl.x<12.85&&pl.z>CZN-0.25&&pl.z<CZN+0.35;
+  EL.btn.color.setHex((EL.moving||EL.pending)&&EL.target===3&&!inCar?0xff8a2a:0x553322);
+  if(EL.openHeld&&!EL.moving){EL.want=true;EL.hold=Math.max(EL.hold,1.5);}
   if(EL.want&&!EL.moving){EL.hold-=dt;if(EL.hold<=0&&!inDoor)EL.want=false;}
-  if(EL.moving){EL.t+=dt;if(EL.t>=1.1){EL.t=0;
-    if(EL.floor!==EL.target){EL.floor+=EL.target>EL.floor?1:-1;EL.setDisp((EL.floor<1?'B'+(1-EL.floor):String(EL.floor))+(EL.target>EL.floor?'▲':EL.target<EL.floor?'▼':''));}
-    else{EL.moving=false;EL.auto=false;if(EL.floor===3){EL.want=true;EL.hold=5;if(Math.hypot(pl.x-12.1,pl.z-5)<3)toast('띵! 3층입니다');}
-      else{const fl=EL.floor<1?'B'+(1-EL.floor):EL.floor;EL.setDisp(String(fl));toast('띵! '+fl+'층입니다 — 이 3D에는 3층만 있어서 문은 열리지 않아요. 3층을 누르면 돌아가요');EL.atOther=true;}}}}
+  /* 다른 층: 문 밖은 그 층 로비만 보이고 나갈 수 없음 */
+  EL.of.visible=EL.floor!==3&&inCar;EL.block.on=EL.floor!==3;
+  /* 문이 다 닫히면 출발 */
+  if(EL.pending&&!EL.want&&EL.door.open<0.04){EL.pending=false;EL.moving=true;EL.t=0;}
+  if(EL.moving){EL.t+=dt;if(EL.t>=1.6){EL.t=0;
+    if(EL.floor!==EL.target){EL.floor+=EL.target>EL.floor?1:-1;EL.setDisp(String(EL.floor)+(EL.target>EL.floor?'▲':EL.target<EL.floor?'▼':''));}
+    if(EL.floor===EL.target){EL.moving=false;EL.setDisp(String(EL.floor));EL.want=true;EL.hold=5;
+      if(EL.floor!==3)EL.ofSign(EL.floor===1?'1층 · GS25 · 출입구':'2층 (공실)');
+      if(inCar||Math.hypot(pl.x-12.1,pl.z-5)<3)toast('띵! '+EL.floor+'층입니다');}}}
 }
 /* ---- 여자화장실 내부 (대표님 #34146·#34225: 남자화장실 쪽으로) ---- */
 {
