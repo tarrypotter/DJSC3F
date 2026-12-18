@@ -470,7 +470,7 @@ box(1.2,H,0.24,WALL,21.0,0,GC); col(20.4,EX,GC-0.12,GC+0.12);
 box(KX-GX,0.6,0.22,WALL,(GX+KX)/2,2.6,GC); box(EX-KX,0.6,0.22,WALL,(KX+EX)/2,2.6,GC);
 box(0.55,0.7,0.06,STEEL,20.95,1.35,GC-0.16);
 /* 주방 서쪽: 홀과 트인 경계 */
-box(0.2,H,1.5,WALL,KX,0,GC+0.75); col(KX-0.1,KX+0.1,GC,GC+1.5);
+
 /* 카페 동쪽 벽 (계단실·복도 쪽) + 자동문A: 계단 바로 옆, 열고 들어가면 카페·에어컨이 보임 (대표님 #31133, 사진 IMG_1124·1120) */
 wallX(GX,0,6.2,H,WALL,null,1); col(GX-0.05,GX+0.2,0,6.2);
 box(0.02,H,6.2,marbleWall,GX+0.21,0,3.1);
@@ -559,7 +559,7 @@ const doorA=autoDoor(false,GX,7.15,1.9);
   col(10.79,10.93,9.03,9.17);
   /* 복도 검은 선반은 사진(IMG_1159)에 없어서 삭제 (대표님 #31090) */
   const sg=new THREE.Mesh(new THREE.PlaneGeometry(0.16,0.22),new THREE.MeshBasicMaterial({map:labelTex('소화기','#d8322a','#fff',80,110,18)}));sg.position.set(10.86,1.5,8.74);sg.rotation.y=PI;S.add(sg);
-  box(0.26,0.24,0.3,M(0x2f6db5),9.6,0,8.3);
+  
   glassRun(false,EX,7.15,8.65);
   for(const x of [8.0,11.0,14.0,17.0,20.0])cyl(0.17,0.17,0.05,panelMat,x,HC-0.06,7.9,20);
 }
@@ -758,15 +758,17 @@ function bigFridge(x,z,yaw){
      2줄은 서쪽 4개 + 동쪽 3개, 3줄은 가운데 2개 + 동쪽 2개 (서남쪽은 흰 작업대·빨간 진열장 자리) */
   /* 대표님 #34118·#34133: 에어컨에서 카펫타일 5장(0.5m×5=2.5m) 띄우고, 3줄 간격을 좁혀 정수기 앞 공간 확보 */
   const R1=9.45+2.5+D/2, P=1.8;
-  const groups=[[0.3,6,R1],
-                [0.9,4,R1+P],[9.0,3,R1+P],
-                [4.75,2,R1+2*P],[10.2,2,R1+2*P]];
+  /* 대표님 #34169·#34173·#34179: 4인용 테이블. 1줄(에어컨 앞) 4개 / 2줄 2개 + 타일 2장(1m) + 2개 / 3줄은 빨간 유리 진열장 옆에서 2개 + 타일 2장 + 1개 */
+  const G1=1.0, X3=1.42;
+  const groups=[[0.3,4,R1],
+                [0.9,2,R1+P],[0.9+2*T+G1,2,R1+P],
+                [X3,2,R1+2*P],[X3+2*T+G1,1,R1+2*P]];
   const tops=[],legs=[],chairs=[];
   for(const [x0,n,zc] of groups){
     const x1=x0+n*T, z0=zc-D/2, z1=zc+D/2;
     for(let k=0;k<n;k++){const tx=x0+T*(k+.5);tops.push([tx,zc,T-0.012,D]);
       for(const lx of [-1,1])for(const lz of [-1,1])legs.push([tx+lx*(T/2-0.08),zc+lz*(D/2-0.08)]);
-      for(const dx of [-0.62,0,0.62]){
+      for(const dx of [-0.45,0.45]){
         if(rnd()<0.92)chairs.push([tx+dx+(rnd()-.5)*0.06,z0-0.08-rnd()*0.04,PI+(rnd()-.5)*0.16]);
         if(rnd()<0.92)chairs.push([tx+dx+(rnd()-.5)*0.06,z1+0.08+rnd()*0.04,(rnd()-.5)*0.16]);}}
     col(x0,x1,z0,z1);TABLES.push({x0:x0+0.1,x1:x1-0.1,z0:z0+0.08,z1:z1-0.08,h:0.765});
