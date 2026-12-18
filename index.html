@@ -1135,6 +1135,37 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
        f.position.set(x,0.78,zc+ez*(L/2+0.005));f.rotation.y=ez>0?0:PI;G1.add(f);}   /* 끝면 진열 */
      box(0.04,0.24,1.2,M(0x1f6fd1),x,2.12,zc,G1);for(const dz of [-0.5,0.5])box(0.015,HH-2.36,0.015,STEEL,x,2.36,zc+dz,G1);for(const sd of [-1,1])lbl(names[i],'#1f6fd1','#ffffff',1.15,0.2,x+sd*0.025,2.24,zc,sd*PI/2,G1);   /* 천장에 매단 카테고리 표지 (시야 안 가리게) */
     });}
+   /* ---- 편의점 꾸미기 (대표님 #37844) ---- */
+   {const k1=(a,b,c,d)=>{const k=col(a,b,c,d);k.fl=1;};
+    /* 선반 가격표·POP: 선반 판 앞에 빨강·노랑 가격 띠 */
+    [2.9,4.3,5.7,7.1,8.5].forEach((x,i)=>{for(const sd of [-1,1])for(let r=0;r<4;r++)for(let k=0;k<4;k++){const z=11.9-1.8+k*1.2+((i+r)%2)*0.35;
+      box(0.012,0.04,0.12,M((i+r+k)%3?0xfff4b0:0xe8452c),x+sd*0.345,0.115+r*0.31,z,G1);}
+     for(const sd of [-1,1])lbl(i%2?'2+1':'1+1','#e8452c','#ffffff',0.28,0.16,x+sd*0.35,1.5,10.6+i*0.4,sd*PI/2,G1);});
+    /* 천장에 매단 행사 배너 */
+    for(const [x,z,t,c] of [[4.3,9.35,'1+1 · 2+1 행사','#e8452c'],[11.6,10.0,'아이스크림 1+1','#2f8de0'],[12.8,16.9,'시원한 음료 2+1','#1f6fd1']]){
+      box(1.9,0.5,0.02,M(0xffffff),x,2.05,z,G1);lbl(t,c,'#ffffff',1.85,0.45,x,2.075,z+0.015,0,G1);lbl(t,c,'#ffffff',1.85,0.45,x,2.075,z-0.015,PI,G1);
+      for(const dx of [-0.8,0.8])box(0.01,HH-2.55,0.01,STEEL,x+dx,2.55,z,G1);}
+    /* 계산대 꾸밈: 손님 쪽 껌·사탕 진열대, 카드단말기, 모니터, 봉투 안내, 매단 '계산대' 표지 */
+    {const cx=6.0,cz=16.4;box(2.2,0.55,0.18,M(0xf2f2ef),cx-0.2,0.2,cz-0.42,G1);
+     for(let r=0;r<3;r++)for(let k=0;k<12;k++)box(0.12,0.11,0.06,M([0xe8452c,0xf2c14e,0x48a868,0x2f6db5,0xffffff,0xd0457a][(r+k)%6]),cx-1.15+k*0.175,0.25+r*0.16,cz-0.52,G1);
+     box(0.12,0.04,0.18,M(0x1d1d1f),cx+0.95,0.99,cz-0.15,G1);box(0.1,0.09,0.02,M(0x3a8f5c),cx+0.95,1.03,cz-0.24,G1);   /* 카드단말기 */
+     box(0.42,0.3,0.03,M(0x1d1d1f),cx-0.7,1.27,cz-0.1,G1);box(0.38,0.26,0.005,BM(0x9fd3f0),cx-0.7,1.29,cz-0.12,G1);   /* 손님용 화면 */
+     lbl('봉투 20원','#ffffff','#1f6fd1',0.5,0.13,cx+0.2,1.02,cz-0.36,PI,G1);
+     {const hx=cx+1.0,hz=cz-0.3;box(0.9,0.26,0.03,M(0x1f6fd1),hx,2.1,hz,G1);lbl('계산대','#1f6fd1','#ffffff',0.85,0.22,hx,2.12,hz-0.02,PI,G1);lbl('계산대','#1f6fd1','#ffffff',0.85,0.22,hx,2.12,hz+0.02,0,G1);
+      for(const dx of [-0.38,0.38])box(0.01,HH-2.36,0.01,STEEL,hx+dx,2.36,hz,G1);}}
+    /* 커피 옆 컵·뚜껑·빨대 받침 */
+    {const x=9.95,z=16.4;box(0.5,0.9,0.45,M(0x3b3f45),x,0,z,G1);for(let k=0;k<3;k++)cyl(0.045,0.04,0.3,M(0xffffff),x-0.15+k*0.15,0.9,z,10,G1);box(0.5,0.02,0.45,M(0x5a3a22),x,0.9,z,G1);
+     lbl('컵 · 뚜껑 · 빨대','#5a3a22','#ffffff',0.45,0.14,x,0.75,z-0.23,PI,G1);k1(x-0.27,x+0.27,z-0.25,z+0.25);}
+    /* 동쪽 창가 취식대 + 의자 3개 (대종로 쪽 창 보며 먹는 자리) */
+    {const x=17.6,z0=10.3,z1=12.9,zc=(z0+z1)/2;box(0.45,0.04,z1-z0,M(0xd8c3a0),x,1.02,zc,G1);box(0.4,1.02,0.05,M(0x8e959b),x,0,z0+0.1,G1);box(0.4,1.02,0.05,M(0x8e959b),x,0,z1-0.1,G1);
+     for(const z of [10.8,11.6,12.4]){cyl(0.18,0.18,0.05,M(0x2f6db5),x-0.55,0.72,z,14,G1);cyl(0.025,0.025,0.72,STEEL,x-0.55,0,z,8,G1);cyl(0.2,0.2,0.02,STEEL,x-0.55,0,z,14,G1);}
+     lbl('먹고 가는 곳','#ffffff','#1f6fd1',0.8,0.16,x-0.23,1.18,zc,-PI/2,G1);
+     box(0.2,0.12,0.15,M(0xffffff),x,1.06,z1-0.4,G1);k1(x-0.25,EX,z0,z1);}
+    /* CCTV 돔 카메라 · 볼록 거울 · 안내 */
+    for(const [x,z] of [[2.0,9.3],[13.5,16.8],[9.0,12.0]]){cyl(0.09,0.12,0.05,M(0xf2f2ef),x,HH-0.06,z,12,G1);const d=new THREE.Mesh(new THREE.SphereGeometry(0.08,10,6,0,Math.PI*2,0,Math.PI/2),GLS(0x222428,0.7));d.rotation.x=Math.PI;d.position.set(x,HH-0.06,z);G1.add(d);}
+    {const m=new THREE.Mesh(new THREE.SphereGeometry(0.32,16,10,0,Math.PI*2,0,0.6),new THREE.MeshPhongMaterial({color:0xd8e2ea,shininess:120,specular:0xffffff}));m.rotation.x=-Math.PI/2-0.35;m.rotation.z=0;m.position.set(9.2,2.3,GC+0.3);G1.add(m);
+     cyl(0.33,0.33,0.03,M(0xf08a2a),9.2,2.3,GC+0.08,18,G1).rotation.x=Math.PI/2;}
+    lbl('CCTV 녹화 중','#ffffff','#d8322a',0.5,0.14,1.6,2.3,DZ-0.12,PI,G1);}
    /* 카페 자리 창가(서쪽 창): ATM · 무인택배 · 쓰레기통·물·전자레인지 */
    {const x=X0+0.4,z=1.2;box(0.6,1.65,0.7,M(0x5a6b7d),x,0,z,G1);box(0.02,0.35,0.45,BM(0x9fd3f0),x+0.31,1.05,z,G1);box(0.05,0.08,0.3,M(0x2a2c30),x+0.33,0.75,z,G1);lbl('ATM','#1f6fd1','#fff',0.5,0.18,x+0.31,1.5,z,PI/2,G1);}
    {const x=X0+0.35,z=3.0,lk=ctex(256,256,(g,w,h)=>{g.fillStyle='#f2f2ef';g.fillRect(0,0,w,h);g.strokeStyle='#9aa0a6';g.lineWidth=4;for(let i=0;i<4;i++)for(let j=0;j<6;j++)g.strokeRect(6+i*61,6+j*41,56,36);g.fillStyle='#f07a2a';g.fillRect(64,6,60,40);});
