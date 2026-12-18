@@ -360,7 +360,7 @@ floor(KX,EX,GC,DZ,tmat(carpet,EX-KX,DZ-GC));                         /* 주방 �
 floor(GX,EX,CZN,GC,tmat(granite,(EX-GX)/1.2,(GC-CZN)/1.2));          /* 복도 화강암 타일 */
 floor(GX,8.5,0,CZN,tmat(granite,(8.5-GX)/1.2,CZN/1.2)); floor(10.1,EX,0,CZN,tmat(granite,(EX-10.1)/1.2,CZN/1.2)); floor(8.5,10.1,5.5,CZN,tmat(granite,1.6/1.2,0.1/1.2));   /* 계단실·화장실 (내려가는 계단 자리는 뚫림) */
 floor(STX,EX,CZN,GC,tmat(granite,(EX-STX)/1.2,(GC-CZN)/1.2));
-ceil(0,GX,0,GC,H); ceil(0,EX,GC,DZ,H);
+ceil(0,GX,0,GC,H-0.02); ceil(0,EX,GC,DZ,H-0.02);   /* 옥상 바닥 밑면(y=H)과 겹쳐 깜빡이던 것 방지 */
 ceil(GX,EX,CZN,GC,HC); ceil(STX,EX,0,CZN,HC); ceil(GX,STX,0,CZN,H+2.6);   /* 계단실 천장은 옥탑 지붕 높이 — 오르는 동안 머리가 닿지 않음 */
 
 /* ---- 창벽 (서·남) ---- */
@@ -460,39 +460,39 @@ blindTex.repeat.set(1,BL.len/0.11);
     box(w,0.09,0.06,WFR,0,-h*0.28,0.09,g);
     if(label)for(const dx of [-0.5,0.45]){const m=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.58),sign(label,'#f7f4ea','#c8322a',0.42,0.58));m.position.set(dx,-h/2+h*0.52,0.11);g.add(m);}
     return g;};
-  /* --- 1F 동쪽 GS25 스토어프런트 (자동문 z 10.4~12.6 → 밖으로 나가는 문, 남자화장실 구간 남쪽) --- */
+  /* --- 1F 동쪽 GS25 스토어프런트 (자동문 z 6.0~8.3 → 밖으로 나가는 문) --- */
   ob(0.3,2.15,0.6,FM,X1-0.15,GY+0.4,-0.05);ob(0.3,2.15,0.75,FM,X1-0.15,GY+0.4,18.225);   /* 양 끝 벽기둥 */
-  const gsBands=[[-0.35,10.4],[12.6,18.6]];
+  const gsBands=[[-0.35,6.0],[8.3,18.6]];
   for(const [a,b] of gsBands)ob(0.3,0.4,b-a,M(0x5e5a55),X1-0.15,GY,(a+b)/2);       /* 하부 걸레받이(문 자리 비움) */
   ob(0.3,0.65,dB,M(0x3a3e45),X1-0.15,GY+2.55,zcB);                                /* 간판띠 바탕 */
   pl(17.8,0.62,gsFascia,X1+0.03,GY+2.875,zcB,0,PI/2);                            /* GS25 간판띠 */
   const mull=[0.25,2.2,4.1,6.0,8.3,10.4,12.6,14.6,16.4,17.85];
-  for(const z of mull)if(z!==10.4&&z!==12.6)ob(0.16,2.2,0.16,AL,X1+0.02,GY+0.4,z);
+  for(const z of mull)if(z!==6.0&&z!==8.3)ob(0.16,2.2,0.16,AL,X1+0.02,GY+0.4,z);
   ob(0.16,0.14,dB,AL,X1+0.02,GY+2.4,zcB);                                          /* 상단 프레임 */
   for(let i=0;i<mull.length-1;i++){const a=mull[i],b=mull[i+1],c=(a+b)/2,w=b-a-0.16;
-    if(a===10.4)continue;                                                           /* 자동문 자리 */
+    if(a===6.0)continue;                                                           /* 자동문 자리 */
     pl(w,2.0,SG,X1+0.055,GY+0.44+1.0,c,0,PI/2);}
-  ob(0.16,2.2,0.16,AL,X1+0.02,GY+0.4,10.4);ob(0.16,2.2,0.16,AL,X1+0.02,GY+0.4,12.6);  /* 문 양옆 기둥 */
-  pl(2.14,0.3,SG,X1+0.055,GY+2.25,11.5,0,PI/2);                                     /* 문 위 유리 */
+  ob(0.16,2.2,0.16,AL,X1+0.02,GY+0.4,6.0);ob(0.16,2.2,0.16,AL,X1+0.02,GY+0.4,8.3);  /* 문 양옆 기둥 */
+  pl(2.14,0.3,SG,X1+0.055,GY+2.25,7.15,0,PI/2);                                     /* 문 위 유리 */
   /* 1층 창 포스터 (로드뷰: 빨강 1000원 · 노랑 1+1 · 흰 38,900원 · 파랑 GS25 Pay) */
   pl(0.95,1.25,poster('1000원','#d8322a','#ffffff'),X1+0.07,GY+1.15,3.1,0,PI/2);
   pl(0.95,1.25,poster('1+1','#f2c81e','#c8322a'),X1+0.07,GY+1.2,4.9,0,PI/2);
-  pl(1.1,1.3,poster('38,900','#f7f4ea','#1f6fd1'),X1+0.07,GY+1.2,8.9,0,PI/2);
+  pl(1.1,1.3,poster('38,900','#f7f4ea','#1f6fd1'),X1+0.07,GY+1.2,11.5,0,PI/2);
   pl(1.0,1.3,poster('GS25 Pay','#1e5fd0','#ffffff'),X1+0.07,GY+1.2,15.5,0,PI/2);
   pl(1.0,0.4,sign('Lifestyle Platform','#1e5fd0','#ffffff',1.0,0.4),X1+0.03,GY+2.3,15.5,0,PI/2);
   /* 파란 천막 (로드뷰: 진한 파랑 접이천막) */
   {const aw=ob(0.95,0.06,11.2,M(0x1e5fd0),X1+0.48,GY+2.34,7.4);aw.rotation.z=-0.06;
    ob(0.05,0.22,11.2,M(0x184fc0),X1+0.94,GY+2.22,7.4);for(const z of [2.4,7.4,12.4])ob(0.05,0.05,0.9,M(0xd9dde0),X1+0.45,GY+2.33,z);}
   /* 1층 동쪽 자동문 (문턱·문짝 미닫이: 가까이 가면 열림) */
-  ob(0.9,0.06,2.3,M(0xb9bcc0),18.28,GY,11.5);                                       /* 문턱 */
-  {const g=grp(18.42,11.5,PI/2,OUT),L=new THREE.Group(),Rr=new THREE.Group();g.add(L,Rr);
+  ob(0.9,0.06,2.3,M(0xb9bcc0),18.28,GY,7.15);                                       /* 문턱 */
+  {const g=grp(18.42,7.15,PI/2,OUT),L=new THREE.Group(),Rr=new THREE.Group();g.add(L,Rr);
    for(const [G,sx] of [[L,-1],[Rr,1]]){G.position.x=sx*0.55;
      box(1.08,2.06,0.04,SG,0,GY+0.05,0,G);box(1.08,0.08,0.05,AL,0,GY+0.05,0,G);box(1.08,0.08,0.05,AL,0,GY+2.03,0,G);
      box(0.06,2.06,0.05,AL,sx*0.51,GY+0.05,0,G);box(1.08,0.2,0.05,M(0x1c57c9),0,GY+1.0,0,G);
      box(0.04,0.5,0.04,STEEL,sx*0.4,GY+0.85,0.05,G);}
    box(2.4,0.12,0.12,AL,0,GY+2.16,0,g);
-   pl(0.8,0.26,sign('자동문','#1e5fd0','#ffffff',0.8,0.26),X1+0.06,GY+2.28,11.5,0,PI/2);
-   DYN.push(L,Rr);DOORS.push({L,R:Rr,lw:1.1,cx:18.42,cz:11.5,open:0,c:{on:true}});}
+   pl(0.8,0.26,sign('자동문','#1e5fd0','#ffffff',0.8,0.26),X1+0.06,GY+2.28,7.15,0,PI/2);
+   DYN.push(L,Rr);DOORS.push({L,R:Rr,lw:1.1,cx:18.42,cz:7.15,open:0,c:{on:true}});}
   /* 남색 GS25 기둥간판 (로드뷰: 오른쪽 모서리 인도에 선 남색 기둥) */
   {ob(0.46,2.0,0.46,M(0x123468),19.55,GY+0.16,1.15);
    pl(0.4,1.5,sign('GS25','#123468','#ffffff',0.4,1.5),19.55,GY+0.16+1.05,0.91,0,0);
@@ -789,12 +789,17 @@ function wallZ(z,x0,x1,h,mat,ops,out){out=out||1;const t=0.2,cz=z+out*t/2;let cu
   for(const o of (ops||[])){piece(cur,o.a,0,h);piece(o.a,o.b,0,o.y0);piece(o.a,o.b,o.y1,h);cur=o.b;} piece(cur,x1,0,h);
   box(x1-x0,0.09,0.02,BLACK,(x0+x1)/2,0,z-out*0.01);}
 const marbleWall=tmat(marble,10,2.2);
-/* 북벽: 카페 뒷문 · 계단(유리 없음) · 화장실 벽 */
+/* 북벽: 카페 뒷문 · 계단실 통유리 · 화장실 벽 */
 {
   wallZ(0,0,GX,H,WALL,[{a:1.15,b:2.05,y0:0,y1:2.15}],-1); col(0,GX,-0.4,0.05);
   box(0.9,2.15,0.05,M(0x101012),1.6,0,-0.18);
   box(1.02,0.07,0.08,BLACK,1.6,2.15,0.0);box(0.06,2.2,0.08,BLACK,1.12,0,0.0);box(0.06,2.2,0.08,BLACK,2.08,0,0.0);
-  /* 계단 북쪽: 유리·벽 없음 — 계단과 난간만 (대표님 지시) */
+  const ex=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.14),new THREE.MeshBasicMaterial({map:labelTex('비상구','#1f9d55','#fff',128,52,28)}));ex.position.set(1.6,2.55,0.03);S.add(ex);
+  box(STX-GX,1.0,0.2,marbleWall,(GX+STX)/2,0,-0.1);
+  box(STX-GX,0.5,0.2,marbleWall,(GX+STX)/2,4.1,-0.1);
+  const gw=new THREE.Mesh(new THREE.PlaneGeometry(STX-GX-0.4,3.1),WIN);gw.position.set((GX+STX)/2,2.5,-0.06);S.add(gw);
+  for(let x=GX+0.3;x<STX-0.15;x+=1.15)box(0.06,3.1,0.08,BLACK,x,0.95,-0.05);
+  for(const y of [1.6,2.5])box(STX-GX-0.4,0.06,0.08,BLACK,(GX+STX)/2,y,-0.05);
   const ob=new THREE.Mesh(new THREE.PlaneGeometry(30,16),new THREE.MeshBasicMaterial({map:outTex}));ob.position.set(9,0,-9);S.add(ob);
   wallZ(0,STX,EX,3.0,WALL,null,-1); col(STX,EX,-0.4,0.05);
   wallX(STX,0,CZN,4.6,marbleWall,null,1); col(STX-0.05,STX+0.15,0,CZN);
@@ -858,10 +863,8 @@ box(0.55,0.7,0.06,STEEL,EX-0.65,1.35,GC-0.16);
 /* 주방 서쪽: 홀과 트인 경계 */
 
 /* 카페 동쪽 벽 (계단실·복도 쪽) + 자동문A: 계단 바로 옆, 열고 들어가면 카페·에어컨이 보임 (대표님 #31133, 사진 IMG_1124·1120) */
-/* 서쪽은 유리·벽 없이 난간만 — 계단만 보임 (대표님 지시) */
-box(0.05,0.05,5.6,STEEL2,GX+0.1,0.95,2.8);box(0.05,0.05,5.6,STEEL2,GX+0.1,0.5,2.8);
-for(let z=0.3;z<5.6;z+=0.85)cyl(0.02,0.02,0.95,STEEL2,GX+0.1,0,z,8);
-wallX(GX,5.6,6.2,H,WALL,null,1); col(GX-0.05,GX+0.2,0,6.2);
+wallX(GX,0,6.2,H,WALL,null,1); col(GX-0.05,GX+0.2,0,6.2);
+box(0.02,H,6.2,marbleWall,GX+0.21,0,3.1);
 box(0.2,H,0.65,WALL,GX,0,8.43); col(GX-0.05,GX+0.2,8.1,GC);
 box(0.02,H,0.65,marbleWall,GX+0.11,0,8.43);
 box(0.24,H-2.5,1.9,WALL,GX,2.5,7.15);
@@ -992,25 +995,18 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
    const room=(fm,crm,wm,cm,gm,igm,dark)=>{const g=new THREE.Group();g.visible=false;S.add(g);
      for(const [sx0,sx1,sz0,sz1] of [[X0,GX,Z0,Z1],[STX,X1,Z0,Z1],[GX,STX,CZN,Z1]]){box(sx1-sx0,0.02,sz1-sz0,fm,(sx0+sx1)/2,0.0,(sz0+sz1)/2,g);box(sx1-sx0,0.05,sz1-sz0,cm,(sx0+sx1)/2,HH,(sz0+sz1)/2,g);}   /* 바닥·천장 — 계단실(x6.8~11.2,z0~5.6) 위아래는 뚫림 */
      box(EX-GX,0.02,GC-CZN,crm,(GX+EX)/2,0.012,(CZN+GC)/2,g);
-     box(1.1,0.02,CZN,fm,10.65,0,CZN/2,g);   /* 계단 동쪽 알코브 바닥 (벽 제거로 드러남) */
      box(0.08,0.34,CZN,wm,GX+0.04,HH-0.04,CZN/2,g);box(0.08,0.34,CZN,wm,STX-0.04,HH-0.04,CZN/2,g);box(STX-GX,0.34,0.08,wm,(GX+STX)/2,HH-0.04,CZN-0.04,g);   /* 계단 개구부 슬래브 단면 */
      box(0.05,2.3,CZN-3.9,STEEL,11.425,0,(3.9+CZN)/2,g);box(0.05,2.3,CZN-3.9,STEEL,12.825,0,(3.9+CZN)/2,g);box(1.45,2.3,0.05,STEEL,12.1,0,3.925,g);box(1.45,0.02,CZN-3.9,M(0xcdbfa6),12.1,0.001,(3.9+CZN)/2,g);box(1.45,0.05,CZN-3.9,M(0xededed),12.1,2.3,(3.9+CZN)/2,g);   /* 엘베 샤프트 안벽 */
      box(0.1,0.22,0.02,M(0x1b1d22),13.0,1.0,CZN+0.21,g);{const cb=new THREE.Mesh(new THREE.CircleGeometry(0.025,16),M(0xff8a2a));cb.position.set(13.0,1.11,CZN+0.222);g.add(cb);}
      box(GX-X0,HH,0.05,wm,(X0+GX)/2,0,Z0,g);box(X1-STX,HH,0.05,wm,(STX+X1)/2,0,Z0,g);                                /* 북쪽 벽 (계단실 창은 3층과 같은 것) */
      box(0.05,0.35,D,wm,X0,0,zr,g);box(0.05,0.45,D,wm,X0,HH-0.45,zr,g);box(0.02,HH-0.8,D,gm,X0,0.35,zr,g);   /* 서쪽 창 */
-     /* 동쪽 벽: 남자화장실 서벽(z3.6~8.75, 문 z6.675~7.675)은 1·2층 공통으로 3층과 같은 자리 */
-     box(0.2,HH,3.075,wm,EX+0.1,0,5.1375,g);box(0.2,HH,1.075,wm,EX+0.1,0,8.2125,g);box(0.2,HH-2.1,1.0,wm,EX+0.1,2.1,7.175,g);
-     if(dark){box(0.05,0.35,DZ-GC,wm,X1,0,(GC+DZ)/2,g);box(0.02,HH-0.8,DZ-GC,gm,X1,0.35,(GC+DZ)/2,g);}   /* 2층 동쪽은 유리창뿐, 출구 없음 */
-     else{for(const [a,b] of [[GC,10.4],[12.6,DZ]]){box(0.05,0.35,b-a,wm,X1,0,(a+b)/2,g);box(0.02,HH-0.8,b-a,gm,X1,0.35,(a+b)/2,g);}   /* 1층 동쪽 출구(z10.4~12.6)만 실제로 뚫림 */
-       box(0.1,2.3,0.1,wm,X1,0,10.4,g);box(0.1,2.3,0.1,wm,X1,0,12.6,g);box(0.1,0.12,2.4,wm,X1,2.3,11.5,g);}   /* 출구 문틀 */
-     box(0.05,0.45,DZ-CZN,wm,X1,HH-0.45,(CZN+DZ)/2,g);   /* 동쪽 창 상단 (화장실 구간 제외) */
+     box(0.05,0.35,DZ-CZN,wm,X1,0,(CZN+DZ)/2,g);box(0.05,0.45,DZ-CZN,wm,X1,HH-0.45,(CZN+DZ)/2,g);box(0.02,HH-0.8,DZ-CZN,gm,X1,0.35,(CZN+DZ)/2,g);   /* 동쪽 창 (화장실 구간 제외) */
      box(W,0.35,0.05,wm,cr,0,Z1,g);box(W,0.45,0.05,wm,cr,HH-0.45,Z1,g);box(W,HH-0.8,0.02,gm,cr,0.35,Z1,g);                         /* 남쪽 창 */
      for(let z=2;z<DZ;z+=2){box(0.08,HH,0.1,wm,X0+0.04,0,z,g);if(z>CZN)box(0.08,HH,0.1,wm,X1-0.04,0,z,g);}for(let x=2;x<EX;x+=2)box(0.1,HH,0.08,wm,x,0,Z1-0.04,g);
      /* 복도 북쪽 벽(엘베 문만 뚫림) */
-     box(11.45-STX,HH,0.2,wm,(STX+11.45)/2,0,CZN+0.02,g);for(const [a,b] of [[12.75,13.82],[14.78,EX]])box(b-a,HH,0.2,wm,(a+b)/2,0,CZN+0.02,g);box(0.96,HH-2.1,0.2,wm,14.3,2.1,CZN+0.02,g);box(1.3,HH-2.2,0.2,wm,12.1,2.2,CZN+0.02,g);box(11.22-STX,HH,CZN-0.1,wm,(STX+11.22)/2,0,(CZN-0.1)/2,g);box(12.98-11.22,HH,3.6,wm,12.1,0,1.8,g);   /* 복도 북쪽 벽 · 엘베/여/남 화장실 문 · 계단실은 트임 */
-     /* 카페 동쪽 벽 (문 자리 z 6.2~8.1) — 계단 구간(z0~5.6)은 유리·벽 없이 난간만, 계단만 보임 */
-     box(0.05,0.05,5.6,wm,GX,0.95,2.8,g);box(0.05,0.05,5.6,wm,GX,0.5,2.8,g);box(0.2,HH,0.6,wm,GX,0,5.9,g);
-     for(let z=0.3;z<5.6;z+=0.85)box(0.04,0.95,0.04,wm,GX,0,z,g);box(0.2,HH,GC-8.1,wm,GX,0,(8.1+GC)/2,g);box(0.2,HH-2.5,1.9,wm,GX,2.5,7.15,g);
+     box(11.45-STX,HH,0.2,wm,(STX+11.45)/2,0,CZN+0.02,g);for(const [a,b] of [[12.75,13.82],[14.78,16.85],[17.75,EX]])box(b-a,HH,0.2,wm,(a+b)/2,0,CZN+0.02,g);for(const a of [13.82,16.85])box(0.96,HH-2.1,0.2,wm,a+0.48,2.1,CZN+0.02,g);box(1.3,HH-2.2,0.2,wm,12.1,2.2,CZN+0.02,g);box(11.22-STX,HH,CZN-0.1,wm,(STX+11.22)/2,0,(CZN-0.1)/2,g);box(12.98-11.22,HH,3.6,wm,12.1,0,1.8,g);   /* 복도 북쪽 벽 · 엘베/여/남 화장실 문 · 계단실은 트임 */
+     /* 카페 동쪽 벽 (문 자리 z 6.2~8.1) */
+     box(0.2,HH,6.2,wm,GX,0,3.1,g);box(0.2,HH,GC-8.1,wm,GX,0,(8.1+GC)/2,g);box(0.2,HH-2.5,1.9,wm,GX,2.5,7.15,g);
      /* 홀·주방 북쪽 유리벽 + 기둥 (3층과 같은 자리), 자동문 자리 11.15~13.05 */
      box(0.42,HH,0.42,wm,GX,0,GC,g);box(0.34,HH,0.4,wm,9.97,0,GC,g);box(1.1,HH,0.24,wm,13.6,0,GC,g);box(0.4,HH,0.4,wm,KX-0.2,0,GC,g);box(1.2,HH,0.24,wm,EX-0.6,0,GC,g);
      for(const [a,b] of [[GX+0.21,9.8],[10.14,11.15],[14.15,KX-0.4],[KX,EX-1.2]])box(b-a,HH-0.35,0.03,igm,(a+b)/2,0,GC,g);
@@ -1074,26 +1070,16 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
     const f=new THREE.Mesh(new THREE.PlaneGeometry(L,2.0),new THREE.MeshBasicMaterial({map:coolTex}));f.position.set(x0-0.01,1.05,zc);f.rotation.y=-PI/2;G1.add(f);
     for(let k=0;k<=4;k++)box(0.05,2.1,0.05,M(0x8e959b),x0-0.03,0,z0+k*L/4,G1);lbl('워크인 냉장','#1f6fd1','#ffffff',2.0,0.3,x0-0.02,2.35,zc,-PI/2,G1);}
    /* 주방 싱크대 쪽(동쪽 가운데): 선반 */
-   {const x=14.8,zc=9.55,L=1.3;box(0.6,1.9,L,M(0xf2f2ef),x,0,zc,G1);const f=new THREE.Mesh(new THREE.PlaneGeometry(L,1.8),new THREE.MeshBasicMaterial({map:shelfTex(5,5)}));f.position.set(x-0.31,0.95,zc);f.rotation.y=-PI/2;G1.add(f);}   /* 출구 시야(z10.4~12.6)를 가리지 않게 북쪽으로 축소 */
+   {const x=EX-0.4,zc=10.9,L=3.6;box(0.6,1.9,L,M(0xf2f2ef),x,0,zc,G1);const f=new THREE.Mesh(new THREE.PlaneGeometry(L,1.8),new THREE.MeshBasicMaterial({map:shelfTex(5,5)}));f.position.set(x-0.31,0.95,zc);f.rotation.y=-PI/2;G1.add(f);}
    /* 계산대 + 담배 쇼케이스 — 식당 테이블 맨 뒤쪽 (대표님 #35681) */
    {const cx=6.0,cz=16.4;box(3.0,0.95,0.65,M(0xe9e7e2),cx,0,cz,G1);box(3.05,0.04,0.7,M(0x2f6db5),cx,0.95,cz,G1);box(0.35,0.28,0.3,M(0x2a2c30),cx-0.7,0.99,cz,G1);box(0.3,0.04,0.2,M(0x3a3c40),cx+0.4,0.99,cz,G1);
     box(3.4,1.9,0.35,M(0x3b3f45),cx,0.4,Z1-0.25,G1);for(let r=0;r<5;r++)box(3.2,0.22,0.02,BM([0xd8322a,0x2f6db5,0xf2f2f2,0x48a868,0xf2c14e][r]),cx,0.55+r*0.33,Z1-0.44,G1);
     lbl('GS25','#1f6fd1','#ffffff',1.6,0.4,cx,2.5,Z1-0.45,PI,G1);}
-   /* GS25 정문(동쪽 자동문 z10.4~12.6) 주변: 입구 매트·안내·장바구니·커피/온장고 — 출구 동선(x15.5~18,z10.4~12.6)은 비움 */
-   box(1.6,0.015,2.0,M(0x2f3a44),17.0,0.01,11.5,G1);lbl('어서 오세요 · GS25','#1f6fd1','#ffffff',1.5,0.22,17.9,2.45,11.5,-PI/2,G1);
-   lbl('출구','#1f9d55','#ffffff',0.6,0.2,17.9,2.2,11.5,-PI/2,G1);
-   for(let k=0;k<4;k++)box(0.42,0.16,0.3,M(0x1f6fd1),16.9,0.05+k*0.15,9.7,G1);   /* 장바구니 탑 */
-   {const x=8.3,z=16.4;box(0.7,1.5,0.55,M(0x3b3f45),x,0,z,G1);box(0.5,0.35,0.02,BM(0x9fd3f0),x,1.05,z-0.29,G1);
-    lbl('카페25 커피','#5a3a22','#ffffff',0.65,0.2,x,1.62,z-0.29,PI,G1);
-    box(0.7,0.85,0.55,M(0xe9e7e2),x+0.85,0,z,G1);box(0.6,0.5,0.02,GLS(0xffd9a0,0.55),x+0.85,0.25,z-0.29,G1);
-    lbl('호빵 · 온장고','#e8452c','#ffffff',0.65,0.18,x+0.85,0.95,z-0.29,PI,G1);}   /* 계산대 옆 커피·온장고 */
-   lbl('ATM · 무인택배','#ffffff','#1f6fd1',1.6,0.22,0.35,2.35,2.1,PI/2,G1);
-   lbl('전자레인지 · 온수','#ffffff','#333333',1.6,0.22,0.35,2.0,6.0,PI/2,G1);
 
    /* ---- 1·2층 화장실: 3층과 같은 구조 (여: 세면대·걸레 개수대·칸2 / 남: 세면대·소변기2·칸1) ---- */
    const buildBath=(g,dark,fl)=>{
      const TL=dark?BM(0x35373b):M(0xf3f3f1),PM=dark?BM(0x2e3034):M(0xbfc8d2),WH=dark?BM(0x4a4d52):M(0xffffff),
-           FL=dark?BM(0x26282c):M(0x6b6e72),DM=dark?BM(0x3a3c40):M(0xa9b4c0),GL=dark?BM(0x22262c):BM(0xcfe3ee);
+           FL=dark?BM(0x26282c):M(0x6b6e72),DM=dark?BM(0x3a3c40):M(0xc9b9a3),GL=dark?BM(0x22262c):BM(0xcfe3ee);
      const panelM=BM(dark?0x2c2e32:0x9aa0a6);   /* 1층은 처음엔 꺼짐, 스위치로 켬 / 2층은 계속 꺼짐 */
      const wc=(x,z,yaw)=>{const q=new THREE.Group();q.position.set(x,0,z);q.rotation.y=yaw;g.add(q);
        box(0.42,0.36,0.17,WH,0,0.6,0.1,q);box(0.45,0.035,0.2,WH,0,0.8,0.1,q);
@@ -1106,63 +1092,53 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
        box(0.9,0.08,0.55,dark?BM(0x3c3e42):M(0xe9e6e0),0,0.8,0.28,q);box(0.9,0.8,0.04,PM,0,0,0.54,q);
        cyl(0.17,0.13,0.06,WH,0,0.84,0.3,18,q);box(0.04,0.18,0.04,STEEL,0,0.88,0.07,q);box(0.03,0.03,0.14,STEEL,0,1.04,0.13,q);
        box(0.8,0.9,0.01,dark?BM(0x30363c):M(0xcfd9de),0,1.12,0.01,q);};
-     const rdoor2=(cx,txt,cl,cz,ry)=>{const q=new THREE.Group();q.position.set(cx,0,cz===undefined?CZN:cz);q.rotation.y=ry||0;g.add(q);
+     const rdoor2=(cx,txt,cl)=>{const q=new THREE.Group();q.position.set(cx,0,CZN);g.add(q);
        const lf=new THREE.Group();lf.position.set(-0.465,0,0.05);q.add(lf);
        box(0.93,2.06,0.04,dark?BM(0x2f3a36):GLS(0x8fb8aa,0.9),0.465,0,0,lf);
        box(0.93,0.42,0.03,dark?BM(0x2f3a36):GLS(0x8fb8aa,0.9),0,2.12,0.04,q);
        box(0.98,0.05,0.07,STEEL,0,2.06,0.02,q);box(0.04,2.6,0.06,STEEL,-0.49,0,0.02,q);box(0.04,2.6,0.06,STEEL,0.49,0,0.02,q);
        box(0.03,0.9,0.03,STEEL,0.8,0.6,0.07,lf);
        lbl(txt,cl,'#ffffff',0.18,0.18,0.465,1.82,0.04,0,lf);
-       DYN.push(lf);const c=ry?col(cx-0.15,cx+0.02,cz-0.48,cz+0.48):col(cx-0.48,cx+0.48,CZN-0.02,CZN+0.15);c.fl=12;
-       SWINGS.push({g:lf,cx,cz:cz===undefined?CZN:cz,a:0,c});};
+       DYN.push(lf);const c=col(cx-0.48,cx+0.48,CZN-0.02,CZN+0.15);c.fl=12;
+       SWINGS.push({g:lf,cx,cz:CZN,a:0,c});};
      /* 여자화장실 (3층과 같은 자리·구조) */
-     {const RX0=13.1,RX1=16.6,RZ0=1.6,PMW=dark?BM(0x2e3034):M(0xd8cfc2);
+     {const RX0=13.1,RX1=16.6,RZ0=1.6;
       box(RX1-RX0,0.02,CZN-RZ0,FL,(RX0+RX1)/2,0.005,(RZ0+CZN)/2,g);box(RX1-RX0,0.04,CZN-RZ0,TL,(RX0+RX1)/2,HH-0.04,(RZ0+CZN)/2,g);
       box(0.15,HH,CZN-RZ0,TL,RX0-0.075,0,(RZ0+CZN)/2,g);box(RX1-RX0+0.3,HH,0.15,TL,(RX0+RX1)/2,0,RZ0-0.075,g);box(0.15,HH,CZN-RZ0,TL,RX1+0.075,0,(RZ0+CZN)/2,g);
       box(1.2,0.03,0.5,panelM,(RX0+RX1)/2,HH-0.09,3.8,g);
-      /* 3층과 동일: 서쪽 벽 세면대 1개(동쪽을 봄)+거울+휴지 디스펜서 */
-      box(0.56,0.08,1.0,dark?BM(0x3c3e42):M(0xe9e6e0),RX0+0.28,0.8,2.45,g);box(0.04,0.8,1.0,PMW,RX0+0.54,0,2.45,g);
-      cyl(0.17,0.13,0.06,WH,RX0+0.3,0.84,2.45,18,g);box(0.04,0.18,0.04,STEEL,RX0+0.07,0.88,2.45,g);box(0.14,0.03,0.03,STEEL,RX0+0.13,1.04,2.45,g);
-      box(0.01,0.9,0.9,dark?BM(0x30363c):M(0xcfd9de),RX0+0.006,1.12,2.45,g);
-      box(0.12,0.4,0.3,WH,RX0+0.06,1.0,3.2,g);cyl(0.15,0.13,0.45,dark?BM(0x33363a):M(0x8a8d92),RX0+0.25,0,3.6,14,g);
-      {const mz=4.85;box(0.55,0.42,0.6,dark?BM(0x3c3e42):M(0xe4e2de),RX0+0.28,0,mz,g);box(0.45,0.02,0.5,dark?BM(0x2e3034):M(0x9fa3a6),RX0+0.3,0.4,mz,g);
+      sink(RX0,2.45,PI/2);
+      {const mz=4.85;box(0.55,0.42,0.6,dark?BM(0x3c3e42):M(0xe4e2de),RX0+0.28,0,mz,g);box(0.45,0.02,0.5,PM,RX0+0.3,0.4,mz,g);
        box(0.04,0.2,0.04,STEEL,RX0+0.05,0.62,mz,g);box(0.18,0.03,0.03,STEEL,RX0+0.13,0.8,mz,g);}
       const SX=15.0,sz=[RZ0,3.6,CZN-0.02];
-      for(const z of sz)box(RX1-SX,1.95,0.03,PMW,(SX+RX1)/2,0.1,z,g);
+      for(const z of sz)box(RX1-SX,1.95,0.03,PM,(SX+RX1)/2,0.1,z,g);
       for(let i=0;i<2;i++){const za=sz[i],zb=sz[i+1],c=(za+zb)/2,dA=c-0.45,dB=c+0.45;
-        box(0.03,1.95,dA-za,PMW,SX,0.1,(za+dA)/2,g);box(0.03,1.95,zb-dB,PMW,SX,0.1,(dB+zb)/2,g);
-        const dg=new THREE.Group();dg.position.set(SX,0,dA);dg.rotation.y=-PI/2-0.55;g.add(dg);
-        box(0.9,1.85,0.03,DM,0.45,0.12,0,dg);box(0.02,0.14,0.05,STEEL,0.82,1.0,0,dg);box(0.9,0.03,0.04,dark?BM(0x2a2c30):M(0x8f8578),0.45,1.97,0,dg);
-        wc(RX1,c,-PI/2);box(0.08,0.12,0.12,WH,RX1-0.7,0.75,za+0.2,g);}
+        box(0.03,1.95,dA-za,PM,SX,0.1,(za+dA)/2,g);box(0.03,1.95,zb-dB,PM,SX,0.1,(dB+zb)/2,g);
+        const dg=new THREE.Group();dg.position.set(SX,dA,0);dg.position.y=0;dg.position.z=dA;dg.rotation.y=-PI/2-0.55;g.add(dg);
+        box(0.9,1.85,0.03,DM,0.45,0.12,0,dg);wc(RX1,c,-PI/2);}
       {const wx=RX0+1.3;box(2.0,0.08,0.1,dark?BM(0x1c1e22):M(0x2a2c30),wx,1.75,RZ0+0.02,g);box(2.0,0.08,0.1,dark?BM(0x1c1e22):M(0x2a2c30),wx,2.37,RZ0+0.02,g);
-       for(const dx of [-0.98,0,0.98])box(0.06,0.62,0.1,dark?BM(0x1c1e22):M(0x2a2c30),wx+dx,1.79,RZ0+0.02,g);
        const wg=new THREE.Mesh(new THREE.PlaneGeometry(1.9,0.55),GL);wg.position.set(wx,2.07,RZ0+0.035);g.add(wg);}
       rdoor2(14.3,'여','#d6402b');}
-     /* 남자화장실: 3층과 완전히 같은 자리·구조 — 복도 끝 동쪽 벽(EX)에 문, 그 동쪽 방(x18~20.8,z3.6~8.75)
-        들어가면 오른쪽(남벽) 끝 세면대, 정면(동벽) 가운데 창문, 문 있는 서벽 따라 소변기 2개, 북쪽 끝 볼일 칸 */
-     {const X0=EX,X1=EX+2.8,ZN=3.6,ZS=GC;
-      box(X1-X0,0.02,ZS-ZN,FL,(X0+X1)/2,0.005,(ZN+ZS)/2,g);box(X1-X0,0.04,ZS-ZN,TL,(X0+X1)/2,HH-0.04,(ZN+ZS)/2,g);
-      box(0.15,HH,CZN-ZN,TL,X0-0.075,0,(ZN+CZN)/2,g);box(X1-X0+0.3,HH,0.15,TL,(X0+X1)/2,0,ZN-0.075,g);
-      box(0.15,HH,ZS-ZN+0.3,TL,X1+0.075,0,(ZN+ZS)/2,g);box(X1-X0+0.3,HH,0.15,TL,(X0+X1)/2,0,ZS+0.075,g);
-      box(1.2,0.03,0.5,panelM,X0+1.4,HH-0.09,6.8,g);box(1.2,0.03,0.5,panelM,X0+1.4,HH-0.09,4.6,g);
-      {const sx=X1-0.55;box(0.9,0.08,0.55,dark?BM(0x3c3e42):M(0xe9e6e0),sx,0.8,ZS-0.28,g);box(0.9,0.8,0.04,PM,sx,0,ZS-0.54,g);
-       cyl(0.17,0.13,0.06,WH,sx,0.84,ZS-0.3,18,g);box(0.04,0.18,0.04,STEEL,sx,0.88,ZS-0.07,g);box(0.03,0.03,0.14,STEEL,sx,1.04,ZS-0.13,g);
-       box(0.8,0.9,0.01,dark?BM(0x30363c):M(0xcfd9de),sx,1.12,ZS-0.006,g);}
-      {const wz=6.0;box(0.1,0.08,1.8,dark?BM(0x1c1e22):M(0x2a2c30),X1-0.02,1.4,wz,g);box(0.1,0.08,1.8,dark?BM(0x1c1e22):M(0x2a2c30),X1-0.02,2.3,wz,g);
-       for(const dz of [-0.88,0,0.88])box(0.1,0.9,0.06,dark?BM(0x1c1e22):M(0x2a2c30),X1-0.02,1.44,wz+dz,g);
-       const wg=new THREE.Mesh(new THREE.PlaneGeometry(1.7,0.85),GL);wg.position.set(X1-0.035,1.86,wz);wg.rotation.y=-PI/2;g.add(wg);}
-      for(const z of [6.25,5.35])ur(X0,z,PI/2);
-      box(0.45,0.75,0.03,PM,X0+0.23,0.5,5.8,g);
-      {const PZ=5.0,DA=X1-1.05,DB=X1-0.2;
-       box(DA-X0,1.95,0.03,PM,(X0+DA)/2,0.1,PZ,g);box(X1-DB,1.95,0.03,PM,(DB+X1)/2,0.1,PZ,g);
-       const dg=new THREE.Group();dg.position.set(DB,0,PZ);dg.rotation.y=PI+0.55;g.add(dg);
-       box(DB-DA,1.85,0.03,DM,(DB-DA)/2,0.12,0,dg);box(0.04,0.14,0.04,STEEL,DB-DA-0.08,1.0,0.03,dg);
-       wc(X0,(ZN+PZ)/2,PI/2);box(0.12,0.12,0.08,WH,X0+0.4,0.75,ZN+0.06,g);}
-      rdoor2(EX,'남','#2f6db5',(CZN+GC)/2,-PI/2);}
+     /* 남자화장실 (북쪽 띠 동쪽, 같은 구성: 세면대·소변기2·칸1·창문) */
+     {const MX0=16.6,MX1=20.8,MZ0=0.45;
+      box(MX1-MX0,0.02,CZN-MZ0,FL,(MX0+MX1)/2,0.005,(MZ0+CZN)/2,g);box(MX1-MX0,0.04,CZN-MZ0,TL,(MX0+MX1)/2,HH-0.04,(MZ0+CZN)/2,g);
+      box(0.15,HH,CZN-MZ0,TL,MX0-0.075,0,(MZ0+CZN)/2,g);box(MX1-MX0+0.3,HH,0.15,TL,(MX0+MX1)/2,0,MZ0-0.075,g);
+      box(0.15,HH,CZN-MZ0,TL,MX1+0.075,0,(MZ0+CZN)/2,g);
+      box(MX1-EX,HH,0.15,TL,(EX+MX1)/2,0,CZN+0.02,g);   /* 남쪽 벽 동쪽 구간 (문 자리는 복도 벽에서 뚫림) */
+      box(1.2,0.03,0.5,panelM,(MX0+MX1)/2,HH-0.09,3.0,g);
+      for(const z of [1.7,2.6])ur(MX0,z,PI/2);
+      box(0.45,0.75,0.03,PM,MX0+0.23,0.5,2.15,g);
+      /* 볼일 칸: 북동쪽 모서리, 대변기는 북벽 */
+      {const PZ=2.3,PX=18.7;box(MX1-PX,1.95,0.03,PM,(PX+MX1)/2,0.1,PZ,g);box(0.03,1.95,PZ-MZ0,PM,PX,0.1,(MZ0+PZ)/2,g);
+       const dg=new THREE.Group();dg.position.set(PX+0.85,0,PZ);dg.rotation.y=0.55;g.add(dg);box(0.85,1.85,0.03,DM,-0.42,0.12,0,dg);
+       wc(19.75,MZ0,0);}
+      sink(19.9,CZN-0.02,PI);   /* 세면대: 남벽 동쪽 */
+      {const wz=3.4;box(0.1,0.08,1.8,dark?BM(0x1c1e22):M(0x2a2c30),MX1-0.02,1.4,wz,g);box(0.1,0.08,1.8,dark?BM(0x1c1e22):M(0x2a2c30),MX1-0.02,2.3,wz,g);
+       const wg=new THREE.Mesh(new THREE.PlaneGeometry(1.7,0.85),GL);wg.position.set(MX1-0.035,1.86,wz);wg.rotation.y=-PI/2;g.add(wg);}
+      rdoor2(17.3,'남','#2f6db5');}
      if(fl===1){ /* 1층만 불 켜기 스위치 (문 옆) */
        const st={on:false};
        const pl1=new THREE.PointLight(0xfff4e0,0,7);pl1.position.set(14.85,2.5,3.6);g.add(pl1);
-       const pl2=new THREE.PointLight(0xfff4e0,0,7);pl2.position.set(19.4,2.5,6.2);g.add(pl2);
+       const pl2=new THREE.PointLight(0xfff4e0,0,7);pl2.position.set(18.7,2.5,3.0);g.add(pl2);
        INTER.push({x:14.3,z:CZN+0.55,r:1.4,anyF:true,cond:()=>CURF===1,label:()=>st.on?'화장실 불 끄기':'화장실 불 켜기',
          act:()=>{st.on=!st.on;panelM.color.setHex(st.on?0xffffff:0x9aa0a6);pl1.intensity=st.on?0.9:0;pl2.intensity=st.on?0.9:0;toast(st.on?'1층 화장실 불을 켰어요':'1층 화장실 불을 껐어요');}});}
    };
@@ -1173,18 +1149,17 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
    buildBath(G2,true,2);   /* 2층 화장실은 불 꺼진 상태 유지 */
    /* 1·2층 충돌 (fl=12: 1·2층 공통, 1: 1층만) */
    const fc=(f,x0,x1,z0,z1)=>{const c=col(x0,x1,z0,z1);c.fl=f;return c;};
-   fc(12,-0.4,0.06,0,DZ);fc(12,EX-0.06,EX+0.4,GC,10.4);fc(12,EX-0.06,EX+0.4,12.6,DZ);fc(2,EX-0.06,EX+0.4,10.4,12.6);fc(12,EX-0.05,EX+0.15,3.6,6.675);fc(12,EX-0.05,EX+0.15,7.675,GC);fc(12,0,EX,DZ-0.06,DZ+0.4);fc(12,0,GX,-0.4,0.06);fc(12,STX,EX,-0.4,0.06);
-   fc(12,STX,11.45,CZN-0.05,CZN+0.15);fc(12,12.75,13.82,CZN-0.05,CZN+0.15);fc(12,14.78,EX,CZN-0.05,CZN+0.15);fc(12,STX,11.3,0,CZN-0.05);fc(12,11.3,12.95,0,3.85);
+   fc(12,-0.4,0.06,0,DZ);fc(12,EX-0.06,EX+0.4,5.6,6.0);fc(12,EX-0.06,EX+0.4,8.3,DZ);fc(2,EX-0.06,EX+0.4,6.0,8.3);fc(12,0,EX,DZ-0.06,DZ+0.4);fc(12,0,GX,-0.4,0.06);fc(12,STX,EX,-0.4,0.06);
+   fc(12,STX,11.45,CZN-0.05,CZN+0.15);fc(12,12.75,13.82,CZN-0.05,CZN+0.15);fc(12,14.78,16.85,CZN-0.05,CZN+0.15);fc(12,17.75,EX,CZN-0.05,CZN+0.15);fc(12,STX,11.3,0,CZN-0.05);fc(12,11.3,12.95,0,3.85);
    /* 1·2층 화장실 내부 충돌 (3층과 같은 구조) */
-   fc(12,12.95,13.1,1.6,CZN);fc(12,13.1,16.6,1.45,1.6);fc(12,16.45,16.75,1.6,CZN);
+   fc(12,12.95,13.1,1.6,CZN);fc(12,13.1,16.6,1.45,1.6);fc(12,16.45,16.75,0.45,CZN);fc(12,16.6,20.8,0.3,0.45);fc(12,20.65,20.95,0.45,CZN);
    fc(12,13.1,13.67,1.95,2.95);fc(12,13.1,13.66,4.55,5.15);fc(12,15.0,16.6,1.6,1.63);fc(12,15.0,16.6,3.57,3.63);fc(12,15.0,16.6,5.55,5.6);
    fc(12,14.98,15.02,1.6,2.15);fc(12,14.98,15.02,3.05,4.15);fc(12,14.98,15.02,5.05,5.58);fc(12,15.25,16.6,2.3,2.9);fc(12,15.25,16.6,4.3,4.9);
-   fc(12,EX-0.15,EX,3.6,CZN);fc(12,EX,20.8,3.45,3.6);fc(12,20.8,20.95,3.6,GC);fc(12,EX,20.8,GC,GC+0.15);
-   fc(12,EX,EX+0.36,5.1,6.5);fc(12,EX,19.75,4.97,5.03);fc(12,20.6,20.8,4.97,5.03);fc(12,EX,EX+0.85,4.05,4.55);fc(12,19.78,20.72,GC-0.57,GC);
+   fc(12,EX,20.8,CZN-0.05,CZN+0.15);fc(12,16.6,17.0,1.25,3.05);fc(12,18.68,18.72,0.45,2.3);fc(12,18.7,20.8,2.27,2.33);fc(12,19.45,20.05,0.45,1.3);fc(12,19.43,20.37,5.0,5.6);
    fc(12,GX-0.1,GX+0.1,0,6.2);fc(12,GX-0.1,GX+0.1,8.1,GC);fc(12,GX,EX,GC-0.12,GC+0.12);
    for(const [tx,tz] of [[2.9,2.0],[5.3,2.0],[2.9,5.0],[5.3,5.0]])fc(1,tx-0.55,tx+0.55,tz-0.85,tz+0.85);
    fc(1,0,0.75,0.8,7.4);fc(1,0,0.92,9.0,14.5);fc(1,1.25,1.95,9.2,14.25);for(const x of [2.9,4.3,5.7,7.1,8.5])fc(1,x-0.31,x+0.31,9.7,14.1);
-   fc(1,10.3,13.9,GC+0.12,GC+0.85);fc(1,16.65,17.15,9.5,9.9);fc(1,7.9,9.55,16.1,16.7);fc(1,4.5,7.5,16.05,16.75);fc(1,4.3,7.7,Z1-0.45,DZ);fc(1,15.9,EX,13.2,17.6);fc(1,14.5,15.1,8.85,10.25);
+   fc(1,10.3,13.9,GC+0.12,GC+0.85);fc(1,4.5,7.5,16.05,16.75);fc(1,4.3,7.7,Z1-0.45,DZ);fc(1,15.9,EX,13.2,17.6);fc(1,EX-0.7,EX,9.1,12.7);
    fc(1,8.5,10.1,5.2,5.62);   /* 1층 아래(지하)로 내려가는 계단 입구는 막음 */
    EL.of1.position.y=-2*H;EL.of2.position.y=-H;EL.of1.visible=true;EL.of2.visible=true;   /* 1층=-6.4, 2층=-3.2, 3층=0 — 실제 높이로 쌓음 */
    /* ---- 옥상(CURF=4)·1층 밖(CURF=1)에서는 바깥 그룹(OUT)을 통째로 옮겨 바닥 높이를 맞춘다(setFloor) — 3층 외벽·옥상 구조물은 OUT.extra.
@@ -1243,15 +1218,10 @@ function elUpdate(dt){
   if(inCar&&EL.floor!==CURF)setFloor(EL.floor);EL.block.on=false;
   /* 실제 보행 계단: 중간참에서 서쪽→동쪽으로 건너면 한 층 위, 동쪽→서쪽이면 한 층 아래.
      층 판정만 바뀌고 위치·높이·화면은 그대로 이어진다(토스트·순간이동 없음). */
-  /* 층 판정은 절대 높이 연속성으로 정한다: 중간참을 건너는 프레임에 판정이 튀거나
-     건너는 지점을 놓쳐 층이 어긋나도(예: 3층인데 1층 판정이라 입구가 막힘) 스스로 복구된다. */
-  {const fh=floorH(pl.x,pl.z);
-   if(EL.gy!==undefined&&!pl.sit&&pl.x>6.8&&pl.x<10.1&&pl.z<5.6){
-     let best=CURF,bd=1e9,bg=(CURF-3)*H+fh;
-     for(let f=1;f<=4;f++){const g=(f-3)*H+fh,d=Math.abs(g-EL.gy);if(d<bd){bd=d;best=f;bg=g;}}
-     if(best!==CURF)setFloor(best);
-     EL.gy=bg;
-   }else EL.gy=(CURF-3)*H+fh;}
+  if(!pl.sit&&pl.z<2.45&&EL.px!==undefined){
+    if(CURF<4&&EL.px<8.46&&pl.x>=8.46)setFloor(CURF+1);
+    else if(CURF>1&&EL.px>=8.46&&pl.x<8.46)setFloor(CURF-1);
+  }
   EL.px=pl.x;
   /* 엘베 문은 칸이 있는 층에, 운행 중에는 층 사이를 연속으로 이동 */
   {const ef=EL.moving?EL.floor+(EL.target>EL.floor?1:-1)*Math.max(0,Math.min(1,EL.t/1.6)):EL.floor;
@@ -1287,7 +1257,7 @@ function elUpdate(dt){
    box(0.04,0.2,0.04,STEEL,RX0+0.05,0.62,mz);box(0.18,0.03,0.03,STEEL,RX0+0.13,0.8,mz);cyl(0.012,0.012,0.6,M(0xe8452c),RX0+0.45,0.42,mz-0.35,6).rotation.z=0.25;
    col(RX0,RX0+0.56,mz-0.3,mz+0.3);}
   /* 볼일 칸 2개 (동쪽 벽, 서쪽을 봄) — 빈 공간 없이 벽 끝까지 2칸 (대표님 #34878·#34894), 두 칸 문 모두 살짝 열어 2칸이 보이게 */
-  const SX=15.0, sz=[RZ0,3.6,CZN-0.02], DM=M(0xa9b4c0);
+  const SX=15.0, sz=[RZ0,3.6,CZN-0.02], DM=M(0xc9b9a3);
   for(const z of sz)box(RX1-SX,1.95,0.03,PM,(SX+RX1)/2,0.1,z);
   for(let i=0;i<2;i++){const za=sz[i],zb=sz[i+1],c=(za+zb)/2,dA=c-0.45,dB=c+0.45;
     box(0.03,1.95,dA-za,PM,SX,0.1,(za+dA)/2);box(0.03,1.95,zb-dB,PM,SX,0.1,(dB+zb)/2);   /* 칸 앞 칸막이 + 문 자리 */
@@ -1306,43 +1276,26 @@ function elUpdate(dt){
         사이에 스텐 난간(파란 수건), 계단 아래 분리수거함, 북쪽 큰 창 ---- */
 {
   const _stBefore=new Set(S.children);
-  const SG=M(0xb4b9be), SN=M(0x9b9590), SK=M(0x1c1c1e), ZF=5.5, LZ=2.5, UX0=6.95, UX1=8.42, DX0=8.5, DX1=10.1, N=10, RIS=0.16;
+  const SG=tmat(granite,1.25,0.6), SN=M(0x9b9590), SK=M(0x1c1c1e), ZF=5.5, LZ=2.5, UX0=6.95, UX1=8.42, DX0=8.5, DX1=10.1, N=10, RIS=0.16;
   /* 실제 보행 계단(꺾어 오르는 중간참 방식): 서쪽 계단 남쪽 입구(0m)→북쪽 중간참(+1.6m),
      동쪽 계단 남쪽 입구(0m)→북쪽 중간참(-1.6m). 중간참에서 건너면 층 기준이 바뀌어
      반대쪽 계단을 마저 오르내려 윗층/아랫층 복도로 나간다. 포탈 순간이동 없음. */
-  const TR=M(0xd9d3c6),NO=M(0x232326),YL=M(0xf2b51c),RS=M(0x6e6a63);
-  for(let i=0;i<N;i++){const z=ZF-(i+0.5)*0.3,h=RIS*(i+1),cx=(UX0+UX1)/2,w=UX1-UX0;
-    box(w,h,0.3,SG,cx,0,z);                                            /* 계단 몸체 */
-    box(w,0.045,0.36,TR,cx,h-0.045,z+0.02);                            /* 밝은 디딤판(踏板) */
-    box(w,0.05,0.07,NO,cx,h-0.05,z+0.17);                              /* 검은 코(nosing) */
-    box(w,0.016,0.05,YL,cx,h-0.016,z+0.155);                           /* 노란 안전선 */
-    box(w,0.15,0.025,RS,cx,h-0.16,z+0.16);                             /* 챌판(수직면) */
-    box(0.04,0.16,0.36,SK,UX0+0.02,h-0.02,z);box(0.04,0.16,0.36,SK,UX1-0.02,h-0.02,z);}   /* 양쪽 측판 */
+  for(let i=0;i<N;i++){const z=ZF-(i+0.5)*0.3,h=RIS*(i+1);box(UX1-UX0,h,0.3,SG,(UX0+UX1)/2,0,z);box(UX1-UX0,0.03,0.04,SN,(UX0+UX1)/2,h-0.03,z+0.13);box(0.02,0.14,0.34,SK,UX0+0.01,h,z-0.02);box(0.02,0.1,0.3,SK,UX1-0.01,h-0.1,z);}
   box(UX1-UX0,1.6,LZ,SG,(UX0+UX1)/2,0,LZ/2);                                   /* 서쪽 중간참 (+1.6m) */
-  box(UX1-UX0,0.03,LZ,TR,(UX0+UX1)/2,1.6,LZ/2);
-  box(UX1-UX0,0.035,0.09,YL,(UX0+UX1)/2,1.6,LZ-0.05);box(0.09,0.035,LZ,YL,UX1-0.05,1.6,LZ/2);   /* 중간참 가장자리 안전선 */
+  box(UX1-UX0,0.04,LZ,SN,(UX0+UX1)/2,1.6,LZ/2);
   col(GX,STX,-0.3,0.02);
-  for(let i=0;i<N;i++){const z=ZF-(i+0.5)*0.3,top=-RIS*i,cx=(DX0+DX1)/2,w=DX1-DX0;
-    box(w,top+3.2,0.3,SG,cx,-3.2,z);
-    box(w,0.045,0.36,TR,cx,top-0.045,z+0.02);
-    box(w,0.05,0.07,NO,cx,top-0.05,z+0.17);
-    box(w,0.016,0.05,YL,cx,top-0.016,z+0.155);
-    box(w,0.15,0.025,RS,cx,top-0.16,z+0.16);
-    box(0.04,0.16,0.36,SK,DX0+0.02,top-0.02,z);box(0.04,0.16,0.36,SK,DX1-0.02,top-0.02,z);}
+  for(let i=0;i<N;i++){const z=ZF-(i+0.5)*0.3,top=-RIS*i;box(DX1-DX0,top+3.2,0.3,SG,(DX0+DX1)/2,-3.2,z);box(DX1-DX0,0.03,0.04,SN,(DX0+DX1)/2,top-0.03,z+0.13);box(0.02,0.12,0.3,SK,DX0+0.01,top,z);box(0.02,0.12,0.3,SK,DX1-0.01,top,z);}
   box(DX1-DX0,1.6,LZ,SG,(DX0+DX1)/2,-3.2,LZ/2);                                /* 동쪽 중간참 (-1.6m) */
-  box(DX1-DX0,0.03,LZ,TR,(DX0+DX1)/2,-1.6,LZ/2);
-  box(DX1-DX0,0.035,0.09,YL,(DX0+DX1)/2,-1.6,LZ-0.05);box(0.09,0.035,LZ,YL,DX0+0.05,-1.6,LZ/2);
-  /* 동쪽은 두꺼운 벽 대신 스텐 난간 — 내려가는 계단과 분리수거함이 엘베 쪽에서 한눈에 보임 */
-  box(0.05,0.05,ZF,STEEL,DX1+0.06,0.95,ZF/2);box(0.05,0.05,ZF,STEEL,DX1+0.06,0.5,ZF/2);
-  for(let z=0.3;z<ZF;z+=0.85)cyl(0.02,0.02,0.95,STEEL,DX1+0.06,0,z,8);
-  col(DX1,DX1+0.14,0,ZF);
-  /* 북쪽 유리·벽 없음 — 계단과 난간만 */
+  box(DX1-DX0,0.04,LZ,SN,(DX0+DX1)/2,-1.6,LZ/2);
+  box(0.12,4.6,ZF,marbleWall,DX1+0.06,-1.6,ZF/2);                              /* 동쪽 벽 */
+  box(DX1-DX0+0.2,4.6,0.12,marbleWall,(DX0+DX1)/2,-1.6,0.06);                  /* 북쪽 벽 */
+  box(STX-DX1,4.6,ZF,marbleWall,(DX1+STX)/2,0,ZF/2);col(DX1,STX,0,ZF);        /* 엘베 쪽 벽 */
   /* 동쪽 계단 위로 지나가는 윗층 계단 밑판 (천장 뚫린 계단실) */
   {const sl2=Math.atan2(RIS,0.3),LL=Math.hypot(N*0.3,N*RIS);
    const slab=box(DX1-DX0,0.12,LL,SG,(DX0+DX1)/2,0,ZF-N*0.15);slab.rotation.x=-sl2;slab.position.y=2.32;
    const slab2=box(DX1-DX0,0.12,LZ,SG,(DX0+DX1)/2,1.6,LZ/2);}
   /* 중간참 난간 (북쪽 창 앞) + 가운데 난간은 계단 구간만, 중간참은 건널 수 있게 트임 */
-  col((UX1+DX0)/2-0.04,(UX1+DX0)/2+0.09,LZ+0.15,ZF-0.15);   /* 가운데 난간 충돌은 경사 구간만 — 입구와 중간참 건너기는 넓게 트임 */
+  col((UX1+DX0)/2-0.05,(UX1+DX0)/2+0.1,LZ,ZF+0.14);
   const sl=Math.atan2(RIS,0.3), L=Math.hypot(N*0.3,N*RIS), RX=(UX1+DX0)/2;
   const r1=box(0.05,0.05,L,STEEL,RX,0,ZF-N*0.15);r1.rotation.x=sl;r1.position.y=0.95+N*RIS/2;
   const r2=box(0.05,0.05,L,STEEL,RX+0.05,0,ZF-N*0.15);r2.rotation.x=-sl;r2.position.y=0.95-N*RIS/2;
@@ -1350,19 +1303,11 @@ function elUpdate(dt){
     const o=new THREE.Mesh(new THREE.TorusGeometry(0.11,0.01,6,18),STEEL);o.scale.set(1,1.6,1);o.rotation.y=PI/2;o.position.set(RX,RIS*(i+1)+0.45,z-0.15);S.add(o);}
   {const gate=new THREE.Group();gate.name='gate';gate.position.set((DX0+DX1)/2,0,ZF-0.05);S.add(gate);EL.gate=gate;gate.visible=false;
    for(let i=0;i<7;i++)box(0.03,0.95,0.03,STEEL,-0.72+i*0.24,0,0,gate);box(1.55,0.05,0.04,STEEL,0,0.92,0,gate);box(1.55,0.05,0.04,STEEL,0,0.45,0,gate);}
-  {const wr1=box(0.05,0.05,L,STEEL,UX0+0.09,0,ZF-N*0.15);wr1.rotation.x=sl;wr1.position.y=0.92+N*RIS/2;      /* 서벽 손잡이 */
-   const wr2=box(0.05,0.05,L,STEEL,DX1-0.09,0,ZF-N*0.15);wr2.rotation.x=-sl;wr2.position.y=0.92-N*RIS/2;   /* 동벽 손잡이 */
-   for(let i=0;i<N;i+=2){const z=ZF-(i+0.5)*0.3;cyl(0.014,0.014,0.9,STEEL,UX0+0.09,RIS*(i+1),z,8);cyl(0.014,0.014,0.9,STEEL,DX1-0.09,-RIS*i,z,8);}
-   box(UX1-UX0,0.05,0.05,STEEL,(UX0+UX1)/2,2.52,0.38);box(DX1-DX0,0.05,0.05,STEEL,(DX0+DX1)/2,-0.68,0.38);   /* 중간참 북쪽 난간 */
-   for(const x of [7.1,7.7,8.3])cyl(0.014,0.014,0.9,STEEL,x,1.63,0.38,8);
-   for(const x of [8.65,9.3,9.95])cyl(0.014,0.014,0.9,STEEL,x,-1.57,0.38,8);
-   const LT=new THREE.MeshBasicMaterial({color:0xfff6dd});
-   box(0.2,0.04,2.7,LT,(UX0+UX1)/2,2.92,4.0);box(0.2,0.04,2.7,LT,(DX0+DX1)/2,2.92,4.0);box(0.24,0.04,0.24,LT,8.5,3.55,1.25);   /* 계단실 천장 조명 */
-   box(0.1,0.5,ZF,M(0x8a857c),UX0-0.02,0,ZF/2);box(0.1,0.5,ZF,M(0x8a857c),DX1+0.02,-1.6,ZF/2);}   /* 벽 걸레받이 마감 */
   cyl(0.035,0.035,1.0,STEEL,RX,0,ZF+0.08,12);{const k=new THREE.Mesh(new THREE.SphereGeometry(0.055,14,10),STEEL);k.position.set(RX,1.05,ZF+0.08);S.add(k);}
   for(const z of [ZF-1.1,ZF-1.6,ZF-2.6]){const y=0.95+(ZF-z)/0.3*RIS;for(const a of [-1,1]){const t=box(0.015,0.42,0.46,M(0x1f55c8),RX+a*0.035,0,z);t.position.y=y-0.42;t.rotation.x=sl;}box(0.08,0.02,0.46,M(0x1f55c8),RX,y,z).rotation.x=sl;}
-  /* 벽 쪽 파란 통 + 빗자루 (계단 중간) */
-  {const z=ZF-6.5*0.3,y=0.16*7;cyl(0.13,0.11,0.32,M(0x2f8de0),UX0+0.18,y,z,14);for(let k=0;k<4;k++)cyl(0.012,0.012,0.75,M([0x48a868,0xe8452c,0xf2c14e,0x2f6db5][k]),UX0+0.13+k*0.03,y+0.1,z,6);}
+  /* 벽 쪽 파란 통 + 빗자루 (사진 IMG_1158·1198: 아랫단 왼쪽 벽에 붙여 놓음) */
+  {const z=ZF-3.5*0.3,y=0.16*3;cyl(0.15,0.13,0.34,M(0x2f8de0),UX0+0.2,y,z,14);cyl(0.155,0.155,0.03,M(0xf2f2ee),UX0+0.2,y+0.32,z,14);
+   for(let k=0;k<6;k++)cyl(0.012,0.012,0.78,M([0x48a868,0xe8452c,0xf2c14e,0x2f6db5,0xd8322a,0x48a868][k]),UX0+0.12+(k%3)*0.05,y+0.1,z-0.15+(k>>1)*0.14,6);}
   /* 계단 앞 분리수거함 3개 (사진: 내려가는 계단 끝·엘리베이터 쪽) */
   /* 쓰레기통은 하나씩 따로 (대표님 #34213) — 엘리베이터 쪽 벽을 따라, 지나서 조금 걸어가면 내려가는 계단 */
   for(const [z,c] of [[4.0,0x3a3d42],[4.6,0x33363b]]){box(0.42,0.62,0.4,M(c),10.95,0,z);box(0.4,0.02,0.38,M(0x8fae4a),10.95,0.6,z);box(0.44,0.05,0.42,M(0x2c2f34),10.95,0.62,z);col(10.73,11.2,z-0.21,z+0.21);}
@@ -1382,23 +1327,8 @@ function elUpdate(dt){
   /* 계단실을 층마다 실제 높이에 복제: 1층(-2H, 지하행 게이트 보임)·2층(-H)·옥상(+H, 동쪽 계단 출구) */
   {const STG=new THREE.Group();for(const o of [...S.children])if(!_stBefore.has(o)&&o.name!=='umb')STG.add(o);S.add(STG);
    for(const [dy,gv] of [[-2*H,true],[-H,false],[H,false]]){const c=STG.clone(true);c.position.y=dy;c.traverse(o=>{if(o.name==='gate')o.visible=gv;});S.add(c);}}
-  /* 층별 계단 입구: 상인방 + 안내 표지 + 바닥 유도선 — 어느 쪽이 오르는/내리는 계단인지 한눈에 */
-  {const sgn=(t,bg,x,y,z,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.3,0.3),new THREE.MeshBasicMaterial({map:labelTex(t,bg,'#ffffff',256,60,34)}));m.position.set(x,y,z);m.rotation.y=ry||0;S.add(m);return m;};
-   for(const [dy,up,dn] of [[0,'계단 ↑ 옥상','계단 ↓ 2층'],[-H,'계단 ↑ 3층','계단 ↓ 1층'],[-2*H,'계단 ↑ 2층','지하 없음']]){
-     sgn(up,'#1f6fd1',7.68,dy+2.59,5.7);sgn(dn,dy===-2*H?'#8a8d92':'#1f9d55',9.3,dy+2.59,5.7);
-     sgn('계단','#232326',7.0,dy+2.3,5.95,PI/2);sgn('계단','#232326',7.02,dy+2.3,5.95,-PI/2);   /* 복도에서 보이는 돌출 표지 */
-     box(0.55,0.016,0.2,M(0x1f6fd1),7.68,dy+0.012,5.95);box(0.55,0.016,0.2,M(dy===-2*H?0x8a8d92:0x1f9d55),9.3,dy+0.012,5.95);}
-   sgn('출구 →','#1f9d55',17.86,-2*H+2.35,11.5,-PI/2);   /* 1층 출구 표지 (GS25 정문 위, 1층에만) */
-   {const e1=sgn('출구 EXIT →','#1f9d55',15.6,-2*H+2.35,11.5,-PI/2);e1.scale.set(1.7,1.5,1);
-    const e2=sgn('← 출구 EXIT','#1f9d55',15.62,-2*H+2.35,11.5,PI/2);e2.scale.set(1.7,1.5,1);
-    box(0.08,2.35,0.12,M(0x1f9d55),17.92,-2*H,10.38);box(0.08,2.35,0.12,M(0x1f9d55),17.92,-2*H,12.62);
-    box(0.08,0.14,2.36,M(0x1f9d55),17.92,-2*H+2.35,11.5);   /* 출구 녹색 문틀 — 멀리서도 보임 */
-    box(8.6,0.016,0.18,M(0x1f9d55),13.5,-2*H+0.014,11.5);
-    for(const x of [10.5,12.5,14.5,16.5])box(0.34,0.016,0.34,M(0x1f9d55),x,-2*H+0.016,11.5).rotation.y=PI/4;}   /* 출구 직선 유도선·화살표 */
-   box(2.2,0.016,0.14,M(0xf2b51c),8.2,-2*H+0.012,7.15);box(0.14,0.016,7.85,M(0xf2b51c),6.4,-2*H+0.012,11.07);box(9.0,0.016,0.14,M(0xf2b51c),10.9,-2*H+0.012,15.0);box(0.14,0.016,3.5,M(0xf2b51c),15.4,-2*H+0.012,13.25);box(2.6,0.016,0.14,M(0xf2b51c),16.7,-2*H+0.012,11.5);   /* 1층 계단 하단→카페 문→GS25→출구 유도선 (실제 동선) */
-   box(0.8,0.04,2.3,STEEL,18.15,-2*H,11.5);}   /* 1층 출구 문턱 */
 }
-/* ---- 복도 소품: 명패 매트 · 정수기 · 5단 선반 · 소화기 ---- */
+/* ---- 복도 소품: 명패 매트 · 정수기 · 5단 선반 · 소화기 · 분리수거함 · 우산통 ---- */
 {
   const matTex=ctex(512,320,(g)=>{g.fillStyle='#15161a';g.fillRect(0,0,512,320);g.strokeStyle='#3a3d44';g.lineWidth=6;g.strokeRect(8,8,496,304);
     g.fillStyle='#d8d4cc';g.font="800 52px 'Gothic A1',sans-serif";g.textAlign='center';g.fillText('세상을 섬기는',256,132);
@@ -1417,6 +1347,36 @@ function elUpdate(dt){
    box(0.34,0.06,0.32,M(0x55585c),x,0.08,z);
    box(0.02,0.1,0.02,M(0xf4f2ee),x-0.12,1.06,z+0.19);
    col(x-0.21,x+0.21,z-0.19,z+0.21);}
+  /* IMG_1159: 복도 쪽 검은 분리수거함 3개와 베이지색 우산통.
+     사진에서 파티션 옆 물건은 확인되지만 정확한 평면 위치/치수는 미확정이므로
+     통로를 남기는 범위에서 임시 배치 — 실제 화면 확인 후 위치 조정 필요. */
+  {
+    const binXs=[7.55,8.08,8.61], binZ=7.48;
+    const bagMat=new THREE.MeshLambertMaterial({color:0xe6e7e4,transparent:true,opacity:0.82,depthWrite:false});
+    for(let i=0;i<binXs.length;i++){
+      const x=binXs[i], bodyMat=M([0x292b2e,0x303236,0x27292c][i]);
+      box(0.43,0.43,0.44,bodyMat,x,0.08,binZ);
+      box(0.47,0.07,0.48,M(0x202225),x,0.50,binZ);
+      /* 봉투가 통 입구 아래로 내려오는 가장자리 */
+      box(0.39,0.12,0.39,bagMat,x,0.035,binZ);
+      box(0.25,0.015,0.24,M([0x315a91,0x9a3d43,0x3d4145][i]),x,0.54,binZ);
+      col(x-0.24,x+0.24,binZ-0.25,binZ+0.25);
+    }
+    /* 우산·잡동사니가 담긴 낮은 베이지색 수납통 */
+    const tubX=10.15,tubZ=7.55;
+    box(0.76,0.43,0.52,M(0xc9b99a),tubX,0.04,tubZ);
+    box(0.80,0.07,0.56,M(0xd8c8a8),tubX,0.43,tubZ);
+    box(0.66,0.045,0.42,M(0x4a4037),tubX,0.48,tubZ);
+    /* 우산 손잡이와 접힌 우산 몇 개가 통 안에 겹쳐 보이도록 */
+    for(let i=0;i<4;i++){
+      const ux=tubX-0.23+i*0.14, uz=tubZ-0.03+(i%2)*0.09;
+      const umbrella=cyl(0.035,0.045,0.76,M([0x242528,0x38383a,0x9b2027,0x4d837b][i]),ux,0.48,uz,8);
+      umbrella.rotation.z=(i-1.5)*0.10;
+      const handle=new THREE.Mesh(new THREE.TorusGeometry(0.045,0.012,6,12,Math.PI),M(0x252629));
+      handle.rotation.z=Math.PI;handle.position.set(ux,1.23,uz);S.add(handle);
+    }
+    col(tubX-0.42,tubX+0.42,tubZ-0.30,tubZ+0.30);
+  }
   /* 소화기 — 정수기 오른쪽, 유리벽 앞 */
   cyl(0.075,0.075,0.5,M(0xd8322a),10.86,0,9.10,14);
   cyl(0.03,0.03,0.1,M(0x1d1f22),10.86,0.5,9.10,10);
@@ -1781,7 +1741,7 @@ fan(EX-1.25,16.6,-PI/2+0.35,true); fan(9.45,GC+0.45,0.2,false);   /* 홀 북쪽 
   for(let x=1.5;x<EX-1;x+=2.6)for(let z=1.6;z<17.2;z+=2.6){
     const inCafe=(x<GX-0.5&&z<GC-0.5), inMain=(z>GC+0.6);
     if(!inCafe&&!inMain)continue;
-    pos.push([x,H-0.015,z]);
+    pos.push([x,H-0.06,z]);
   }
   const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1.2,0.03,0.3),panelMat,pos.length);
   const d=new THREE.Object3D();pos.forEach((p,i)=>{d.position.set(p[0],p[1],p[2]);d.updateMatrix();im.setMatrixAt(i,d.matrix);});S.add(im);
@@ -1865,7 +1825,7 @@ function updateAct(){cur=pickAction();const l=cur?(cur.it.label(cur.arg)):'';if(
 function collide(){if(!collide._m){collide._m=1;EL.markF3();}const r=0.27;for(let it=0;it<3;it++)for(const c of COL){if(!c.on||(c.fl?!(c.fl===CURF||(c.fl===12&&CURF<3)):(CURF!==3&&c.f3)))continue;const nx=Math.max(c.x0,Math.min(pl.x,c.x1)),nz=Math.max(c.z0,Math.min(pl.z,c.z1));const dx=pl.x-nx,dz=pl.z-nz,d2=dx*dx+dz*dz;
   if(d2<r*r){if(d2>1e-9){const d=Math.sqrt(d2);pl.x=nx+dx/d*r;pl.z=nz+dz/d*r;}else{const l=pl.x-c.x0,rr=c.x1-pl.x,b=pl.z-c.z0,t=c.z1-pl.z,m=Math.min(l,rr,b,t);if(m===l)pl.x=c.x0-r;else if(m===rr)pl.x=c.x1+r;else if(m===b)pl.z=c.z0-r;else pl.z=c.z1+r;}}}}
 function floorH(x,z){if(z>=0&&z<5.5&&x>6.95&&x<10.1){if(z<2.5)return x<8.46?1.6:-1.6;const t=(5.5-z)/3;return x<8.42?1.6*t:-1.6*t;}return 0;}   /* 계단 경사면 그대로 연속 높이: 서쪽 0→+1.6, 동쪽 0→-1.6 (중간참에서 층 판정만 바뀜) */
-function zoneOf(x,z){if(z<CZN-0.02&&z>3.9&&x>11.4&&x<12.85)return['엘리베이터','1·2·3층 버튼을 눌러 보세요'];if(CURF===1&&x>18.9){if(x>22.2&&x<33.8)return['대종로','GS25 옥계프리미엄점 앞 도로'];if(x>=33.8)return['대종로 건너편','새마을금고 · 충일교회 · 상가'];if(z>18.6)return['대종로71번길','골목 · 옥계빌라맨션'];return['인도','GS25 옥계프리미엄점 앞'];}if(CURF===4)return['옥상','사진 없어 일반적인 옥상으로 추정 · 출입 박스로 3층'];if(CURF!==3){if(z<CZN-0.02&&x>13.1&&x<16.6)return[CURF+'층 여자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(x>EX&&z<GC)return[CURF+'층 남자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(z<CZN-0.02)return[CURF+'층 계단실','계단으로 걸어서 다른 층에 갈 수 있어요'];if(CURF===2)return['2층','불 꺼진 빈 임대 공간'];if(x>GX&&z<GC)return['1층 복도','카페 쪽 문으로 GS25에 들어가요'];return['1층 GS25','편의점 (대표님 기억 기준)'];}if(z<CZN-0.02&&x>13.1&&x<16.6)return['여자화장실','세면대 1개 · 걸레 세면대 1개 · 볼일 칸 2개'];if(x>EX&&z<GC)return['남자화장실','세면대 1개 · 볼일 칸 · 소변기 2개'];if(x<GX&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
+function zoneOf(x,z){if(z<CZN-0.02&&z>3.9&&x>11.4&&x<12.85)return['엘리베이터','1·2·3층 버튼을 눌러 보세요'];if(CURF===1&&x>18.9){if(x>22.2&&x<33.8)return['대종로','GS25 옥계프리미엄점 앞 도로'];if(x>=33.8)return['대종로 건너편','새마을금고 · 충일교회 · 상가'];if(z>18.6)return['대종로71번길','골목 · 옥계빌라맨션'];return['인도','GS25 옥계프리미엄점 앞'];}if(CURF===4)return['옥상','사진 없어 일반적인 옥상으로 추정 · 출입 박스로 3층'];if(CURF!==3){if(z<CZN-0.02&&x>13.1&&x<16.6)return[CURF+'층 여자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(z<CZN-0.02&&x>=16.6)return[CURF+'층 남자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(z<CZN-0.02)return[CURF+'층 계단실','계단으로 걸어서 다른 층에 갈 수 있어요'];if(CURF===2)return['2층','불 꺼진 빈 임대 공간'];if(x>GX&&z<GC)return['1층 복도','카페 쪽 문으로 GS25에 들어가요'];return['1층 GS25','편의점 (대표님 기억 기준)'];}if(z<CZN-0.02&&x>13.1&&x<16.6)return['여자화장실','세면대 1개 · 걸레 세면대 1개 · 볼일 칸 2개'];if(x>EX&&z<GC)return['남자화장실','세면대 1개 · 볼일 칸 · 소변기 2개'];if(x<GX&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
 
 /* ---------- minimap ---------- */
 const mapC=$('map'),mg=mapC.getContext('2d'),MW=300,MH=279;
