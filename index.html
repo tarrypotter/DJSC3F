@@ -508,30 +508,32 @@ const doorA=autoDoor(false,GX,7.15,1.9);
   {const MZ=(CZN+GC)/2;wallX(EX,CZN,GC,HC,marbleWall,[{a:MZ-0.5,b:MZ+0.5,y0:0,y1:2.1}],1);col(EX-0.05,EX+0.15,CZN,MZ-0.48);col(EX-0.05,EX+0.15,MZ+0.48,GC);
    const mLeaf=rdoor(0,'남','#2f6db5',grp(EX,MZ,-PI/2));DYN.push(mLeaf);
    SWINGS.push({g:mLeaf,cx:EX,cz:MZ,a:0,c:col(EX-0.15,EX+0.02,MZ-0.48,MZ+0.48)});
-   /* 남자화장실 내부 (대표님 #34597): 문 열면 바로 왼쪽에 세면대, 그 맞은편에 가로로 긴 볼일 칸,
-      들어가서 왼쪽으로 꺾으면 소변기 2개 */
-   const X0=EX,X1=EX+3.2,ZA=5.9,ZU=3.6,ZS=GC,AX=EX+1.6,TL=M(0xf3f3f1),PM=M(0xbfc8d2),WH=M(0xffffff);
-   floor(X0,X1,ZA,ZS,tmat(kfloorTex,(X1-X0)/0.6,(ZS-ZA)/0.6),0.004);floor(AX,X1,ZU,ZA,tmat(kfloorTex,(X1-AX)/0.6,(ZA-ZU)/0.6),0.004);
-   ceil(X0,X1,ZA,ZS,HC);ceil(AX,X1,ZU,ZA,HC);
-   box(AX-X0,HC,0.15,TL,(X0+AX)/2,0,ZA-0.075);col(X0,AX,ZA-0.15,ZA);                 /* 세면대 뒤 벽 (북) */
-   box(0.15,HC,ZA-ZU,TL,AX-0.075,0,(ZU+ZA)/2);col(AX-0.15,AX,ZU,ZA);                 /* 소변기 쪽 서벽 */
-   box(X1-AX+0.15,HC,0.15,TL,(AX+X1)/2,0,ZU-0.075);col(AX,X1,ZU-0.15,ZU);            /* 소변기 뒤 벽 (북) */
-   box(0.15,HC,ZS-ZU+0.15,TL,X1+0.075,0,(ZU+ZS)/2);col(X1,X1+0.15,ZU,ZS);            /* 동벽 */
-   box(X1-X0+0.15,HC,0.15,TL,(X0+X1)/2,0,ZS+0.075);col(X0,X1,ZS,ZS+0.15);            /* 남벽 */
-   {const lp=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.5),panelMat);lp.rotation.x=PI/2;lp.position.set(X0+1.6,HC-0.01,7.2);S.add(lp);
-    const l2=lp.clone();l2.position.set(AX+0.8,HC-0.01,4.6);S.add(l2);}
-   /* 세면대 2개 + 거울 (문 바로 왼쪽, 북벽에 붙어 남쪽을 봄) */
-   box(0.8,0.08,0.55,M(0xe9e6e0),X0+0.8,0.8,ZA+0.28);box(0.8,0.8,0.04,PM,X0+0.8,0,ZA+0.54);   /* 세면대 1개 (대표님 #34609) */
-   for(const x of [X0+0.8]){cyl(0.17,0.13,0.06,WH,x,0.84,ZA+0.3,20);box(0.04,0.18,0.04,STEEL,x,0.88,ZA+0.07);box(0.03,0.03,0.14,STEEL,x,1.04,ZA+0.13);}
-   box(0.75,0.9,0.01,M(0xcfd9de),X0+0.8,1.12,ZA+0.006);col(X0+0.38,X0+1.22,ZA,ZA+0.57);
-   /* 볼일 칸 (세면대 맞은편, 가로로 길게: 문은 북쪽) */
-   {const SZ=7.55,sx0=X0+0.9,sx1=X1;box(0.03,1.95,ZS-SZ,PM,sx0,0.1,(SZ+ZS)/2);box(0.25,1.95,0.03,PM,sx0+0.125,0.1,SZ);box(0.4,1.95,0.03,PM,sx1-0.2,0.1,SZ);
-    const dg=grp(sx0+0.25,SZ,-0.5);box(1.0,1.85,0.03,PM,0.5,0.12,0,dg);
-    const cx=sx0+0.95;cyl(0.17,0.14,0.4,WH,cx,0,ZS-0.62,18);box(0.38,0.42,0.18,WH,cx,0.38,ZS-0.12);box(0.36,0.03,0.44,M(0xf6f6f6),cx,0.4,ZS-0.56);
-    col(sx0,sx1,SZ,ZS);}
-   /* 소변기 2개 (왼쪽으로 꺾어 들어간 곳, 북벽) */
-   for(const x of [AX+0.55,AX+1.2]){box(0.36,0.62,0.32,WH,x,0.45,ZU+0.16);box(0.28,0.4,0.05,M(0xe6e6e6),x,0.55,ZU+0.33);cyl(0.02,0.02,0.3,STEEL,x,1.07,ZU+0.06,8);}
-   box(0.03,0.75,0.45,PM,AX+0.875,0.5,ZU+0.23);col(AX,X1,ZU,ZU+0.35);
+   /* 남자화장실 내부 — 대표님이 그린 배치도 (사진 IMG_1226): 들어가면(동쪽) 오른쪽 벽에 세면대 1개,
+      정면 끝벽 가운데 창문, 문이 있는 벽을 따라 왼쪽으로 소변기 2개, 그 끝 모서리에 볼일 칸 */
+   const X0=EX,X1=EX+2.8,ZN=3.6,ZS=GC,TL=M(0xf3f3f1),PM=M(0xbfc8d2),WH=M(0xffffff);
+   floor(X0,X1,ZN,ZS,tmat(kfloorTex,(X1-X0)/0.6,(ZS-ZN)/0.6),0.004);ceil(X0,X1,ZN,ZS,HC);
+   box(0.15,HC,ZN-0.0+0.0+(CZN-ZN),TL,X0-0.075,0,(ZN+CZN)/2);col(X0-0.15,X0,ZN,CZN);   /* 서벽 (복도 북쪽 구간) */
+   box(X1-X0+0.3,HC,0.15,TL,(X0+X1)/2,0,ZN-0.075);col(X0,X1,ZN-0.15,ZN);               /* 북벽 */
+   box(0.15,HC,ZS-ZN+0.3,TL,X1+0.075,0,(ZN+ZS)/2);col(X1,X1+0.15,ZN,ZS);                /* 동벽 (정면 끝벽) */
+   box(X1-X0+0.3,HC,0.15,TL,(X0+X1)/2,0,ZS+0.075);col(X0,X1,ZS,ZS+0.15);               /* 남벽 */
+   {const lp=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.5),panelMat);lp.rotation.x=PI/2;lp.position.set(X0+1.4,HC-0.01,6.8);S.add(lp);
+    const l2=lp.clone();l2.position.set(X0+1.4,HC-0.01,4.6);S.add(l2);}
+   /* 세면대 1개 + 거울 (들어가서 오른쪽 = 남벽, 문 바로 앞쪽) */
+   {const sx=X0+1.05;box(0.8,0.08,0.55,M(0xe9e6e0),sx,0.8,ZS-0.28);box(0.8,0.8,0.04,PM,sx,0,ZS-0.54);
+    cyl(0.17,0.13,0.06,WH,sx,0.84,ZS-0.3,20);box(0.04,0.18,0.04,STEEL,sx,0.88,ZS-0.07);box(0.03,0.03,0.14,STEEL,sx,1.04,ZS-0.13);
+    box(0.75,0.9,0.01,M(0xcfd9de),sx,1.12,ZS-0.006);col(sx-0.42,sx+0.42,ZS-0.57,ZS);}
+   /* 정면 끝벽(동벽) 가운데 창문 */
+   {const wz=(ZN+ZS)/2;box(0.1,0.08,1.8,M(0x2a2c30),X1-0.02,1.4,wz);box(0.1,0.08,1.8,M(0x2a2c30),X1-0.02,2.3,wz);
+    for(const dz of [-0.88,0,0.88])box(0.1,0.9,0.06,M(0x2a2c30),X1-0.02,1.44,wz+dz);
+    const g=new THREE.Mesh(new THREE.PlaneGeometry(1.7,0.85),new THREE.MeshBasicMaterial({color:0xcfe3ee}));g.position.set(X1-0.035,1.86,wz);g.rotation.y=-PI/2;S.add(g);}
+   /* 소변기 2개 (문 있는 서벽을 따라 왼쪽=북쪽으로, 동쪽을 봄) */
+   for(const z of [6.15,5.45]){box(0.32,0.62,0.36,WH,X0+0.16,0.45,z);box(0.05,0.4,0.28,M(0xe6e6e6),X0+0.33,0.55,z);cyl(0.02,0.02,0.3,STEEL,X0+0.06,1.07,z,8);}
+   box(0.45,0.75,0.03,PM,X0+0.23,0.5,5.8);col(X0,X0+0.36,5.1,6.5);
+   /* 볼일 칸 (서벽 끝 모서리 = 북서쪽, 문은 동쪽) */
+   {const SX1=X0+1.5,SZ1=4.95;box(0.03,1.95,SZ1-ZN,PM,SX1,0.1,(ZN+SZ1)/2+0.0);box(SX1-X0,1.95,0.03,PM,(X0+SX1)/2,0.1,SZ1);
+    const dg=grp(SX1,SZ1-0.12,PI/2+0.6);box(1.0,1.85,0.03,PM,0.5,0.12,0,dg);
+    const cz=(ZN+SZ1)/2;cyl(0.17,0.14,0.4,WH,X0+0.62,0,cz,18);box(0.18,0.42,0.38,WH,X0+0.12,0.38,cz);box(0.44,0.03,0.36,M(0xf6f6f6),X0+0.56,0.4,cz);
+    col(X0,SX1,ZN,SZ1);}
   }
 }
 
@@ -597,11 +599,11 @@ function elUpdate(dt){
   /* 대표님 #34588: 들어가면 왼쪽(서쪽) 벽에 세면대가 → 방향을 보고, 맞은편(동쪽)에 볼일 칸 2개,
      세면대 왼쪽 = 문 앞 왼쪽에 걸레 빠는 개수대, 문 열면 정면 끝 벽(북쪽) 위에 창문 */
   /* 세면대 2개 + 거울 (서쪽 벽, 동쪽을 봄) */
-  box(0.56,0.08,1.0,M(0xe9e6e0),RX0+0.28,0.8,3.15);box(0.04,0.8,1.0,PM,RX0+0.54,0,3.15);   /* 사람 쓰는 세면대 1개 (대표님 #34607) */
-  for(const z of [3.15]){cyl(0.17,0.13,0.06,WH,RX0+0.3,0.84,z,20);box(0.04,0.18,0.04,STEEL,RX0+0.07,0.88,z);box(0.14,0.03,0.03,STEEL,RX0+0.13,1.04,z);}
-  box(0.01,0.9,0.9,M(0xcfd9de),RX0+0.006,1.12,3.15);
-  col(RX0,RX0+0.57,2.65,3.65);
-  box(0.12,0.4,0.3,WH,RX0+0.06,1.0,1.95);                                   /* 휴지(타월) 디스펜서 */
+  box(0.56,0.08,1.0,M(0xe9e6e0),RX0+0.28,0.8,2.45);box(0.04,0.8,1.0,PM,RX0+0.54,0,2.45);   /* 사람 쓰는 세면대 1개 (대표님 #34607) */
+  for(const z of [2.45]){cyl(0.17,0.13,0.06,WH,RX0+0.3,0.84,z,20);box(0.04,0.18,0.04,STEEL,RX0+0.07,0.88,z);box(0.14,0.03,0.03,STEEL,RX0+0.13,1.04,z);}
+  box(0.01,0.9,0.9,M(0xcfd9de),RX0+0.006,1.12,2.45);
+  col(RX0,RX0+0.57,1.95,2.95);
+  box(0.12,0.4,0.3,WH,RX0+0.06,1.0,3.2);                                   /* 휴지(타월) 디스펜서 */
   /* 걸레 빠는 개수대 (세면대 왼쪽 = 문 앞 왼쪽, 바닥에 낮게) */
   {const mz=4.85;box(0.55,0.42,0.6,M(0xe4e2de),RX0+0.28,0,mz);box(0.45,0.02,0.5,M(0x9fa3a6),RX0+0.3,0.4,mz);
    box(0.04,0.2,0.04,STEEL,RX0+0.05,0.62,mz);box(0.18,0.03,0.03,STEEL,RX0+0.13,0.8,mz);cyl(0.012,0.012,0.6,M(0xe8452c),RX0+0.45,0.42,mz-0.35,6).rotation.z=0.25;
@@ -617,10 +619,10 @@ function elUpdate(dt){
     box(0.08,0.12,0.12,M(0xe8e8e8),RX1-0.7,0.75,za+0.2);}
   col(SX,RX1,sz[0],sz[2]);
   /* 정면 끝 벽(북쪽) 위 창문 */
-  {const wx=(RX0+RX1)/2;box(2.0,0.08,0.1,M(0x2a2c30),wx,1.75,RZ0+0.02);box(2.0,0.08,0.1,M(0x2a2c30),wx,2.37,RZ0+0.02);
+  {const wx=RX0+1.3;box(2.0,0.08,0.1,M(0x2a2c30),wx,1.75,RZ0+0.02);box(2.0,0.08,0.1,M(0x2a2c30),wx,2.37,RZ0+0.02);
    for(const dx of [-0.98,0,0.98])box(0.06,0.62,0.1,M(0x2a2c30),wx+dx,1.79,RZ0+0.02);
    const g=new THREE.Mesh(new THREE.PlaneGeometry(1.9,0.55),new THREE.MeshBasicMaterial({color:0xcfe3ee}));g.position.set(wx,2.07,RZ0+0.035);S.add(g);}
-  cyl(0.15,0.13,0.45,M(0x8a8d92),RX0+0.25,0,1.85,16);
+  cyl(0.15,0.13,0.45,M(0x8a8d92),RX0+0.25,0,3.6,16);
 }
 /* ---- 계단실 (사진 IMG_1199·1198·1158·1160): 카페 벽을 따라 북쪽으로 곧게 오르는 화강석 계단 + 옆에 내려가는 계단,
         사이에 스텐 난간(파란 수건), 계단 아래 분리수거함, 북쪽 큰 창 ---- */
@@ -1124,12 +1126,12 @@ function zoneOf(x,z){if(z<CZN-0.02&&z>3.9&&x>11.4&&x<12.85)return['엘리베이�
 
 /* ---------- minimap ---------- */
 const mapC=$('map'),mg=mapC.getContext('2d'),MW=300,MH=279;
-const X0=-0.6,X1=EX+3.8,Z0=-0.6,Z1=18.7;const mx=x=>(x-X0)/(X1-X0)*MW,my=z=>(z-Z0)/(Z1-Z0)*MH;
+const X0=-0.6,X1=EX+3.4,Z0=-0.6,Z1=18.7;const mx=x=>(x-X0)/(X1-X0)*MW,my=z=>(z-Z0)/(Z1-Z0)*MH;
 const mapBase=document.createElement('canvas');mapBase.width=MW;mapBase.height=MH;
 {const g=mapBase.getContext('2d');const rect=(x0,x1,z0,z1,c)=>{g.fillStyle=c;g.fillRect(mx(x0),my(z0),mx(x1)-mx(x0),my(z1)-my(z0));};
   rect(0,EX,0,DZ,'#2c313a');
   rect(GX,EX,0,CZN,'#3a3f49');
-  rect(GX,EX,CZN,GC,'#8d8474'); rect(EX,EX+3.2,5.9,GC,'#3a3f49'); rect(EX+1.6,EX+3.2,3.6,5.9,'#3a3f49');
+  rect(GX,EX,CZN,GC,'#8d8474'); rect(EX,EX+2.8,3.6,GC,'#3a3f49');
   rect(0,GX,0,GC,'#5b6371'); rect(0,KX,GC,DZ,'#5b6371'); rect(KX,EX,GC,DZ,'#474d57');
   for(const t of TABLES)rect(t.x0-0.1,t.x1+0.1,t.z0-0.1,t.z1+0.1,'rgba(240,238,232,.7)');
   rect(1.6,4.85,2.3,2.98,'#c98f52'); rect(4.85,6.7,2.55,3.55,'#c98f52'); rect(0.55,1.6,2.3,2.98,'#efe9dd');
