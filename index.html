@@ -445,6 +445,21 @@ blindTex.repeat.set(1,BL.len/0.11);
   const poster=(t,bg,fg)=>new THREE.MeshBasicMaterial({map:ctex(128,192,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.strokeStyle=fg;g.lineWidth=6;g.strokeRect(4,4,w-8,h-8);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
     g.font="800 40px 'Gothic A1',sans-serif";g.fillText(t,w/2,h*0.4);g.font="700 18px 'Gothic A1',sans-serif";g.fillText('GS25',w/2,h*0.78);})});
 
+  /* ---- 실물 사진(IMG_1237·1234) 기준 바깥 외벽 재질 ----
+     북쪽 골목 면: 1층 검은 화강석 돌벽 · 2·3층 창문 없는 밝은 흰 타일 / 대종로·남쪽 면: 짙은 차콜 슬레이트 + 2·3층 큰 유리창 */
+  const dstoneTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#25272b';g.fillRect(0,0,w,h);
+    for(let i=0;i<2800;i++){const v=rnd()<.5?205:10;g.fillStyle=`rgba(${v},${v},${v+4},${0.04+rnd()*0.08})`;g.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1+rnd()*2);}
+    g.strokeStyle='rgba(6,7,9,.8)';g.lineWidth=3;for(let k=0;k<=w;k+=128){g.beginPath();g.moveTo(k,0);g.lineTo(k,h);g.stroke();g.beginPath();g.moveTo(0,k);g.lineTo(w,k);g.stroke();}
+    g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=1;for(let k=0;k<=w;k+=128){g.beginPath();g.moveTo(k+2,0);g.lineTo(k+2,h);g.stroke();g.beginPath();g.moveTo(0,k+2);g.lineTo(w,k+2);g.stroke();}});
+  const wTileTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#eff1f0';g.fillRect(0,0,w,h);
+    g.strokeStyle='rgba(176,181,180,.8)';g.lineWidth=2;for(let k=0;k<=w;k+=64){g.beginPath();g.moveTo(k,0);g.lineTo(k,h);g.stroke();g.beginPath();g.moveTo(0,k);g.lineTo(w,k);g.stroke();}
+    for(let y=6;y<h;y+=64)for(let x=6;x<w;x+=64){g.fillStyle='rgba(206,210,209,.6)';g.fillRect(x+16,y+16,32,32);g.fillStyle='rgba(250,252,251,.7)';g.fillRect(x+16,y+16,32,5);}
+    for(let i=0;i<180;i++){g.fillStyle='rgba(165,170,170,.06)';g.fillRect(rnd()*w,rnd()*h,rnd()*30+6,rnd()*4+1);}});
+  const slateTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#3a3f46';g.fillRect(0,0,w,h);
+    for(let i=0;i<1500;i++){const v=rnd()<.5?210:16;g.fillStyle=`rgba(${v},${v},${v+6},.05)`;g.fillRect(rnd()*w,rnd()*h,2,2);}
+    g.strokeStyle='rgba(18,20,24,.55)';g.lineWidth=2;for(let k=0;k<=w;k+=128){g.beginPath();g.moveTo(k,0);g.lineTo(k,h);g.stroke();g.beginPath();g.moveTo(0,k);g.lineTo(w,k);g.stroke();}});
+  const DST=(w,h)=>tmat(dstoneTex,w/1.6,h/1.6), WHT=(w,h)=>tmat(wTileTex,w/2.4,h/2.4), SLT=(w,h)=>tmat(slateTex,w/2.4,h/2.4);
+
   /* ============ 땅 ============ */
   pl(320,320,M(0x8f8b82),10,GY,10,-PI/2);
 
@@ -504,17 +519,41 @@ blindTex.repeat.set(1,BL.len/0.11);
   for(let k=0;k<3;k++)ob(2.4,0.05,0.04,M(0x8f9499),3.5,GY+0.08,Z1+0.46+k*0.42);
   for(const dx of [-1.25,1.25]){ob(0.05,0.9,0.05,STEEL,3.5+dx,GY+0.08,Z1+0.2);ob(0.05,0.9,0.05,STEEL,3.5+dx,GY+0.08,Z1+1.4);ob(0.05,0.05,1.25,STEEL,3.5+dx,GY+0.95,Z1+0.8);}
   /* --- 2층 (로드뷰: 큰 유리창 + 흰 틀 + 임대문의 종이) --- */
-  ob(0.3,H,dB,FM,X1-0.15,y2,zcB);ob(wB,H,0.3,FM,cxB,y2,Z1-0.15);ob(0.3,H,dB,FM,X0+0.15,y2,zcB);ob(wB,H,0.3,FM,cxB,y2,Z0+0.15);
+  ob(0.3,H,dB,SLT(dB,H),X1-0.15,y2,zcB);ob(wB,H,0.3,SLT(wB,H),cxB,y2,Z1-0.15);ob(0.3,H,dB,SLT(dB,H),X0+0.15,y2,zcB);ob(wB,H,0.3,WHT(wB,H),cxB,y2,Z0+0.15);   /* 2F: 대종로·남·서=차콜 슬레이트, 북쪽 골목 면=창문 없는 흰 타일 */
   bigWin(X1+0.02,-1.75,4.6,7.2,2.0,'e',skyMat,4,'임대문의');bigWin(X1+0.02,-1.75,13.5,7.6,2.0,'e',skyMat,4,'임대문의');
   bigWin(4.3,-1.75,Z1+0.02,6.6,2.0,'s',skyMat,4,'임대문의');bigWin(13.0,-1.75,Z1+0.02,8.2,2.0,'s',skyMat,4);
   bigWin(X0-0.02,-1.75,5.5,6.0,2.0,'w',skyMat,3);bigWin(X0-0.02,-1.75,13.0,6.0,2.0,'w',skyMat,3);
-  bigWin(6.0,-1.75,Z0-0.02,5.0,1.6,'n',skyMat,3);bigWin(13.5,-1.75,Z0-0.02,5.0,1.6,'n',skyMat,3);
+  /* 2층 북쪽 골목 면에는 창문 없음 (IMG_1237 흰 타일 벽) */
   /* 1층 서·북쪽: 작은 창·뒷문·계량기·우수관·벽걸이 실외기 */
-  ob(wB,0.4,0.3,M(0x5e5a55),cxB,GY,Z0+0.15);ob(0.3,0.4,dB,M(0x5e5a55),X0+0.15,GY,zcB);
+  ob(0.3,0.4,dB,M(0x5e5a55),X0+0.15,GY,zcB);
   for(const z of [5.0,12.5]){pl(1.5,1.0,BM(0x6f7f8b),X0-0.02,GY+1.85,z,0,-PI/2);
     ob(1.62,0.07,0.07,FR,X0-0.04,GY+1.3,z);ob(1.62,0.07,0.07,FR,X0-0.04,GY+2.4,z);for(const dz of [-0.75,0,0.75])ob(0.06,1.04,0.06,FR,X0-0.05,GY+1.33,z+dz);}
   /* 1층 북쪽 뒷문은 실내 G1 쪽(x10.2~11.2, 열린 초록 철문)에서 만듦 */
-  for(const [x,z] of [[2.2,0.25],[2.9,0.25],[11.6,0.25]])ob(0.5,0.65,0.14,M(0x9aa0a6),x,GY+1.1,Z0-0.08);
+  /* 1층 북쪽(골목·주차장 Z0) = 실제 건물(IMG_1237): 짙은 화강석 돌벽 · 가스계량기 3개 · 파란 띠 안내판 · 계단실 뒷문(안쪽 G1 문 10.2~11.2) 바깥 마감 */
+  const DN0=10.2,DN1=11.2,DNH=2.15;                    /* 1층 계단실 북쪽 출입문 개구부 (G1 쪽 문과 같은 자리) */
+  const ZW0=Z0+0.05;                                   /* 바깥 돌벽 바깥면 (z=-0.30) */
+  ob(0.3,H,dB,DST(dB,H),X0+0.15,GY,zcB);                                   /* 1층 서쪽 벽 (검은 돌벽) */
+  ob(DN0-X0,H,0.22,DST(DN0-X0,H),(X0+DN0)/2,GY,Z0+0.16);                   /* 북쪽 벽 왼쪽(문 앞까지) */
+  ob(X1-DN1,H,0.22,DST(X1-DN1,H),(DN1+X1)/2,GY,Z0+0.16);                   /* 북쪽 벽 오른쪽 */
+  ob(DN1-DN0,H-DNH,0.22,DST(DN1-DN0,H-DNH),(DN0+DN1)/2,GY+DNH,Z0+0.16);    /* 문 위 벽 */
+  ob(wB+0.1,0.6,0.46,DST(wB+0.1,0.6),cxB,GY+2.6,Z0-0.02);                  /* 1층 위 돌 캐노피(위 흰 타일 벽보다 밖으로 나옴) */
+  ob(0.08,DNH,0.1,M(0x1f5a3a),DN0+0.04,GY,Z0+0.11);ob(0.08,DNH,0.1,M(0x1f5a3a),DN1-0.04,GY,Z0+0.11);ob(DN1-DN0,0.08,0.1,M(0x1f5a3a),(DN0+DN1)/2,GY+DNH-0.08,Z0+0.11);   /* 초록 문틀 */
+  ob(1.08,0.44,0.05,WFR,(DN0+DN1)/2,GY+DNH+0.03,ZW0-0.03);pl(0.94,0.34,SG,(DN0+DN1)/2,GY+DNH+0.26,ZW0-0.06,0,PI);   /* 문 위 작은 창 */
+  ob(1.1,0.02,0.42,M(0x8e8b84),(DN0+DN1)/2,GY,Z0+0.15);                              /* 문턱 돌 */
+  ob(1.0,0.02,0.6,M(0x5a5c58),(DN0+DN1)/2,GY+0.012,Z0-0.36);                          /* 바깥 발매트 */
+  for(const gx of [12.35,13.0,13.65]){ob(0.42,0.5,0.16,M(0xd9d9d3),gx,GY+1.78,ZW0+0.02-0.08);ob(0.3,0.15,0.02,M(0x2e3238),gx,GY+1.98,ZW0-0.135);ob(0.42,0.05,0.17,M(0xb9b9b2),gx,GY+2.26,ZW0+0.02-0.08);
+    cyl(0.02,0.02,0.2,M(0x9aa0a6),gx,GY+1.6,ZW0-0.03,8,OUT);}
+  ob(1.95,0.05,0.05,M(0x9aa0a6),13.05,GY+1.58,ZW0-0.03);
+  cyl(0.045,0.045,1.62,M(0x9aa0a6),14.1,GY,ZW0-0.03,8,OUT);
+  pl(6.9,0.34,new THREE.MeshBasicMaterial({map:ctex(1024,64,(g,w,h)=>{g.fillStyle='#3f9be0';g.fillRect(0,0,w,h);g.fillStyle='rgba(255,255,255,.28)';g.fillRect(0,0,w,4);g.fillRect(0,h-4,w,4);
+    g.fillStyle='#ffffff';g.font="800 32px 'Gothic A1',sans-serif";g.textAlign='center';g.textBaseline='middle';for(const bx of [170,512,854])g.fillText('CCTV 작동중',bx,h/2+2);})}),15.0,GY+1.24,ZW0-0.008,0,PI);   /* 파란 띠 안내판 */
+  {const nt=ctex(128,160,(g,w,h)=>{g.fillStyle='#f7f7f4';g.fillRect(0,0,w,h);g.fillStyle='#f2c21e';g.fillRect(0,0,w,34);g.fillStyle='#1f6fd1';g.fillRect(0,34,w,20);
+    g.fillStyle='#ffffff';g.font="800 20px 'Gothic A1',sans-serif";g.textAlign='center';g.fillText('안내문',w/2,25);g.fillStyle='#333333';for(let k=0;k<4;k++)g.fillRect(14,70+k*20,w-28,6);});
+   pl(0.4,0.5,new THREE.MeshBasicMaterial({map:nt}),9.72,GY+1.86,ZW0-0.008,0,PI);}          /* 문 옆 안내문(노랑 머리) */
+  ob(0.09,0.13,0.03,M(0xdfe0dc),9.55,GY+1.12,ZW0-0.012);ob(0.09,0.13,0.03,M(0xdfe0dc),9.55,GY+1.3,ZW0-0.012);   /* 인터폰·스위치 */
+  pl(0.5,0.22,sign('계단실','#f4f4f0','#1b1d22',0.5,0.22),9.72,GY+2.3,ZW0-0.008,0,PI);
+  ob(17.1,0.012,3.45,M(0xb3b0a8),7.85,GY,-2.07);                                   /* 골목·주차장 콘크리트 바닥 */
+  {const mh=ob(0.72,0.02,0.72,M(0x3e4044),10.6,GY+0.012,-1.3);mh.rotation.y=0.5;}
   const acBox=(x,y,z,ry)=>{const g=grp(x,z,ry||0,OUT);box(0.8,0.56,0.32,M(0xe9e7e2),0,y,0.16,g);box(0.8,0.04,0.36,M(0xb9b7b2),0,y-0.04,0.16,g);
     const f=new THREE.Mesh(new THREE.CircleGeometry(0.2,18),M(0x33373c));f.position.set(-0.14,y+0.28,0.325);g.add(f);};
   acBox(X1+0.02,-3.0,14.2,PI/2);acBox(9.3,-3.0,Z1+0.02,0);
@@ -527,19 +566,18 @@ blindTex.repeat.set(1,BL.len/0.11);
     box(w,0.09,0.06,WFR,0,-h*0.28,0.09,g);return g;};
   const litMat=new THREE.MeshBasicMaterial({map:lit3Tex,transparent:true,opacity:0.45,side:THREE.DoubleSide,depthWrite:false});
   const ex=(w,h,d,m,x,y,z)=>box(w,h,d,m,x,y,z,EXTRA);   /* 3층 외벽 조각도 EXTRA에 (3층에선 3층 실내 벽이 외벽) */
-  ex(0.3,0.85,dB,W3,X1-0.15,0,zcB);ex(0.3,0.45,dB,W3,X1-0.15,2.75,zcB);
-  ex(wB,0.85,0.3,W3,cxB,0,Z1-0.15);ex(wB,0.45,0.3,W3,cxB,2.75,Z1-0.15);
-  ex(0.3,0.85,dB,W3,X0+0.15,0,zcB);ex(0.3,0.45,dB,W3,X0+0.15,2.75,zcB);
+  ex(0.3,0.85,dB,SLT(dB,H),X1-0.15,0,zcB);ex(0.3,0.45,dB,SLT(dB,H),X1-0.15,2.75,zcB);
+  ex(wB,0.85,0.3,SLT(wB,H),cxB,0,Z1-0.15);ex(wB,0.45,0.3,SLT(wB,H),cxB,2.75,Z1-0.15);
+  ex(0.3,0.85,dB,SLT(dB,H),X0+0.15,0,zcB);ex(0.3,0.45,dB,SLT(dB,H),X0+0.15,2.75,zcB);
   /* 3층 벽 기둥(창 사이·모서리) */
-  ex(0.3,1.9,1.4,W3,X1-0.15,0.85,8.95);ex(0.3,1.9,1.35,W3,X1-0.15,0.85,0.32);ex(0.3,1.9,1.3,W3,X1-0.15,0.85,17.95);
-  ex(1.4,1.9,0.3,W3,0.32,0.85,Z1-0.15);ex(1.3,1.9,0.3,W3,8.25,0.85,Z1-0.15);ex(1.5,1.9,0.3,W3,17.85,0.85,Z1-0.15);
-  ex(0.3,1.9,2.9,W3,X0+0.15,0.85,1.05);ex(0.3,1.9,1.5,W3,X0+0.15,0.85,9.25);ex(0.3,1.9,2.6,W3,X0+0.15,0.85,17.3);
-  box(GX+0.35,H,0.3,W3,(GX-0.35)/2,0,Z0+0.15,EXTRA);box(18.6-STX,H,0.3,W3,(STX+18.6)/2,0,Z0+0.15,EXTRA);
-  box(4.4,H,0.3,W3,9.0,0,Z0+0.15,EXTRA);   /* 계단실 북쪽 외벽 — 창 없이 막힘 (대표님 지시) */
+  ex(0.3,1.9,1.4,SLT(dB,H),X1-0.15,0.85,8.95);ex(0.3,1.9,1.35,SLT(dB,H),X1-0.15,0.85,0.32);ex(0.3,1.9,1.3,SLT(dB,H),X1-0.15,0.85,17.95);
+  ex(1.4,1.9,0.3,SLT(wB,H),0.32,0.85,Z1-0.15);ex(1.3,1.9,0.3,SLT(wB,H),8.25,0.85,Z1-0.15);ex(1.5,1.9,0.3,SLT(wB,H),17.85,0.85,Z1-0.15);
+  ex(0.3,1.9,2.9,SLT(dB,H),X0+0.15,0.85,1.05);ex(0.3,1.9,1.5,SLT(dB,H),X0+0.15,0.85,9.25);ex(0.3,1.9,2.6,SLT(dB,H),X0+0.15,0.85,17.3);
+  /* 3층 북쪽 골목 면: 창문 없는 밝은 흰 타일 벽 (IMG_1237 — 계단실 북쪽 창·출입문 없음) */
+  box(wB,H,0.27,WHT(wB,H),cxB,0,Z0+0.135,EXTRA);
   bigWin(X1+0.02,1.75,4.6,7.2,2.0,'e',litMat,4);bigWin(X1+0.02,1.75,13.5,7.6,2.0,'e',litMat,4);
   bigWin(4.3,1.75,Z1+0.02,6.6,2.0,'s',litMat,4);bigWin(13.0,1.75,Z1+0.02,8.2,2.0,'s',litMat,4);
   bigWin(X0-0.02,1.75,5.5,6.0,2.0,'w',litMat,3);bigWin(X0-0.02,1.75,13.0,6.0,2.0,'w',litMat,3);
-  /* 3층 북쪽 계단실 유리는 벽으로 막음 (대표님 지시) */
   /* 옥상 바닥 (3.2~3.25) · 난간벽 · 코핑 · 금속 펜스 */
   const urTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#647f73';g.fillRect(0,0,w,h);for(let i=0;i<520;i++){const v=rnd()<.5?40:215;g.fillStyle=`rgba(${v},${v+18},${v+4},.045)`;g.fillRect(rnd()*w,rnd()*h,rnd()*22+2,rnd()*6+1);}
     g.strokeStyle='rgba(32,50,43,.5)';g.lineWidth=2;g.strokeRect(1,1,w-2,h-2);g.beginPath();g.moveTo(w/2,0);g.lineTo(w/2,h);g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();});
@@ -554,6 +592,16 @@ blindTex.repeat.set(1,BL.len/0.11);
    for(let z=1.0;z<DZ-0.2;z+=1.5){for(const x of [X0+0.1,X1-0.1])box(0.05,RH,0.05,STEEL,x,Y0,z,EXTRA);}
    for(const z of [Z0+0.1,Z1-0.1]){box(wB,0.05,0.05,STEEL,cxB,Y0+RH-0.05,z,EXTRA);box(wB,0.04,0.04,STEEL,cxB,Y0+RH*0.45,z,EXTRA);}
    for(const x of [X0+0.1,X1-0.1]){box(0.05,0.05,dB,STEEL,x,Y0+RH-0.05,zcB,EXTRA);box(0.04,0.04,dB,STEEL,x,Y0+RH*0.45,zcB,EXTRA);}}
+  /* 옥상 북쪽 발코니 난간 (IMG_1237: 흰 난간·화분 + 위로 내민 차양 슬래브) */
+  {const wtex=ctex(256,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#f2f1ec';for(let x=0;x<w;x+=16)g.fillRect(x,0,7,h);g.fillStyle='#ffffff';g.fillRect(0,0,w,7);});
+   const railM=new THREE.MeshLambertMaterial({map:wtex,transparent:true,alphaTest:0.35,side:THREE.DoubleSide});
+   const rp=new THREE.Mesh(new THREE.PlaneGeometry(7.4,0.62),railM);rp.position.set(4.0,H+1.72,Z0+0.02);rp.rotation.y=PI;EXTRA.add(rp);
+   for(const [x,c] of [[1.2,0x6c5ac8],[2.0,0xefeef2],[2.9,0x6c5ac8],[5.7,0xe9e6ee]])box(0.4,0.22,0.2,M(c),x,H+1.5,Z0+0.08,EXTRA);
+   box(8.2,0.2,2.5,M(0xe6e3dc),3.9,H+2.42,-1.1,EXTRA);                  /* 위층 발코니 슬래브(북쪽으로 내민 차양) */
+   box(8.3,0.34,0.12,M(0xf1efe9),3.9,H+2.55,-2.36,EXTRA);                /* 흰 앞면 파라펫 */
+   box(8.2,0.06,2.4,M(0x4a4640),3.9,H+2.36,-1.05,EXTRA);                 /* 어두운 소피트 */
+   cyl(0.07,0.07,0.03,M(0xfff4cf),3.9,H+2.33,-1.1,10,EXTRA);            /* 천장 조명 */
+   box(8.0,2.4,0.2,M(0xeeece6),3.9,H,0.9,EXTRA);}                       /* 발코니 뒤 옥탑 벽 */
   /* 계단 출입 박스(옥탑) + 문 */
   box(0.15,2.6,CZN,W3,GX+0.075,H,CZN/2,EXTRA);box(0.15,2.6,CZN,W3,STX-0.075,H,CZN/2,EXTRA);box(STX-GX,2.6,0.15,W3,(GX+STX)/2,H,0.075,EXTRA);
   box(8.8-GX,2.6,0.15,W3,(GX+8.8)/2,H,CZN-0.075,EXTRA);box(STX-9.8,2.6,0.15,W3,(9.8+STX)/2,H,CZN-0.075,EXTRA);box(1.0,0.5,0.15,W3,9.3,H+2.1,CZN-0.075,EXTRA);
