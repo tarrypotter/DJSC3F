@@ -668,12 +668,28 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
   const c=col(11.45,12.75,CZN-0.02,CZN+0.2);
   DOORS.push({L,R:Rr,lw:0.65,cx,cz:CZN,open:0,c,trig:()=>EL.want});DYN.push(L,Rr);
   EL.door=DOORS[DOORS.length-1];
-  /* 다른 층 도착 시 문 밖으로 보이는 그 층 로비 (대표님 #35449: 내려가면 알아서 문 열림) — 나갈 수는 없음 */
-  {const OF=new THREE.Group();OF.visible=false;S.add(OF);EL.of=OF;
-   box(1.7,0.01,1.6,M(0xbfb6a6),cx,0.012,CZN+0.83,OF);box(1.7,2.6,0.05,M(0xeeece6),cx,0,CZN+1.63,OF);
-   box(0.05,2.6,1.6,M(0xe4e1da),cx-0.85,0,CZN+0.83,OF);box(0.05,2.6,1.6,M(0xe4e1da),cx+0.85,0,CZN+0.83,OF);box(1.7,0.04,1.6,M(0xf4f4f2),cx,2.6,CZN+0.83,OF);
-   const sg=new THREE.MeshBasicMaterial({map:labelTex('1층','#ffffff','#1f2a36',256,96,40)});const sp=new THREE.Mesh(new THREE.PlaneGeometry(1.0,0.38),sg);sp.position.set(cx,1.75,CZN+1.6);sp.rotation.y=PI;OF.add(sp);
-   EL.ofSign=(t)=>{const o=sg.map;sg.map=labelTex(t,'#ffffff','#1f2a36',256,96,t.length>6?26:40);sg.needsUpdate=true;o.dispose();};
+  /* 1·2층 도착 시 문 밖 모습 (대표님 #35535: 1·2층은 3층과 같은 골격, 2층은 불 꺼진 빈 임대 공간, 1층은 GS25 — 내부 사진 없어 일반 편의점 모습) — 나갈 수는 없음 */
+  {const RX0=10.7,RX1=13.5,RZ0=CZN+0.02,RZ1=8.5,cr=(RX0+RX1)/2,zr=(RZ0+RZ1)/2,W=RX1-RX0,D=RZ1-RZ0;
+   const BM=c=>new THREE.MeshBasicMaterial({color:c});
+   const room=(fm,wm,cm)=>{const g=new THREE.Group();g.visible=false;S.add(g);
+     box(W,0.02,D,fm,cr,0.03,zr,g);box(W,0.05,D,cm,cr,2.42,zr,g);box(W,2.6,0.05,wm,cr,0,RZ1,g);box(0.05,2.6,D,wm,RX0,0,zr,g);box(0.05,2.6,D,wm,RX1,0,zr,g);return g;};
+   /* 1층 GS25: 밝은 조명, 흰 타일, 진열대 2줄, 안쪽 음료 냉장고 벽, 계산대 */
+   const tile=tmat(ctex(128,128,(g)=>{g.fillStyle='#f1f1ee';g.fillRect(0,0,128,128);g.strokeStyle='#d4d4cf';g.lineWidth=3;g.strokeRect(0,0,128,128);}),W/0.6,D/0.6);
+   const G1=room(tile,M(0xf7f7f5),BM(0xf4f4f2));EL.of1=G1;
+   for(const z of [6.6,7.7])box(0.9,0.02,0.5,BM(0xffffff),cr,2.4,z,G1);
+   const fr=ctex(512,256,(g,w,h)=>{g.fillStyle='#dfe6ea';g.fillRect(0,0,w,h);for(let d=0;d<4;d++){const x=d*128+6;g.fillStyle='#bcd3df';g.fillRect(x,8,116,h-16);
+     for(let r=0;r<5;r++)for(let k=0;k<7;k++){g.fillStyle=['#e8452c','#2f6db5','#f2c14e','#48a868','#ffffff','#f07a2a','#7a4a2a'][(d*3+r*2+k)%7];g.fillRect(x+6+k*15,18+r*46,11,34);}
+     g.fillStyle='#9aa4ab';g.fillRect(x+112,h/2-20,4,40);}});
+   const fw=new THREE.Mesh(new THREE.PlaneGeometry(W-0.1,1.9),new THREE.MeshBasicMaterial({map:fr}));fw.position.set(cr,1.0,RZ1-0.03);fw.rotation.y=PI;G1.add(fw);
+   const top=new THREE.Mesh(new THREE.PlaneGeometry(W-0.1,0.32),new THREE.MeshBasicMaterial({map:labelTex('GS25','#1f6fd1','#ffffff',256,40,30)}));top.position.set(cr,2.2,RZ1-0.03);top.rotation.y=PI;G1.add(top);
+   const prod=ctex(256,256,(g,w,h)=>{g.fillStyle='#f6f6f4';g.fillRect(0,0,w,h);for(let r=0;r<4;r++){g.fillStyle='#c9cdd1';g.fillRect(0,r*64+58,w,6);
+     for(let k=0;k<10;k++){g.fillStyle=['#e8452c','#f2c14e','#2f6db5','#48a868','#f07a2a','#d0457a','#8a5a2a'][(r*3+k)%7];g.fillRect(4+k*25,r*64+14,19,44);}}});
+   for(const x of [11.05,13.15]){const sh=box(0.5,1.45,1.6,new THREE.MeshLambertMaterial({map:prod}),x,0.03,7.15,G1);}
+   box(1.0,0.95,0.5,M(0xe9e7e2),11.3,0.03,6.05,G1);box(1.05,0.04,0.55,M(0x2f6db5),11.3,0.98,6.05,G1);box(0.35,0.25,0.3,M(0x2a2c30),11.15,1.02,6.05,G1);
+   /* 2층 공실: 불 꺼진 텅 빈 공간, 안쪽 창으로 희미한 바깥빛, 임대 안내 */
+   const G2=room(BM(0x2d2e30),BM(0x3d3f42),BM(0x26272a));EL.of2=G2;
+   box(W-0.6,1.3,0.02,BM(0x7f93a3),cr,0.9,RZ1-0.04,G2);for(const dx of [-0.75,0,0.75])box(0.05,1.3,0.03,BM(0x1c1d1f),cr+dx,0.9,RZ1-0.05,G2);
+   const ad=new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.32),new THREE.MeshBasicMaterial({map:labelTex('임대 문의','#d9d6cf','#222',128,80,22)}));ad.position.set(RX0+0.04,1.5,6.9);ad.rotation.y=PI/2;G2.add(ad);
    EL.block=col(11.45,12.75,CZN-0.06,CZN+0.03);EL.block.on=false;}
   const dm=new THREE.MeshBasicMaterial({map:labelTex('1','#111','#ff6a2a',64,48,36)});
   const dp=new THREE.Mesh(new THREE.PlaneGeometry(0.24,0.17),dm);dp.position.set(cx,2.45,CZN+0.215);S.add(dp);
@@ -712,13 +728,12 @@ function elUpdate(dt){
   if(EL.openHeld&&!EL.moving){EL.want=true;EL.hold=Math.max(EL.hold,1.5);}
   if(EL.want&&!EL.moving){EL.hold-=dt;if(EL.hold<=0&&!inDoor)EL.want=false;}
   /* 다른 층: 문 밖은 그 층 로비만 보이고 나갈 수 없음 */
-  EL.of.visible=EL.floor!==3&&inCar;EL.block.on=EL.floor!==3;
+  EL.of1.visible=EL.floor===1&&inCar;EL.of2.visible=EL.floor===2&&inCar;EL.block.on=EL.floor!==3;
   /* 문이 다 닫히면 출발 */
   if(EL.pending&&!EL.want&&EL.door.open<0.04){EL.pending=false;EL.moving=true;EL.t=0;}
   if(EL.moving){EL.t+=dt;if(EL.t>=1.6){EL.t=0;
     if(EL.floor!==EL.target){EL.floor+=EL.target>EL.floor?1:-1;EL.setDisp(String(EL.floor)+(EL.target>EL.floor?'▲':EL.target<EL.floor?'▼':''));}
     if(EL.floor===EL.target){EL.moving=false;EL.setDisp(String(EL.floor));EL.want=true;EL.hold=5;
-      if(EL.floor!==3)EL.ofSign(EL.floor===1?'1층 · GS25 · 출입구':'2층 (공실)');
       if(inCar||Math.hypot(pl.x-12.1,pl.z-5)<3)toast('띵! '+EL.floor+'층입니다');}}}
 }
 /* ---- 여자화장실 내부 (대표님 #34146·#34225: 남자화장실 쪽으로) ---- */
