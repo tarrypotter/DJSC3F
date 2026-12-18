@@ -386,13 +386,85 @@ function windowWall(len,cx,cz,rotY,pillars){
 windowWall(DZ,0,DZ/2,-PI/2,[0.18,3.3]);   /* 카운터 옆 기둥(벽)을 에어컨 뒤로 (대표님 #34255) */
 windowWall(EX,EX/2,DZ,0,[6.4-EX/2,13.5-EX/2]);
 blindTex.repeat.set(1,BL.len/0.11);
-{
-  const om=new THREE.MeshBasicMaterial({map:outTex});
-  const o=new THREE.Mesh(new THREE.PlaneGeometry(50,16),om);o.position.set(-7,1.2,9);o.rotation.y=PI/2;S.add(o);
-  const o2=new THREE.Mesh(new THREE.PlaneGeometry(60,16),om);o2.position.set(EX/2,1.2,DZ+7);o2.rotation.y=PI;S.add(o2);
-  const o3=new THREE.Mesh(new THREE.PlaneGeometry(30,16),om);o3.position.set(EX+7,1.2,13);o3.rotation.y=-PI/2;S.add(o3);
-  const r1=new THREE.Mesh(new THREE.PlaneGeometry(30,3.2),tmat(roofTex,22,3));r1.rotation.x=-PI/2+0.42;r1.position.set(EX/2,-0.35,DZ+1.9);S.add(r1);
-  const r2=new THREE.Mesh(new THREE.PlaneGeometry(22,3.2),tmat(roofTex,16,3));r2.rotation.order='YXZ';r2.rotation.y=PI/2;r2.rotation.x=-PI/2-0.42;r2.position.set(-1.9,-0.35,9);S.add(r2);
+{ /* ---- 바깥 배경 3D (대표님 지시, 네이버지도 IMG_1232: 대전 중구 대종로71번길 73, 옥계동) ----
+     3층 바닥 y=0, 지상 y=-6.4. 동쪽 = 대종로 큰길(인도·가로수·버스정류장, 길 건너 상가·김치찌개집·충일교회),
+     남쪽 골목 너머 = 옥계빌라맨션 A·B동, 서·북서 = 붉은 기와지붕 낮은 주택가. 우리 건물 1층 GS25, 2층 공실 */
+  const GY=-6.4,BX1=EX+3.0,BZ1=DZ+0.25,OUT=new THREE.Group();S.add(OUT);
+  const ob=(w,h,d,m,x,y,z,ry)=>{const o=box(w,h,d,m,x,y,z,OUT);if(ry)o.rotation.y=ry;return o;};
+  const pl=(w,h,m,x,y,z,rx,ry)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.order='YXZ';o.rotation.y=ry||0;o.rotation.x=rx||0;OUT.add(o);return o;};
+  const sign=(t,bg,fg,w,h)=>new THREE.MeshBasicMaterial({map:ctex(w*64|0,h*64|0,(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=fg;g.font="800 "+(H*0.62|0)+"px 'Gothic A1',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(t,W/2,H/2+2);})});
+  S.fog=new THREE.Fog(0xdde4e8,45,88);
+  /* 땅 */
+  pl(260,260,M(0x9c978c),10,GY,10,-PI/2);
+  /* 우리 건물 외벽 (1·2층) */
+  const FM=tmat(ctex(256,256,(g,w,h)=>{g.fillStyle='#ddd5c6';g.fillRect(0,0,w,h);g.strokeStyle='rgba(120,108,92,.35)';g.lineWidth=2;for(let y=0;y<=h;y+=32){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}for(let x=0;x<=w;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();}}),10,2.5);
+  ob(BX1+0.6,-GY,0.3,FM,(BX1-0.6)/2+0.3,GY,-0.35);ob(BX1+0.6,-GY,0.3,FM,(BX1-0.6)/2+0.3,GY,BZ1+0.15);
+  ob(0.3,-GY,BZ1+0.6,FM,-0.35,GY,BZ1/2);ob(0.3,-GY,BZ1+0.6,FM,BX1+0.15,GY,BZ1/2);
+  ob(BX1+1.2,0.3,BZ1+1.2,M(0x8d8f92),BX1/2,-0.3,BZ1/2).material=M(0x8d8f92);
+  const GL2=M(0x3c4855),GLS=new THREE.MeshLambertMaterial({color:0x2c3a48,emissive:0x101820});
+  for(const z of [2,6,10,14])ob(0.04,1.5,2.6,GL2,BX1+0.32,GY+3.9,z+1.3);             /* 2층 빈 창 (동쪽) */
+  for(const x of [2,6.5,11,15.5])ob(2.6,1.5,0.04,GL2,x+1.3,GY+3.9,BZ1+0.32);           /* 2층 빈 창 (남쪽) */
+  for(const z of [3,9])ob(0.04,1.5,3.0,GL2,-0.52,GY+3.9,z+1.5);                         /* 2층 빈 창 (서쪽) */
+  ob(0.04,2.5,BZ1-4,GLS,BX1+0.32,GY,BZ1/2);                                              /* 1층 GS25 유리 */
+  pl(BZ1-4,0.7,sign('GS25','#ffffff','#1f6fd1',BZ1-4,0.7),BX1+0.34,GY+2.95,BZ1/2,0,PI/2);
+  ob(0.9,0.06,BZ1-4,M(0x2a7fd6),BX1+0.75,GY+2.55,BZ1/2);                                 /* 차양 */
+  /* 남쪽 골목 */
+  pl(80,6,M(0x5b5e63),BX1-30,GY+0.01,DZ+4.6,-PI/2);
+  pl(60,10,M(0x8f9296),BX1-14,GY+0.012,DZ+12.5,-PI/2);   /* 빌라 앞 주차장 */
+  [[0xf4f4f2,4],[0x2b2d31,7.5],[0xb7bcc2,11],[0x6a7f99,14.5]].forEach(([c,x])=>{const g=grp(BX1-x,DZ+12.5,0,OUT);box(1.8,0.75,4.4,M(c),0,GY+0.3,0,g);box(1.6,0.6,2.3,M(c),0,GY+1.05,-0.2,g);box(1.62,0.45,2.0,M(0x30373f),0,GY+1.12,-0.2,g);});
+  /* 대종로 큰길 (동쪽, 남북 방향) + 인도 */
+  const roadTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#4b4e53';g.fillRect(0,0,w,h);g.fillStyle='#f2c230';g.fillRect(124,0,3,h);g.fillRect(130,0,3,h);g.fillStyle='#eeeeea';for(const x of [42,84,170,212])for(let y=0;y<h;y+=64)g.fillRect(x,y,3,34);});
+  pl(15,170,tmat(roadTex,1,16),BX1+11.5,GY+0.02,10,-PI/2);
+  ob(4,0.15,170,M(0xb8b3aa),BX1+2,GY,10);ob(4,0.15,170,M(0xb8b3aa),BX1+21,GY,10);
+  for(let k=0;k<8;k++)ob(13.5,0.01,0.5,M(0xf1f1ee),BX1+11.5,GY+0.03,-6+k*0.9);             /* 횡단보도 */
+  /* 가로수 · 가로등 */
+  const TR=M(0x6a5038),LF=M(0x4f7a46);
+  for(let z=-60;z<=80;z+=9)for(const x of [BX1+3.4,BX1+19.6]){cyl(0.12,0.16,3.2,TR,x,GY+0.15,z,8,OUT);const c=new THREE.Mesh(new THREE.SphereGeometry(1.5,10,8),LF);c.scale.y=1.2;c.position.set(x,GY+4.4,z);OUT.add(c);}
+  for(let z=-55;z<=80;z+=27){cyl(0.07,0.09,6.5,M(0x6d7178),BX1+0.9,GY+0.15,z,8,OUT);ob(1.2,0.12,0.25,M(0x6d7178),BX1+1.4,GY+6.6,z);}
+  /* 버스정류장 (GS25 남쪽 인도) */
+  {const x=BX1+2.6,z=BZ1+6;for(const dz of [-1.5,1.5])ob(0.08,2.5,0.08,M(0x55595f),x+0.5,GY+0.15,z+dz);ob(1.4,0.1,3.4,M(0x2f6db5),x,GY+2.65,z);
+   ob(0.04,1.9,3.0,new THREE.MeshLambertMaterial({color:0xcfe3ee,transparent:true,opacity:.45}),x-0.6,GY+0.5,z);ob(0.5,0.45,2.6,M(0x8a8d90),x-0.35,GY+0.15,z);
+   pl(1.2,0.5,sign('버스','#2f6db5','#ffffff',1.2,0.5),x+0.56,GY+2.3,z-1.5,0,PI/2);}
+  /* 길 위 자동차 (천천히 지나감) */
+  const CARS=[];[[0xf4f4f2,1],[0x2b2d31,1],[0xb7bcc2,-1],[0x9a1e24,-1],[0x3a6fb6,1]].forEach(([c,d],i)=>{const g=new THREE.Group();
+    box(1.8,0.75,4.4,M(c),0,0.3,0,g);box(1.6,0.6,2.3,M(c),0,1.05,-0.2,g);box(1.62,0.45,2.0,M(0x30373f),0,1.12,-0.2,g);
+    for(const a of [-0.8,0.8])for(const b of [-1.4,1.4])cyl(0.33,0.33,0.25,M(0x1b1b1d),a,0.33,b,12,g).rotation.z=PI/2;
+    g.position.set(BX1+11.5+d*(i%2?6:2.5),GY+0.02,-60+i*31);g.rotation.y=d>0?PI:0;OUT.add(g);CARS.push({g,d,v:6+i});});
+  window.__cars=CARS;
+  /* 길 건너 상가 줄 (서쪽을 봄) */
+  const shopTex=ctex(128,128,(g,w,h)=>{g.fillStyle='#e9e4da';g.fillRect(0,0,w,h);g.fillStyle='#4a5866';for(let x=12;x<w;x+=40)g.fillRect(x,22,26,40);});
+  const SH=[['신동가수김태 김치찌개','#c8322a',3,10],['약국','#2f8f5a',2,7],['부동산','#2f6db5',2,8],['분식','#e08a1e',3,9],['세탁소','#6a52a8',2,7],['반찬가게','#3a8f5c',3,9],['미용실','#d0457a',2,7],['식당','#8a5a2a',3,10],['정육점','#b0302a',2,8],['카페','#5a3a22',3,8]];
+  {let z=-58;for(const [t,c,fl,w] of SH){const h=fl*3.1,x=BX1+26;ob(8,h,w-0.3,tmat(shopTex,2,fl),x,GY,z+w/2);
+     pl(w-1,0.9,sign(t,c,'#ffffff',w-1,0.9),x-4.02,GY+3.3,z+w/2,0,-PI/2);ob(0.05,2.6,w-1.2,GLS,x-4.03,GY,z+w/2);z+=w;}}
+  /* 충일교회 (북동쪽, 십자가) */
+  {const x=BX1+28,z=-72;ob(12,13,14,M(0xd8d2c6),x,GY,z);ob(0.4,4,0.4,M(0xd0302a),x,GY+13,z);ob(1.8,0.4,0.4,M(0xd0302a),x,GY+15.6,z);
+   pl(8,1.2,sign('충일교회','#ffffff','#2a2a2a',8,1.2),x-6.02,GY+9,z,0,-PI/2);}
+  /* 옥계빌라맨션 A·B동 (남쪽 골목 건너, 5층) */
+  const aptTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#e6e1d6';g.fillRect(0,0,w,h);for(let y=10;y<h;y+=51)for(let x=8;x<w;x+=64){g.fillStyle='#5a6774';g.fillRect(x,y,48,28);g.fillStyle='#b9b2a4';g.fillRect(x-4,y+30,56,8);}});
+  for(const [nm,cz,cx] of [['A동',DZ+24,BX1+2],['B동',DZ+44,BX1-2]]){const g=grp(cx,cz,-0.12,OUT);
+    box(34,15.5,11,tmat(aptTex,6,1),0,GY,0,g);box(34.4,0.4,11.4,M(0x9a8f80),0,GY+15.5,0,g);
+    const lb=new THREE.Mesh(new THREE.PlaneGeometry(6,1.1),sign('옥계빌라맨션 '+nm,'#e6e1d6','#3a3a3a',6,1.1));lb.position.set(17.02,GY+13.2,0);lb.rotation.y=PI/2;g.add(lb);
+    const lb2=lb.clone();lb2.position.set(0,GY+14.3,-5.52);lb2.rotation.y=PI;g.add(lb2);}
+  /* 서·남서·북서 주택가: 붉은 기와 박공지붕 2~3층 */
+  const hm=[M(0xeeeae2),M(0xe2d6c2),M(0xd6d9dc),M(0xc9b49a)];
+  const roofM=tmat(roofTex,0.35,0.35,{side:THREE.DoubleSide});
+  const house=(x,z,w,d,fl,yaw,k)=>{const g=grp(x,z,yaw,OUT),h=fl*2.9;box(w,h,d,hm[k%4],0,GY,0,g);
+    const sh=new THREE.Shape();sh.moveTo(-w/2-0.3,0);sh.lineTo(w/2+0.3,0);sh.lineTo(0,1.2);sh.lineTo(-w/2-0.3,0);
+    const rg=new THREE.ExtrudeGeometry(sh,{depth:d+0.6,bevelEnabled:false});rg.translate(0,0,-(d+0.6)/2);
+    const r=new THREE.Mesh(rg,roofM);r.position.y=GY+h;g.add(r);
+    for(let f=0;f<fl;f++)for(const s of [-1,1]){const wn=new THREE.Mesh(new THREE.PlaneGeometry(1.1,0.9),GL2);wn.position.set(s*w/4,GY+f*2.9+1.5,d/2+0.02);g.add(wn);}};
+  [[-8,2,8,7,2,0.1],[-9,11,9,8,3,-0.05],[-17,-4,7,7,2,0.2],[-18,8,8,9,2,0],[-26,1,9,7,3,0.15],[-8,-9,9,7,2,0.1],[-17,-15,8,8,2,0],
+   [3,-9,8,7,3,-0.1],[12,-10,9,7,2,0.05],[-9,22,8,7,2,0.12],[-19,24,9,8,2,0],[-28,14,8,8,2,0.2],[-30,-12,9,7,2,-0.1],
+   [-10,32,9,7,2,0],[-22,36,8,8,3,0.1],[-35,28,8,7,2,0],[-38,5,9,8,2,0.1],[2,-20,9,8,2,0],[-12,-24,8,7,3,0.15],[-27,-26,9,8,2,0]
+  ].forEach((h,i)=>{const near=Math.hypot(h[0]-10,h[1]-9)<28;house(h[0]<0?h[0]-6:h[0],h[1]<0&&h[0]>=0?h[1]-4:h[1],h[2],h[3],near?2:h[4],h[5],i);});
+  /* 멀리 보이는 산 능선 (서·남쪽 지평선, 안개와 상관없이 흐릿하게) */
+  {const mt=ctex(2048,256,(g,w,h)=>{g.clearRect(0,0,w,h);for(const [col,amp,base,f] of [['rgba(150,163,172,.85)',60,120,3],['rgba(122,138,146,.9)',45,160,5]]){g.fillStyle=col;g.beginPath();g.moveTo(0,h);
+     for(let x=0;x<=w;x+=8){const y=base-amp*(0.55*Math.sin(x/w*PI*2*f)+0.3*Math.sin(x/w*PI*2*f*2.7+1)+0.15*Math.sin(x/w*PI*2*f*6.3+2));g.lineTo(x,y);}g.lineTo(w,h);g.fill();}});
+   const m=new THREE.Mesh(new THREE.CylinderGeometry(86,86,26,48,1,true),new THREE.MeshBasicMaterial({map:mt,transparent:true,side:THREE.BackSide,fog:false,depthWrite:false}));
+   m.position.set(10,GY+11,10);OUT.add(m);}
+  /* 먼 곳 건물들 (안개 속) */
+  for(let i=0;i<26;i++){const a=i/26*PI*2,r=72+(i*37%11),h=8+(i*53%17);const x=10+Math.cos(a)*r,z=10+Math.sin(a)*r;
+    ob(10+(i*7%6),h,10,M([0xc9ccd0,0xbfc4c9,0xd3cfc7][i%3]),x,GY,z,a);}
 }
 /* ---- 벽 ---- */
 function wallX(x,z0,z1,h,mat,ops,out){out=out||1;const t=0.2,cx=x+out*t/2;let cur=z0;
@@ -1215,7 +1287,7 @@ function drawMap(){mg.clearRect(0,0,MW,MH);mg.drawImage(mapBase,0,0);const px=mx
 
 /* ---------- HUD buttons ---------- */
 let lightsOn=true;
-function applyLights(){$('bLight').setAttribute('aria-pressed',lightsOn);amb.intensity=lightsOn?0.5:0.17;hemi.intensity=lightsOn?0.42:0.2;panelMat.color.setHex(lightsOn?0xffffff:0x8a8d92);S.background.setHex(lightsOn?0xdde4e8:0xb9c3ca);}
+function applyLights(){$('bLight').setAttribute('aria-pressed',lightsOn);amb.intensity=lightsOn?0.5:0.17;hemi.intensity=lightsOn?0.42:0.2;panelMat.color.setHex(lightsOn?0xffffff:0x8a8d92);S.background.setHex(lightsOn?0xdde4e8:0xb9c3ca);if(S.fog)S.fog.color.copy(S.background);}
 $('bLight').onclick=()=>{lightsOn=!lightsOn;applyLights();toast(lightsOn?'조명을 켰어요':'조명을 껐어요');};
 let blindsDown=true;
 function applyBlinds(){$('bBlind').setAttribute('aria-pressed',blindsDown);BL.target=blindsDown?1.4:0.18;}
@@ -1488,6 +1560,7 @@ function update(dt,t){
   else{const eye=pl.sit?pl.sit.eye:1.6+floorH(pl.x,pl.z);pl.y+=(eye-pl.y)*Math.min(1,dt*8);}
   if(CAMOV){cam.position.set(CAMOV.x,CAMOV.y,CAMOV.z);cam.rotation.set(CAMOV.pitch,CAMOV.yaw,0);if(cam.fov!==CAMOV.fov){cam.fov=CAMOV.fov;cam.updateProjectionMatrix();}}
   else{cam.position.set(pl.x,pl.y+((pl.sit||FLY.on)?0:Math.sin(pl.bob)*0.022),pl.z);cam.rotation.set(pl.pitch,pl.yaw,0);}
+  if(window.__cars)for(const c of __cars){const p=c.g.position;p.z+=-c.d*c.v*dt;if(p.z>82)p.z=-62;if(p.z<-62)p.z=82;}
   elUpdate(dt);for(const w of SWINGS){const nr=Math.hypot(pl.x-w.cx,pl.z-w.cz)<1.7;w.a+=((nr?1.45:0)-w.a)*Math.min(1,dt*3);w.g.rotation.y=w.a;w.c.on=w.a<0.9;}
   for(const d of DOORS){const near=d.trig?d.trig():Math.hypot(pl.x-d.cx,pl.z-d.cz)<2.3;d.open+=((near?1:0)-d.open)*Math.min(1,dt*3.5);d.L.position.x=-d.lw/2-d.open*d.lw*0.92;d.R.position.x=d.lw/2+d.open*d.lw*0.92;d.c.on=d.open<0.75;}
   for(const f of FANS){f.s+=((f.on?1:0)-f.s)*Math.min(1,dt*1.2);f.bl.rotation.z-=f.s*dt*16;}
