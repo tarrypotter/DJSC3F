@@ -1027,6 +1027,22 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
    const pal=['#e8452c','#f2c14e','#2f6db5','#48a868','#f07a2a','#d0457a','#8a5a2a','#ffffff'];
    const shelfTex=(rows,seed)=>ctex(256,256,(g,w,h)=>{g.fillStyle='#f6f6f4';g.fillRect(0,0,w,h);const rh=h/rows;for(let r=0;r<rows;r++){g.fillStyle='#c9cdd1';g.fillRect(0,r*rh+rh-6,w,6);
      for(let k=0;k<10;k++){g.fillStyle=pal[(r*3+k+seed)%8];g.fillRect(4+k*25,r*rh+rh*0.2,19,rh*0.72);}}});
+   /* 상품 진열 텍스처 (대표님 #35696: GS25 분위기 — 큰 색 네모 대신 실제 상품 모양) */
+   const prodTex=(kind,rows,seed)=>ctex(512,512,(g,w,h)=>{let rs=seed*9301+49297;const rnd=()=>{rs=(rs*9301+49297)%233280;return rs/233280;};
+     g.fillStyle='#eceeef';g.fillRect(0,0,w,h);const rh=h/rows;
+     const C={snack:['#e8452c','#f2c14e','#d0457a','#f07a2a','#2f6db5','#48a868','#7a3fb0','#c8322a'],ramen:['#c8322a','#e8452c','#f2a81e','#1f3f8a','#2a2a2a','#e86a1c'],
+       drink:['#2f8de0','#e8452c','#48a868','#f2c14e','#2a2a2a','#9fd3f0','#f07a2a'],daily:['#ffffff','#9fd3f0','#d0457a','#48a868','#2f6db5','#f2c14e'],
+       food:['#ffffff','#f2c14e','#48a868','#e8452c','#2f6db5','#c9a46a']}[kind];
+     for(let r=0;r<rows;r++){const y0=r*rh,base=y0+rh-14;g.fillStyle='#d9dcdf';g.fillRect(0,y0,w,rh-14);
+       let x=4;while(x<w-8){const c=C[Math.floor(rnd()*C.length)];let pw,ph;
+         if(kind==='drink'){pw=16+rnd()*8;ph=rh*(0.55+rnd()*0.25);const n=3+Math.floor(rnd()*3);for(let k=0;k<n&&x<w-8;k++){g.fillStyle=c;g.fillRect(x+2,base-ph,pw-4,ph);g.fillRect(x+pw/2-3,base-ph-8,6,8);g.fillStyle='#ffffff';g.fillRect(x+2,base-ph*0.6,pw-4,ph*0.22);g.fillStyle='rgba(255,255,255,0.35)';g.fillRect(x+4,base-ph,3,ph);x+=pw;}}
+         else if(kind==='ramen'){pw=30+rnd()*10;ph=rh*(0.45+rnd()*0.2);const n=2+Math.floor(rnd()*3);for(let k=0;k<n&&x<w-8;k++){g.fillStyle=c;g.beginPath();g.moveTo(x+1,base-ph);g.lineTo(x+pw-1,base-ph);g.lineTo(x+pw-5,base);g.lineTo(x+5,base);g.fill();g.fillStyle='#ffffff';g.fillRect(x+6,base-ph*0.62,pw-12,ph*0.25);g.fillStyle='#f2f2f2';g.fillRect(x,base-ph-3,pw,4);x+=pw+1;}}
+         else if(kind==='food'){pw=34+rnd()*14;ph=rh*(0.3+rnd()*0.3);const n=2+Math.floor(rnd()*3);for(let k=0;k<n&&x<w-8;k++){if(rnd()<0.45){g.fillStyle='#f4f4f2';g.beginPath();g.moveTo(x+pw/2,base-ph-6);g.lineTo(x+pw,base);g.lineTo(x,base);g.fill();g.fillStyle=c;g.fillRect(x+pw*0.25,base-ph*0.45,pw*0.5,ph*0.3);}else{g.fillStyle='#f4f4f2';g.fillRect(x+1,base-ph,pw-2,ph);g.fillStyle=c;g.fillRect(x+1,base-ph,pw-2,ph*0.3);}x+=pw+2;}}
+         else{pw=26+rnd()*22;ph=rh*(0.5+rnd()*0.3);const n=2+Math.floor(rnd()*3);for(let k=0;k<n&&x<w-8;k++){g.fillStyle=c;g.beginPath();g.moveTo(x+2,base);g.lineTo(x+1,base-ph+6);g.lineTo(x+4,base-ph);g.lineTo(x+pw-4,base-ph);g.lineTo(x+pw-1,base-ph+6);g.lineTo(x+pw-2,base);g.fill();
+           g.fillStyle='rgba(255,255,255,0.85)';g.beginPath();g.ellipse(x+pw/2,base-ph*0.55,pw*0.3,ph*0.16,0,0,7);g.fill();g.fillStyle='rgba(0,0,0,0.12)';g.fillRect(x+pw-6,base-ph,4,ph);x+=pw;}}
+         x+=3+rnd()*4;}
+       g.fillStyle='#f7f7f5';g.fillRect(0,base,w,14);   /* 선반 앞 가격표 띠 */
+       for(let k=0;k<9;k++){const tx=8+k*56+rnd()*10;g.fillStyle=rnd()<0.25?'#f2c81e':'#ffffff';g.fillRect(tx,base+2,30,10);g.fillStyle='#222';g.fillRect(tx+4,base+5,16,3);}}});
    const coolTex=ctex(512,256,(g,w,h)=>{g.fillStyle='#dfe6ea';g.fillRect(0,0,w,h);for(let d=0;d<4;d++){const x=d*128+6;g.fillStyle='#bcd3df';g.fillRect(x,8,116,h-16);
      for(let r=0;r<5;r++)for(let k=0;k<7;k++){g.fillStyle=['#e8452c','#2f6db5','#f2c14e','#48a868','#ffffff','#f07a2a','#7a4a2a'][(d*3+r*2+k)%7];g.fillRect(x+6+k*15,18+r*46,11,34);}
      g.fillStyle='#9aa4ab';g.fillRect(x+112,h/2-20,4,40);}});
@@ -1047,7 +1063,8 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
      for(const dx of [-0.3,0.3])for(const dz of [-0.62,0.62]){box(0.42,0.04,0.42,M(0x3b3f45),tx+dx,0.44,tz+dz,G1);box(0.04,0.44,0.04,M(0x55595f),tx+dx,0,tz+dz,G1);box(0.42,0.42,0.04,M(0x3b3f45),tx+dx,0.46,tz+dz+(dz>0?0.2:-0.2),G1);}}
    /* 홀 서쪽 벽(에어컨 ~ 2번째 식당 테이블): 냉장 쇼케이스 */
    {const z0=9.0,z1=14.5,L=z1-z0,zc=(z0+z1)/2;box(0.85,2.05,L,M(0xe9ebec),0.48,0,zc,G1);
-    const t=shelfTex(4,2);t.wrapS=THREE.RepeatWrapping;t.repeat.set(L/1.4,1);
+    const t=prodTex('food',5,2);t.wrapS=THREE.RepeatWrapping;t.repeat.set(L/2.2,1);
+    for(let r=0;r<6;r++)box(0.3,0.025,L,M(0xd9dde0),1.0,0.36+r*0.27,zc,G1);box(0.12,0.34,L,M(0x2b2e33),0.98,0,zc,G1);   /* 단 선반·아래 그릴 */
     const f=new THREE.Mesh(new THREE.PlaneGeometry(L,1.35),new THREE.MeshBasicMaterial({map:t}));f.position.set(0.92,1.0,zc);f.rotation.y=PI/2;G1.add(f);
     box(0.06,0.3,L,M(0x2f6db5),0.9,1.75,zc,G1);lbl('냉장 · 도시락 · 유제품','#2f6db5','#ffffff',2.6,0.24,0.94,1.9,zc,PI/2,G1);}
    /* 그 앞 행사상품 (박스 매대 + 1+1·2+1 표시) */
@@ -1055,9 +1072,17 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
      for(let k=0;k<6;k++)box(0.18,0.2,0.22,M([0xe8452c,0xf2c14e,0x2f6db5,0x48a868][k%4]),1.45+(k%2)*0.3,0.75,z-0.33+Math.floor(k/2)*0.33,G1);
      lbl(t,'#e8452c','#ffffff',0.6,0.3,1.6,1.25,z,PI/2,G1);}
    /* 그 앞 선반 5개 — 식당 테이블을 90도 돌린 방향(남북으로 길게) */
-   for(const x of [2.9,4.3,5.7,7.1,8.5]){const L=4.4,zc=11.9;box(0.62,1.45,L,M(0xf2f2ef),x,0,zc,G1);
-     for(const sd of [-1,1]){const f=new THREE.Mesh(new THREE.PlaneGeometry(L,1.3),new THREE.MeshBasicMaterial({map:shelfTex(4,Math.round(x))}));f.position.set(x+sd*0.315,0.72,zc);f.rotation.y=sd*PI/2;G1.add(f);}
-     box(0.64,0.1,0.64,M(0x2f6db5),x,1.45,zc-L/2+0.3,G1);}
+   {const kinds=[['snack','drink'],['snack','snack'],['ramen','ramen'],['daily','ramen'],['daily','food']],
+         names=['음료 · 과자','과자 · 스낵','라면 · 즉석식품','생활용품 · 라면','생활용품 · 빵'];
+    [2.9,4.3,5.7,7.1,8.5].forEach((x,i)=>{const L=4.4,zc=11.9;
+     box(0.56,1.42,L,M(0xe4e6e8),x,0,zc,G1);box(0.64,0.14,L+0.04,M(0x3b3f45),x,0,zc,G1);   /* 몸체 + 검은 받침 */
+     for(const sd of [-1,1]){const t=prodTex(kinds[i][sd<0?0:1],4,i*7+(sd<0?1:3));t.wrapS=THREE.RepeatWrapping;t.repeat.set(L/2.2,1);
+       const f=new THREE.Mesh(new THREE.PlaneGeometry(L,1.24),new THREE.MeshBasicMaterial({map:t}));f.position.set(x+sd*0.285,0.78,zc);f.rotation.y=sd*PI/2;G1.add(f);
+       for(let r=0;r<4;r++)box(0.08,0.025,L,M(0xf4f4f2),x+sd*0.3,0.14+r*0.31,zc,G1);}   /* 앞으로 나온 선반 판 */
+     for(const ez of [-1,1]){const t=prodTex(kinds[i][0],4,i*5+11);const f=new THREE.Mesh(new THREE.PlaneGeometry(0.56,1.24),new THREE.MeshBasicMaterial({map:t}));
+       f.position.set(x,0.78,zc+ez*(L/2+0.005));f.rotation.y=ez>0?0:PI;G1.add(f);}   /* 끝면 진열 */
+     box(0.04,0.24,1.2,M(0x1f6fd1),x,2.12,zc,G1);for(const dz of [-0.5,0.5])box(0.015,HH-2.36,0.015,STEEL,x,2.36,zc+dz,G1);for(const sd of [-1,1])lbl(names[i],'#1f6fd1','#ffffff',1.15,0.2,x+sd*0.025,2.24,zc,sd*PI/2,G1);   /* 천장에 매단 카테고리 표지 (시야 안 가리게) */
+    });}
    /* 카페 자리 창가(서쪽 창): ATM · 무인택배 · 쓰레기통·물·전자레인지 */
    {const x=X0+0.4,z=1.2;box(0.6,1.65,0.7,M(0x5a6b7d),x,0,z,G1);box(0.02,0.35,0.45,BM(0x9fd3f0),x+0.31,1.05,z,G1);box(0.05,0.08,0.3,M(0x2a2c30),x+0.33,0.75,z,G1);lbl('ATM','#1f6fd1','#fff',0.5,0.18,x+0.31,1.5,z,PI/2,G1);}
    {const x=X0+0.35,z=3.0,lk=ctex(256,256,(g,w,h)=>{g.fillStyle='#f2f2ef';g.fillRect(0,0,w,h);g.strokeStyle='#9aa0a6';g.lineWidth=4;for(let i=0;i<4;i++)for(let j=0;j<6;j++)g.strokeRect(6+i*61,6+j*41,56,36);g.fillStyle='#f07a2a';g.fillRect(64,6,60,40);});
@@ -1086,6 +1111,11 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
     const dg=new THREE.Group();dg.position.set(10.22,0,-0.2);dg.rotation.y=1.25;G1.add(dg);box(0.95,2.1,0.05,M(0x2f5a46),0.475,0,0,dg);box(0.04,0.04,0.14,STEEL,0.85,1.0,0,dg);   /* 바깥으로 열린 초록 철문 */
     lbl('출입구','#2f5a46','#ffffff',0.7,0.2,10.7,2.35,0.0,0,G1);}
    for(let k=0;k<4;k++)box(0.42,0.16,0.3,M(0x1f6fd1),16.9,0.05+k*0.15,9.7,G1);   /* 장바구니 탑 */
+   /* 아이스크림 냉동 쇼케이스 2대 (매장 동쪽 빈 곳) */
+   for(const z of [11.2,13.1]){const x=11.6;box(2.0,0.8,0.85,M(0xf4f4f2),x,0,z,G1);box(2.0,0.06,0.85,M(0x2f6db5),x,0.8,z,G1);
+     box(1.9,0.02,0.75,GLS(0xbfe3f5,0.45),x,0.86,z,G1);
+     for(let k=0;k<14;k++)box(0.22,0.06,0.15,M([0xe8452c,0xf2c14e,0x2f6db5,0xd0457a,0x48a868,0xffffff,0x8a5a2a][k%7]),x-0.85+(k%7)*0.28,0.72,z-0.18+Math.floor(k/7)*0.36,G1);
+     lbl('아이스크림','#2f8de0','#ffffff',0.8,0.2,x,0.55,z+0.43,0,G1);lbl('아이스크림','#2f8de0','#ffffff',0.8,0.2,x,0.55,z-0.43,PI,G1);}
    {const x=8.3,z=16.4;box(0.7,1.5,0.55,M(0x3b3f45),x,0,z,G1);box(0.5,0.35,0.02,BM(0x9fd3f0),x,1.05,z-0.29,G1);
     lbl('카페25 커피','#5a3a22','#ffffff',0.65,0.2,x,1.62,z-0.29,PI,G1);
     box(0.7,0.85,0.55,M(0xe9e7e2),x+0.85,0,z,G1);box(0.6,0.5,0.02,GLS(0xffd9a0,0.55),x+0.85,0.25,z-0.29,G1);
@@ -1187,7 +1217,7 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
    fc(12,GX-0.1,GX+0.1,0,6.2);fc(12,GX-0.1,GX+0.1,8.1,GC);fc(12,GX,EX,GC-0.12,GC+0.12);
    for(const [tx,tz] of [[2.9,2.0],[5.3,2.0],[2.9,5.0],[5.3,5.0]])fc(1,tx-0.55,tx+0.55,tz-0.85,tz+0.85);
    fc(1,0,0.75,0.8,7.4);fc(1,0,0.92,9.0,14.5);fc(1,1.25,1.95,9.2,14.25);for(const x of [2.9,4.3,5.7,7.1,8.5])fc(1,x-0.31,x+0.31,9.7,14.1);
-   fc(1,10.3,13.9,GC+0.12,GC+0.85);fc(1,16.65,17.15,9.5,9.9);fc(1,7.9,9.55,16.1,16.7);fc(1,4.5,7.5,16.05,16.75);fc(1,4.3,7.7,Z1-0.45,DZ);fc(1,15.9,EX,13.2,17.6);fc(1,14.5,15.1,8.85,10.25);
+   fc(1,10.3,13.9,GC+0.12,GC+0.85);fc(1,10.6,12.6,10.75,11.65);fc(1,10.6,12.6,12.65,13.55);fc(1,16.65,17.15,9.5,9.9);fc(1,7.9,9.55,16.1,16.7);fc(1,4.5,7.5,16.05,16.75);fc(1,4.3,7.7,Z1-0.45,DZ);fc(1,15.9,EX,13.2,17.6);fc(1,14.5,15.1,8.85,10.25);
    fc(1,8.5,10.1,2.9,3.1);fc(1,10.1,10.24,0,3.0);   /* 1층: 중간참 밑(머리 닿는 곳)은 막고, 알코브 따라 북쪽 뒷문으로 */
    EL.of1.position.y=-2*H;EL.of2.position.y=-H;EL.of1.visible=true;EL.of2.visible=true;   /* 1층=-6.4, 2층=-3.2, 3층=0 — 실제 높이로 쌓음 */
    /* ---- 옥상(CURF=4)·1층 밖(CURF=1)에서는 바깥 그룹(OUT)을 통째로 옮겨 바닥 높이를 맞춘다(setFloor) — 3층 외벽·옥상 구조물은 OUT.extra.
