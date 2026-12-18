@@ -521,8 +521,8 @@ const doorA=autoDoor(false,GX,7.15,1.9);
    box(X1-X0+0.3,HC,0.15,TL,(X0+X1)/2,0,ZS+0.075);col(X0,X1,ZS,ZS+0.15);               /* 남벽 */
    {const lp=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.5),panelMat);lp.rotation.x=PI/2;lp.position.set(X0+1.4,HC-0.01,6.8);S.add(lp);
     const l2=lp.clone();l2.position.set(X0+1.4,HC-0.01,4.6);S.add(l2);}
-   /* 세면대 1개 + 거울: 입구 쪽 말고 끝쪽 벽(정면 동벽), 창문 오른쪽 (대표님 #34781) */
-   {const sz=8.0;box(0.55,0.08,0.8,M(0xe9e6e0),X1-0.28,0.8,sz);box(0.04,0.8,0.8,PM,X1-0.54,0,sz);
+   /* 세면대 1개 + 거울: 끝쪽 벽(동벽), 큰 볼일 칸 문을 정면으로 바라봄 (대표님 #34781·#34802) */
+   {const sz=4.12;box(0.55,0.08,0.8,M(0xe9e6e0),X1-0.28,0.8,sz);box(0.04,0.8,0.8,PM,X1-0.54,0,sz);
     cyl(0.17,0.13,0.06,WH,X1-0.3,0.84,sz,20);box(0.04,0.18,0.04,STEEL,X1-0.07,0.88,sz);box(0.14,0.03,0.03,STEEL,X1-0.13,1.04,sz);
     const mr=new THREE.Mesh(new THREE.PlaneGeometry(0.7,0.8),M(0xcfd9de));mr.position.set(X1-0.006,1.55,sz);mr.rotation.y=-PI/2;S.add(mr);
     col(X1-0.57,X1,sz-0.42,sz+0.42);}
@@ -533,11 +533,14 @@ const doorA=autoDoor(false,GX,7.15,1.9);
    /* 소변기 2개 (문 있는 서벽을 따라 왼쪽=북쪽으로, 동쪽을 봄) */
    for(const z of [6.15,5.45]){box(0.32,0.62,0.36,WH,X0+0.16,0.45,z);box(0.05,0.4,0.28,M(0xe6e6e6),X0+0.33,0.55,z);cyl(0.02,0.02,0.3,STEEL,X0+0.06,1.07,z,8);}
    box(0.45,0.75,0.03,PM,X0+0.23,0.5,5.8);col(X0,X0+0.36,5.1,6.5);
-   /* 볼일 칸 (서벽 끝 모서리 = 북서쪽, 문은 동쪽) */
-   {const SX1=X0+1.5,SZ1=4.95;box(0.03,1.95,SZ1-ZN,PM,SX1,0.1,(ZN+SZ1)/2+0.0);box(SX1-X0,1.95,0.03,PM,(X0+SX1)/2,0.1,SZ1);
-    const dg=grp(SX1,SZ1-0.12,PI/2+0.6);box(1.0,1.85,0.03,PM,0.5,0.12,0,dg);
-    const cz=(ZN+SZ1)/2;cyl(0.17,0.14,0.4,WH,X0+0.62,0,cz,18);box(0.18,0.42,0.38,WH,X0+0.12,0.38,cz);box(0.44,0.03,0.36,M(0xf6f6f6),X0+0.56,0.4,cz);
-    col(X0,SX1,ZN,SZ1);}
+   /* 큰 볼일 칸 (서벽 끝 모서리): 세면대에서 바라보는 쪽(동쪽)에 칸 문, 들어가면 왼쪽에 대변기 (대표님 #34797) */
+   {const SX1=X0+1.5,SZ1=4.95,DA=ZN+0.12,DB=ZN+0.92;
+    box(SX1-X0,1.95,0.03,PM,(X0+SX1)/2,0.1,SZ1);                                   /* 남쪽 칸막이 (소변기 쪽) */
+    box(0.03,1.95,SZ1-DB,PM,SX1,0.1,(DB+SZ1)/2);box(0.03,1.95,DA-ZN,PM,SX1,0.1,(ZN+DA)/2);   /* 동쪽 칸막이 + 문 자리 */
+    const dg=grp(SX1,DA,-0.55);box(0.03,1.85,DB-DA,PM,0,0.12,(DB-DA)/2,dg);box(0.02,0.12,0.04,STEEL,0.03,1.0,DB-DA-0.08,dg);   /* 살짝 열린 칸 문 */
+    const cz=SZ1-0.45;cyl(0.17,0.14,0.4,WH,X0+0.6,0,cz,18);box(0.18,0.42,0.38,WH,X0+0.1,0.38,cz);box(0.44,0.03,0.36,M(0xf6f6f6),X0+0.55,0.4,cz);
+    box(0.12,0.12,0.08,M(0xe8e8e8),X0+0.06,0.75,ZN+0.5);
+    col(X0,SX1,SZ1-0.03,SZ1+0.03);col(SX1-0.03,SX1+0.03,DB,SZ1);col(SX1-0.03,SX1+0.03,ZN,DA);col(X0,X0+0.85,cz-0.25,cz+0.25);}
   }
 }
 
