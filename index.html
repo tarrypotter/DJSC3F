@@ -521,10 +521,11 @@ const doorA=autoDoor(false,GX,7.15,1.9);
    box(X1-X0+0.3,HC,0.15,TL,(X0+X1)/2,0,ZS+0.075);col(X0,X1,ZS,ZS+0.15);               /* 남벽 */
    {const lp=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.5),panelMat);lp.rotation.x=PI/2;lp.position.set(X0+1.4,HC-0.01,6.8);S.add(lp);
     const l2=lp.clone();l2.position.set(X0+1.4,HC-0.01,4.6);S.add(l2);}
-   /* 세면대 1개 + 거울: 문 바로 옆 벽(남벽)에 붙어, 들어가면 볼일 칸 쪽(북쪽)을 바라봄 (대표님 #34854·#34862·#34866) */
-   {const sx=X0+0.6;box(0.8,0.08,0.55,M(0xe9e6e0),sx,0.8,ZS-0.28);box(0.8,0.8,0.04,PM,sx,0,ZS-0.54);
-    cyl(0.17,0.13,0.06,WH,sx,0.84,ZS-0.3,20);box(0.04,0.18,0.04,STEEL,sx,0.88,ZS-0.07);box(0.03,0.03,0.14,STEEL,sx,1.04,ZS-0.13);
-    box(0.75,0.9,0.01,M(0xcfd9de),sx,1.12,ZS-0.006);col(sx-0.42,sx+0.42,ZS-0.57,ZS);}
+   /* 세면대 1개 + 거울: 문 열었을 때 보이는 끝쪽 벽(동벽), 큰 볼일 칸을 바라보는 북쪽 자리 (대표님 #34802·#34918·#34919) */
+   {const sz=4.3;box(0.55,0.08,0.8,M(0xe9e6e0),X1-0.28,0.8,sz);box(0.04,0.8,0.8,PM,X1-0.54,0,sz);
+    cyl(0.17,0.13,0.06,WH,X1-0.3,0.84,sz,20);box(0.04,0.18,0.04,STEEL,X1-0.07,0.88,sz);box(0.14,0.03,0.03,STEEL,X1-0.13,1.04,sz);
+    const mr=new THREE.Mesh(new THREE.PlaneGeometry(0.7,0.8),M(0xcfd9de));mr.position.set(X1-0.006,1.55,sz);mr.rotation.y=-PI/2;S.add(mr);
+    col(X1-0.57,X1,sz-0.42,sz+0.42);}
    /* 정면 끝벽(동벽) 가운데 창문 */
    {const wz=(ZN+ZS)/2;box(0.1,0.08,1.8,M(0x2a2c30),X1-0.02,1.4,wz);box(0.1,0.08,1.8,M(0x2a2c30),X1-0.02,2.3,wz);
     for(const dz of [-0.88,0,0.88])box(0.1,0.9,0.06,M(0x2a2c30),X1-0.02,1.44,wz+dz);
