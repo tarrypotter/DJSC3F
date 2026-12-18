@@ -1154,12 +1154,6 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
    {const x0=15.9,z0=13.2,z1=17.6,L=z1-z0,zc=(z0+z1)/2;box(EX-x0,HH,L,M(0xd9dde0),(x0+EX)/2,0,zc,G1);
     const f=new THREE.Mesh(new THREE.PlaneGeometry(L,2.0),new THREE.MeshBasicMaterial({map:coolTex}));f.position.set(x0-0.01,1.05,zc);f.rotation.y=-PI/2;G1.add(f);
     for(let k=0;k<=4;k++)box(0.05,2.1,0.05,M(0x8e959b),x0-0.03,0,z0+k*L/4,G1);lbl('워크인 냉장','#1f6fd1','#ffffff',2.0,0.3,x0-0.02,2.35,zc,-PI/2,G1);}
-   /* 주방 싱크대 쪽(동쪽 가운데): 선반 */
-   {const x=14.8,zc=9.55,L=1.3;box(0.6,1.9,L,M(0xf2f2ef),x,0,zc,G1);const f=new THREE.Mesh(new THREE.PlaneGeometry(L,1.8),new THREE.MeshBasicMaterial({map:shelfTex(5,5)}));f.position.set(x-0.31,0.95,zc);f.rotation.y=-PI/2;G1.add(f);}   /* 출구 시야(z10.4~12.6)를 가리지 않게 북쪽으로 축소 */
-   /* 계산대 + 담배 쇼케이스 — 식당 테이블 맨 뒤쪽 (대표님 #35681) */
-   {const cx=6.0,cz=16.4;box(3.0,0.95,0.65,M(0xe9e7e2),cx,0,cz,G1);box(3.05,0.04,0.7,M(0x2f6db5),cx,0.95,cz,G1);box(0.35,0.28,0.3,M(0x2a2c30),cx-0.7,0.99,cz,G1);box(0.3,0.04,0.2,M(0x3a3c40),cx+0.4,0.99,cz,G1);
-    box(3.4,1.9,0.35,M(0x3b3f45),cx,0.4,Z1-0.25,G1);for(let r=0;r<5;r++)box(3.2,0.22,0.02,BM([0xd8322a,0x2f6db5,0xf2f2f2,0x48a868,0xf2c14e][r]),cx,0.55+r*0.33,Z1-0.44,G1);
-    lbl('GS25','#1f6fd1','#ffffff',1.6,0.4,cx,2.5,Z1-0.45,PI,G1);}
    /* GS25 정문(동쪽 자동문 z10.4~12.6) 주변: 입구 매트·안내·장바구니·커피/온장고 — 출구 동선(x15.5~18,z10.4~12.6)은 비움 */
    box(1.2,0.015,2.0,M(0x2f3a44),17.2,0.01,11.5,G1);lbl('어서 오세요 · GS25','#1f6fd1','#ffffff',1.5,0.22,EX-0.12,2.6,11.5,-PI/2,G1);
    lbl('출구','#1f9d55','#ffffff',0.6,0.2,EX-0.12,2.15,11.5,-PI/2,G1);
@@ -1171,7 +1165,7 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
     {const mk=()=>{const q=new THREE.Group();q.position.set(10.7,0,0.05);G1.add(q);box(0.5,2.1,0.03,GLS(0xcfe3ee,0.45),0,0,0,q);box(0.5,0.06,0.04,M(0x8e959b),0,0,0,q);box(0.5,0.06,0.04,M(0x8e959b),0,2.06,0,q);box(0.04,2.1,0.04,M(0x8e959b),0.23,0,0,q);box(0.04,2.1,0.04,M(0x8e959b),-0.23,0,0,q);return q;};
      EL.ad={L:mk(),R:mk(),o:0};box(1.1,0.1,0.12,M(0x8e959b),10.7,2.1,0.05,G1);}
     lbl('자동문','#1e5fd0','#ffffff',0.6,0.18,10.7,2.32,0.12,0,G1);}
-   for(let k=0;k<4;k++)box(0.42,0.16,0.3,M(0x1f6fd1),16.9,0.05+k*0.15,9.7,G1);   /* 장바구니 탑 */
+   for(let k=0;k<4;k++)box(0.42,0.16,0.3,M(0x1f6fd1),15.35,0.05+k*0.15,13.0,G1);   /* 장바구니 탑 (정문 옆) */
    /* 빈 공간 없게 (대표님 #37554): 동쪽 곤돌라 2개 + 남쪽 벽 음료 워크인 냉장고 */
    {const f1=(a,b,c,d)=>{const k=col(a,b,c,d);k.fl=1;};const gond=(gx,gz,L,yaw,k1,k2,name,sd0)=>{const g=grp(gx,gz,yaw,G1);box(0.56,1.42,L,M(0xe4e6e8),0,0,0,g);box(0.64,0.14,L+0.04,M(0x3b3f45),0,0,0,g);
       for(const sd of [-1,1]){const t=prodTex(sd<0?k1:k2,4,sd0+(sd<0?1:3));t.wrapS=THREE.RepeatWrapping;t.repeat.set(L/2.2,1);
@@ -1181,6 +1175,16 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
       box(0.04,0.24,1.2,M(0x1f6fd1),0,2.12,0,g);for(const sd of [-1,1])lbl(name,'#1f6fd1','#ffffff',1.15,0.2,sd*0.025,2.24,0,sd*PI/2,g);};
     gond(14.3,14.75,3.7,0,'drink','snack','음료 · 과자',41);f1(13.95,14.65,12.85,16.65);
     gond(11.45,15.6,3.1,PI/2,'daily','ramen','생활용품 · 라면',53);f1(9.85,13.05,15.25,15.95);
+    gond(6.0,16.4,3.0,PI/2,'snack','food','과자 · 간편식',61);   /* 옛 계산대 자리 */
+    {const x=6.0;box(3.4,1.9,0.35,M(0x3b3f45),x,0.4,Z1-0.25,G1);const t=prodTex('daily',5,67);t.wrapS=THREE.RepeatWrapping;t.repeat.set(1.5,1);
+     const f=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.7),new THREE.MeshBasicMaterial({map:t}));f.position.set(x,1.35,Z1-0.43);f.rotation.y=PI;G1.add(f);}
+    /* 계산대 + 담배 쇼케이스: 정문(동쪽 자동문) 바로 북쪽 — 손님이 계산대를 보면 오른쪽이 출구 (대표님 #37681) */
+    {const cx=15.8,cz=9.95;box(2.6,0.95,0.6,M(0xe9e7e2),cx,0,cz,G1);box(2.65,0.04,0.66,M(0x2f6db5),cx,0.95,cz,G1);
+     box(0.35,0.28,0.3,M(0x2a2c30),cx+0.6,0.99,cz,G1);box(0.3,0.04,0.2,M(0x3a3c40),cx-0.3,0.99,cz+0.1,G1);box(0.22,0.3,0.05,M(0x1d1d1f),cx+0.6,1.27,cz+0.05,G1);
+     box(2.6,0.3,0.02,M(0x1f6fd1),cx,0.5,cz+0.31,G1);
+     box(3.2,1.9,0.35,M(0x3b3f45),cx,0.4,GC+0.2,G1);for(let r=0;r<5;r++)box(3.0,0.22,0.02,BM([0xd8322a,0x2f6db5,0xf2f2f2,0x48a868,0xf2c14e][r]),cx,0.55+r*0.33,GC+0.39,G1);
+     lbl('GS25','#1f6fd1','#ffffff',1.6,0.4,cx,2.5,GC+0.4,0,G1);lbl('계산대','#ffffff','#1f6fd1',0.8,0.22,cx,1.5,cz+0.32,0,G1);
+     f1(14.45,17.15,9.62,10.3);f1(14.15,17.45,GC,9.2);f1(15.1,15.6,12.8,13.2);}
     {const x0=9.8,x1=15.8,L=x1-x0,xc=(x0+x1)/2;box(L,2.1,0.6,M(0xd9dde0),xc,0,DZ-0.33,G1);
      const f=new THREE.Mesh(new THREE.PlaneGeometry(L,1.9),new THREE.MeshBasicMaterial({map:coolTex}));f.position.set(xc,1.05,DZ-0.64);f.rotation.y=PI;G1.add(f);
      lbl('음료 · 주류 · 생수','#1f6fd1','#ffffff',2.2,0.26,xc,2.3,DZ-0.65,PI,G1);f1(x0,x1,DZ-0.66,DZ);}}
@@ -1192,7 +1196,7 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
    {const x=8.3,z=16.4;box(0.7,1.5,0.55,M(0x3b3f45),x,0,z,G1);box(0.5,0.35,0.02,BM(0x9fd3f0),x,1.05,z-0.29,G1);
     lbl('카페25 커피','#5a3a22','#ffffff',0.65,0.2,x,1.62,z-0.29,PI,G1);
     box(0.7,0.85,0.55,M(0xe9e7e2),x+0.85,0,z,G1);box(0.6,0.5,0.02,GLS(0xffd9a0,0.55),x+0.85,0.25,z-0.29,G1);
-    lbl('호빵 · 온장고','#e8452c','#ffffff',0.65,0.18,x+0.85,0.95,z-0.29,PI,G1);}   /* 계산대 옆 커피·온장고 */
+    lbl('호빵 · 온장고','#e8452c','#ffffff',0.65,0.18,x+0.85,0.95,z-0.29,PI,G1);}   /* 커피·온장고 */
    lbl('ATM · 무인택배','#ffffff','#1f6fd1',1.6,0.22,0.35,2.35,2.1,PI/2,G1);
    lbl('전자레인지 · 온수','#ffffff','#333333',1.6,0.22,0.35,2.0,6.0,PI/2,G1);
 
@@ -1290,7 +1294,7 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
    fc(12,GX-0.1,GX+0.1,0,6.2);fc(12,GX-0.1,GX+0.1,8.1,GC);fc(12,GX,EX,GC-0.12,GC+0.12);
    for(const [tx,tz] of [[2.9,2.0],[5.3,2.0],[2.9,5.0],[5.3,5.0]])fc(1,tx-0.55,tx+0.55,tz-0.85,tz+0.85);
    fc(1,0,0.75,0.8,7.4);fc(1,0,0.92,9.0,17.7);fc(1,1.25,1.95,9.2,14.25);for(const x of [2.9,4.3,5.7,7.1,8.5])fc(1,x-0.31,x+0.31,9.7,14.1);
-   fc(1,10.3,13.9,GC+0.12,GC+0.85);fc(1,10.6,12.6,10.75,11.65);fc(1,10.6,12.6,12.65,13.55);fc(1,16.65,17.15,9.5,9.9);fc(1,7.9,9.55,16.1,16.7);fc(1,4.5,7.5,16.05,16.75);fc(1,4.3,7.7,Z1-0.45,DZ);fc(1,15.9,EX,13.2,17.6);fc(1,14.5,15.1,8.85,10.25);
+   fc(1,10.3,13.9,GC+0.12,GC+0.85);fc(1,10.6,12.6,10.75,11.65);fc(1,10.6,12.6,12.65,13.55);fc(1,7.9,9.55,16.1,16.7);fc(1,4.5,7.5,16.05,16.75);fc(1,4.3,7.7,Z1-0.45,DZ);fc(1,15.9,EX,13.2,17.6);
    fc(1,8.5,10.1,2.9,3.1);fc(1,10.1,10.24,0,3.0);   /* 1층: 중간참 밑(머리 닿는 곳)은 막고, 알코브 따라 북쪽 뒷문으로 */
    EL.of1.position.y=-2*H;EL.of2.position.y=-H;EL.of1.visible=true;EL.of2.visible=true;   /* 1층=-6.4, 2층=-3.2, 3층=0 — 실제 높이로 쌓음 */
    /* ---- 옥상(CURF=4)·1층 밖(CURF=1)에서는 바깥 그룹(OUT)을 통째로 옮겨 바닥 높이를 맞춘다(setFloor) — 3층 외벽·옥상 구조물은 OUT.extra.
@@ -1981,7 +1985,7 @@ function collide(){if(!collide._m){collide._m=1;EL.markF3();}const r=0.27;for(le
   if(d2<r*r){if(d2>1e-9){const d=Math.sqrt(d2);pl.x=nx+dx/d*r;pl.z=nz+dz/d*r;}else{const l=pl.x-c.x0,rr=c.x1-pl.x,b=pl.z-c.z0,t=c.z1-pl.z,m=Math.min(l,rr,b,t);if(m===l)pl.x=c.x0-r;else if(m===rr)pl.x=c.x1+r;else if(m===b)pl.z=c.z0-r;else pl.z=c.z1+r;}}}}
 function floorH(x,z){if(CURF===1&&x>=8.46&&x<10.1&&z>=2.45&&z<5.5)return 0;   /* 1층: 내려가는 계단 없음 — 평평한 바닥 */
   if(z>=0&&z<5.5&&x>6.95&&x<10.1){if(z<2.5)return x<8.46?1.6:-1.6;const t=(5.5-z)/3;return x<8.42?1.6*t:-1.6*t;}return 0;}   /* 계단 경사면 그대로 연속 높이: 서쪽 0→+1.6, 동쪽 0→-1.6 (중간참에서 층 판정만 바뀜) */
-function zoneOf(x,z){if(CURF===1&&z<-0.2&&z>-4&&x<16.5)return['주차장','계단실 자동문 밖 · 앞에 자성교회'];if(CURF===1&&x>10.15&&x<11.3&&z<3.6&&z>-0.2)return['1층 계단실 뒷문','밖은 주차장 마당'];if(z<CZN-0.02&&z>3.9&&x>11.4&&x<12.85)return['엘리베이터','1·2·3층 버튼을 눌러 보세요'];if(CURF===1&&x>18.9){if(x>22.2&&x<33.8)return['대종로','GS25 옥계프리미엄점 앞 도로'];if(x>=33.8)return['대종로 건너편','새마을금고 · 충일교회 · 상가'];if(z>18.6)return['대종로71번길','골목 · 옥계빌라맨션'];return['인도','GS25 옥계프리미엄점 앞'];}if(CURF===4)return['옥상','사진 없어 일반적인 옥상으로 추정 · 출입 박스로 3층'];if(CURF!==3){if(z<CZN-0.02&&x>13.1&&x<16.6)return[CURF+'층 여자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(x>EX&&z<GC)return[CURF+'층 남자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(z<CZN-0.02)return[CURF+'층 계단실','계단으로 걸어서 다른 층에 갈 수 있어요'];if(CURF===2)return['2층','불 꺼진 빈 임대 공간'];if(x>GX&&z<GC)return['1층 복도','카페 쪽 문으로 GS25에 들어가요'];return['1층 GS25','편의점 (대표님 기억 기준)'];}if(z<CZN-0.02&&x>13.1&&x<16.6)return['여자화장실','세면대 1개 · 걸레 세면대 1개 · 볼일 칸 2개'];if(x>EX&&z<GC)return['남자화장실','세면대 1개 · 볼일 칸 · 소변기 2개'];if(x<GX&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
+function zoneOf(x,z){if(CURF===1&&z<-0.2&&z>-4&&x<16.5)return['주차장','계단실 자동문 밖 · 앞에 자성교회'];if(CURF===1&&x>10.15&&x<11.3&&z<3.6&&z>-0.2)return['1층 계단실 뒷문','밖은 주차장 마당'];if(z<CZN-0.02&&z>3.9&&x>11.4&&x<12.85)return['엘리베이터','1·2·3층 버튼을 눌러 보세요'];if(CURF===1&&x>18.9){if(x>22.2&&x<33.8)return['대종로','GS25 옥계프리미엄점 앞 도로'];if(x>=33.8)return['대종로 건너편','새마을금고 · 충일교회 · 상가'];if(z>18.6)return['대종로71번길','골목 · 옥계빌라맨션'];return['인도','GS25 옥계프리미엄점 앞'];}if(CURF===4)return['옥상','사진 없어 일반적인 옥상으로 추정 · 출입 박스로 3층'];if(CURF!==3){if(z<CZN-0.02&&x>13.1&&x<16.6)return[CURF+'층 여자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(x>EX&&z<GC)return[CURF+'층 남자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(z<CZN-0.02)return[CURF+'층 계단실','계단으로 걸어서 다른 층에 갈 수 있어요'];if(CURF===2)return['2층','불 꺼진 빈 임대 공간'];if(x>GX&&z<GC)return['1층 복도','카페 쪽 문으로 GS25에 들어가요'];return['1층 GS25','편의점'];}if(z<CZN-0.02&&x>13.1&&x<16.6)return['여자화장실','세면대 1개 · 걸레 세면대 1개 · 볼일 칸 2개'];if(x>EX&&z<GC)return['남자화장실','세면대 1개 · 볼일 칸 · 소변기 2개'];if(x<GX&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
 
 /* ---------- minimap ---------- */
 const mapC=$('map'),mg=mapC.getContext('2d'),MW=300,MH=279;
