@@ -668,28 +668,100 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
   const c=col(11.45,12.75,CZN-0.02,CZN+0.2);
   DOORS.push({L,R:Rr,lw:0.65,cx,cz:CZN,open:0,c,trig:()=>EL.want});DYN.push(L,Rr);
   EL.door=DOORS[DOORS.length-1];
-  /* 1·2층 도착 시 문 밖 모습 (대표님 #35535: 1·2층은 3층과 같은 골격, 2층은 불 꺼진 빈 임대 공간, 1층은 GS25 — 내부 사진 없어 일반 편의점 모습) — 나갈 수는 없음 */
-  {const RX0=10.7,RX1=13.5,RZ0=CZN+0.02,RZ1=8.5,cr=(RX0+RX1)/2,zr=(RZ0+RZ1)/2,W=RX1-RX0,D=RZ1-RZ0;
+  /* 1·2층 도착 시 문 밖 모습 — 3층과 같은 골격(건물 전체, 복도·카페 벽·홀 북쪽 유리벽·기둥 같은 자리). 엘베 안에서 다른 층에 서 있는 동안
+     3층 물건은 숨기고 그 층을 보여줌. 나갈 수는 없음.
+     1층 GS25 (대표님 기억 #35638·#35640·#35643·#35648·#35652·#35659·#35668·#35674·#35678, 3층 위치 기준):
+       카페 자리 = 4인 테이블 4개, 카페 들어가는 문 자리 = 열고 들어가는 문 / 홀 서쪽 벽(에어컨~2번째 식당 테이블) = 냉장 쇼케이스,
+       그 앞 행사상품, 그 앞 식당 테이블을 90도 돌린 방향(남북) 선반 5개 / 남쪽 창가 = ATM·무인택배·쓰레기·물·전자레인지 /
+       주방 냉장고 쪽 = 냉장 워크인, 싱크대 쪽 = 선반 / 식당 자동문 자리 = 자동문 있지만 안쪽에 긴 테이블이 막아 못 씀 /
+       빨간 유리 진열장 자리 창벽 = 열고 들어가는 문. 계산대 위치는 정보 없어 임시.
+     2층: 불 꺼진 텅 빈 임대 공간 */
+  {const X0=0.05,X1=EX-0.05,Z0=0.05,Z1=DZ-0.05,W=X1-X0,D=Z1-Z0,cr=(X0+X1)/2,zr=(Z0+Z1)/2,HH=2.9;
    const BM=c=>new THREE.MeshBasicMaterial({color:c});
-   const room=(fm,wm,cm)=>{const g=new THREE.Group();g.visible=false;S.add(g);
-     box(W,0.02,D,fm,cr,0.03,zr,g);box(W,0.05,D,cm,cr,2.42,zr,g);box(W,2.6,0.05,wm,cr,0,RZ1,g);box(0.05,2.6,D,wm,RX0,0,zr,g);box(0.05,2.6,D,wm,RX1,0,zr,g);return g;};
-   /* 1층 GS25: 밝은 조명, 흰 타일, 진열대 2줄, 안쪽 음료 냉장고 벽, 계산대 */
-   const tile=tmat(ctex(128,128,(g)=>{g.fillStyle='#f1f1ee';g.fillRect(0,0,128,128);g.strokeStyle='#d4d4cf';g.lineWidth=3;g.strokeRect(0,0,128,128);}),W/0.6,D/0.6);
-   const G1=room(tile,M(0xf7f7f5),BM(0xf4f4f2));EL.of1=G1;
-   for(const z of [6.6,7.7])box(0.9,0.02,0.5,BM(0xffffff),cr,2.4,z,G1);
-   const fr=ctex(512,256,(g,w,h)=>{g.fillStyle='#dfe6ea';g.fillRect(0,0,w,h);for(let d=0;d<4;d++){const x=d*128+6;g.fillStyle='#bcd3df';g.fillRect(x,8,116,h-16);
+   const GLS=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false});
+   const room=(fm,crm,wm,cm,gm,igm,dark)=>{const g=new THREE.Group();g.visible=false;S.add(g);
+     box(W,0.02,D,fm,cr,0.0,zr,g);box(EX-GX,0.02,GC-CZN,crm,(GX+EX)/2,0.012,(CZN+GC)/2,g);box(W,0.05,D,cm,cr,HH,zr,g);
+     box(W,HH,0.05,wm,cr,0,Z0,g);                                                                                   /* 북쪽 벽 */
+     for(const x of [X0,X1]){box(0.05,0.35,D,wm,x,0,zr,g);box(0.05,0.45,D,wm,x,HH-0.45,zr,g);box(0.02,HH-0.8,D,gm,x,0.35,zr,g);}   /* 서·동쪽 창 */
+     box(W,0.35,0.05,wm,cr,0,Z1,g);box(W,0.45,0.05,wm,cr,HH-0.45,Z1,g);box(W,HH-0.8,0.02,gm,cr,0.35,Z1,g);                         /* 남쪽 창 */
+     for(let z=2;z<DZ;z+=2){box(0.08,HH,0.1,wm,X0+0.04,0,z,g);box(0.08,HH,0.1,wm,X1-0.04,0,z,g);}for(let x=2;x<EX;x+=2)box(0.1,HH,0.08,wm,x,0,Z1-0.04,g);
+     /* 복도 북쪽 벽(엘베 문만 뚫림) */
+     box(10.9-GX,HH,0.2,wm,(GX+10.9)/2,0,CZN+0.02,g);box(EX-13.9,HH,0.2,wm,(13.9+EX)/2,0,CZN+0.02,g);box(3.0,HH-2.6,0.2,wm,12.4,2.6,CZN+0.02,g);
+     /* 카페 동쪽 벽 (문 자리 z 6.2~8.1) */
+     box(0.2,HH,6.2,wm,GX,0,3.1,g);box(0.2,HH,GC-8.1,wm,GX,0,(8.1+GC)/2,g);box(0.2,HH-2.5,1.9,wm,GX,2.5,7.15,g);
+     /* 홀·주방 북쪽 유리벽 + 기둥 (3층과 같은 자리), 자동문 자리 11.15~13.05 */
+     box(0.42,HH,0.42,wm,GX,0,GC,g);box(0.34,HH,0.4,wm,9.97,0,GC,g);box(1.1,HH,0.24,wm,13.6,0,GC,g);box(0.4,HH,0.4,wm,KX-0.2,0,GC,g);box(1.2,HH,0.24,wm,EX-0.6,0,GC,g);
+     for(const [a,b] of [[GX+0.21,9.8],[10.14,11.15],[14.15,KX-0.4],[KX,EX-1.2]])box(b-a,HH-0.35,0.03,igm,(a+b)/2,0,GC,g);
+     box(EX-GX,0.35,0.22,wm,(GX+EX)/2,HH-0.35,GC,g);
+     /* 자동문 (닫힌 유리 두 짝) */
+     for(const dx of [-0.48,0.48]){box(0.94,2.4,0.03,igm,12.1+dx,0,GC,g);box(0.05,2.4,0.05,dark?BM(0x1f2022):M(0xa9adb2),12.1+dx*1.96,0,GC,g);}box(2.3,0.16,0.24,dark?BM(0x1f2022):M(0xa9adb2),12.1,2.4,GC,g);
+     return g;};
+   const lbl=(t,bg,fg,w,h,x,y,z,ry,g)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:labelTex(t,bg,fg,256,Math.round(256*h/w),Math.round(200*h/w))}));m.position.set(x,y,z);m.rotation.y=ry;g.add(m);return m;};
+   const swingDoor=(x,z,alongX,Wd,g)=>{const q=new THREE.Group();q.position.set(x,0,z);q.rotation.y=alongX?0:PI/2;g.add(q);       /* 열고 들어가는 유리문 (닫힘) */
+     box(Wd+0.1,0.08,0.08,M(0x55595f),0,2.2,0,q);for(const s of [-1,1])box(0.06,2.2,0.08,M(0x55595f),s*(Wd/2+0.02),0,0,q);
+     box(Wd,2.18,0.03,GLS(0xcfe3ee,0.35),0,0,0,q);box(0.04,2.18,0.05,M(0x55595f),0,0,0,q);
+     for(const s of [-1,1]){box(0.03,0.6,0.04,M(0xb9bdc2),s*0.12,0.8,0.06,q);box(0.03,0.6,0.04,M(0xb9bdc2),s*0.12,0.8,-0.06,q);}
+     lbl('당기세요 · 미세요','#ffffff','#333',0.5,0.1,0.25,1.55,0.03,0,q);};
+   const pal=['#e8452c','#f2c14e','#2f6db5','#48a868','#f07a2a','#d0457a','#8a5a2a','#ffffff'];
+   const shelfTex=(rows,seed)=>ctex(256,256,(g,w,h)=>{g.fillStyle='#f6f6f4';g.fillRect(0,0,w,h);const rh=h/rows;for(let r=0;r<rows;r++){g.fillStyle='#c9cdd1';g.fillRect(0,r*rh+rh-6,w,6);
+     for(let k=0;k<10;k++){g.fillStyle=pal[(r*3+k+seed)%8];g.fillRect(4+k*25,r*rh+rh*0.2,19,rh*0.72);}}});
+   const coolTex=ctex(512,256,(g,w,h)=>{g.fillStyle='#dfe6ea';g.fillRect(0,0,w,h);for(let d=0;d<4;d++){const x=d*128+6;g.fillStyle='#bcd3df';g.fillRect(x,8,116,h-16);
      for(let r=0;r<5;r++)for(let k=0;k<7;k++){g.fillStyle=['#e8452c','#2f6db5','#f2c14e','#48a868','#ffffff','#f07a2a','#7a4a2a'][(d*3+r*2+k)%7];g.fillRect(x+6+k*15,18+r*46,11,34);}
      g.fillStyle='#9aa4ab';g.fillRect(x+112,h/2-20,4,40);}});
-   const fw=new THREE.Mesh(new THREE.PlaneGeometry(W-0.1,1.9),new THREE.MeshBasicMaterial({map:fr}));fw.position.set(cr,1.0,RZ1-0.03);fw.rotation.y=PI;G1.add(fw);
-   const top=new THREE.Mesh(new THREE.PlaneGeometry(W-0.1,0.32),new THREE.MeshBasicMaterial({map:labelTex('GS25','#1f6fd1','#ffffff',256,40,30)}));top.position.set(cr,2.2,RZ1-0.03);top.rotation.y=PI;G1.add(top);
-   const prod=ctex(256,256,(g,w,h)=>{g.fillStyle='#f6f6f4';g.fillRect(0,0,w,h);for(let r=0;r<4;r++){g.fillStyle='#c9cdd1';g.fillRect(0,r*64+58,w,6);
-     for(let k=0;k<10;k++){g.fillStyle=['#e8452c','#f2c14e','#2f6db5','#48a868','#f07a2a','#d0457a','#8a5a2a'][(r*3+k)%7];g.fillRect(4+k*25,r*64+14,19,44);}}});
-   for(const x of [11.05,13.15]){const sh=box(0.5,1.45,1.6,new THREE.MeshLambertMaterial({map:prod}),x,0.03,7.15,G1);}
-   box(1.0,0.95,0.5,M(0xe9e7e2),11.3,0.03,6.05,G1);box(1.05,0.04,0.55,M(0x2f6db5),11.3,0.98,6.05,G1);box(0.35,0.25,0.3,M(0x2a2c30),11.15,1.02,6.05,G1);
-   /* 2층 공실: 불 꺼진 텅 빈 공간, 안쪽 창으로 희미한 바깥빛, 임대 안내 */
-   const G2=room(BM(0x2d2e30),BM(0x3d3f42),BM(0x26272a));EL.of2=G2;
-   box(W-0.6,1.3,0.02,BM(0x7f93a3),cr,0.9,RZ1-0.04,G2);for(const dx of [-0.75,0,0.75])box(0.05,1.3,0.03,BM(0x1c1d1f),cr+dx,0.9,RZ1-0.05,G2);
-   const ad=new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.32),new THREE.MeshBasicMaterial({map:labelTex('임대 문의','#d9d6cf','#222',128,80,22)}));ad.position.set(RX0+0.04,1.5,6.9);ad.rotation.y=PI/2;G2.add(ad);
+   /* ---- 1층 GS25 ---- */
+   const tile=tmat(ctex(128,128,(g)=>{g.fillStyle='#f1f1ee';g.fillRect(0,0,128,128);g.strokeStyle='#d4d4cf';g.lineWidth=3;g.strokeRect(0,0,128,128);}),W/0.6,D/0.6);
+   const G1=room(tile,M(0xb9b6b0),BM(0xf2f2ef),BM(0xf6f6f4),BM(0xe3edf3),GLS(0xcfe3ee,0.28),false);EL.of1=G1;
+   for(let x=1.5;x<EX;x+=2.4)for(let z=1.5;z<DZ;z+=2.4)if(!(x>GX&&z<GC))box(1.2,0.02,0.3,BM(0xffffff),x,HH-0.03,z,G1);   /* 매장 천장 조명 */
+   for(const x of [8.5,12.1,15.7])box(0.6,0.02,0.6,BM(0xfffdf5),x,HH-0.03,(CZN+GC)/2,G1);                                 /* 복도 조명 */
+   lbl('GS25 옥계프리미엄점','#1f6fd1','#ffffff',2.4,0.32,9.0,2.35,GC-0.03,PI,G1);
+   swingDoor(GX,7.15,false,1.6,G1);                         /* 카페 자리 들어가는 문 = 열고 들어가는 문 */
+   swingDoor(X0+0.03,15.25,false,1.4,G1);              /* 빨간 유리 진열장 자리 창벽 = 열고 들어가는 문 */
+   /* 식당 자동문 자리: 안쪽에 긴 테이블이 막고 있어 못 씀 */
+   {const tz=GC+0.5;box(3.6,0.04,0.7,M(0xeeeeec),12.1,0.72,tz,G1);for(const dx of [-1.7,1.7])for(const dz of [-0.28,0.28])box(0.05,0.72,0.05,M(0x9aa0a6),12.1+dx,0,tz+dz,G1);
+    for(let k=0;k<5;k++)box(0.28,0.2,0.22,M([0xe8452c,0xf2c14e,0x2f6db5,0x48a868,0xf07a2a][k]),10.7+k*0.7,0.74,tz,G1);
+    lbl('이 문은 사용하지 않습니다','#ffffff','#d8322a',0.9,0.12,12.1,1.4,GC-0.03,PI,G1);}
+   /* 카페 자리: 4인 테이블 4개 */
+   for(const [tx,tz] of [[2.9,2.0],[5.3,2.0],[2.9,5.0],[5.3,5.0]]){box(1.2,0.04,0.8,M(0xeeeeec),tx,0.72,tz,G1);box(0.06,0.72,0.06,M(0x9aa0a6),tx,0,tz,G1);
+     for(const dx of [-0.3,0.3])for(const dz of [-0.62,0.62]){box(0.42,0.04,0.42,M(0x3b3f45),tx+dx,0.44,tz+dz,G1);box(0.04,0.44,0.04,M(0x55595f),tx+dx,0,tz+dz,G1);box(0.42,0.42,0.04,M(0x3b3f45),tx+dx,0.46,tz+dz+(dz>0?0.2:-0.2),G1);}}
+   /* 홀 서쪽 벽(에어컨 ~ 2번째 식당 테이블): 냉장 쇼케이스 */
+   {const z0=9.0,z1=14.5,L=z1-z0,zc=(z0+z1)/2;box(0.85,2.05,L,M(0xe9ebec),0.48,0,zc,G1);
+    const t=shelfTex(4,2);t.wrapS=THREE.RepeatWrapping;t.repeat.set(L/1.4,1);
+    const f=new THREE.Mesh(new THREE.PlaneGeometry(L,1.35),new THREE.MeshBasicMaterial({map:t}));f.position.set(0.92,1.0,zc);f.rotation.y=PI/2;G1.add(f);
+    box(0.06,0.3,L,M(0x2f6db5),0.9,1.75,zc,G1);lbl('냉장 · 도시락 · 유제품','#2f6db5','#ffffff',2.6,0.24,0.94,1.9,zc,PI/2,G1);}
+   /* 그 앞 행사상품 (박스 매대 + 1+1·2+1 표시) */
+   for(const [z,t] of [[9.7,'1+1'],[11.05,'2+1'],[12.4,'1+1'],[13.75,'행사']]){box(0.7,0.75,1.0,M(0xd8c3a0),1.6,0,z,G1);
+     for(let k=0;k<6;k++)box(0.18,0.2,0.22,M([0xe8452c,0xf2c14e,0x2f6db5,0x48a868][k%4]),1.45+(k%2)*0.3,0.75,z-0.33+Math.floor(k/2)*0.33,G1);
+     lbl(t,'#e8452c','#ffffff',0.6,0.3,1.6,1.25,z,PI/2,G1);}
+   /* 그 앞 선반 5개 — 식당 테이블을 90도 돌린 방향(남북으로 길게) */
+   for(const x of [2.9,4.3,5.7,7.1,8.5]){const L=4.4,zc=11.9;box(0.62,1.45,L,M(0xf2f2ef),x,0,zc,G1);
+     for(const sd of [-1,1]){const f=new THREE.Mesh(new THREE.PlaneGeometry(L,1.3),new THREE.MeshBasicMaterial({map:shelfTex(4,Math.round(x))}));f.position.set(x+sd*0.315,0.72,zc);f.rotation.y=sd*PI/2;G1.add(f);}
+     box(0.64,0.1,0.64,M(0x2f6db5),x,1.45,zc-L/2+0.3,G1);}
+   /* 카페 자리 창가(서쪽 창): ATM · 무인택배 · 쓰레기통·물·전자레인지 */
+   {const x=X0+0.4,z=1.2;box(0.6,1.65,0.7,M(0x5a6b7d),x,0,z,G1);box(0.02,0.35,0.45,BM(0x9fd3f0),x+0.31,1.05,z,G1);box(0.05,0.08,0.3,M(0x2a2c30),x+0.33,0.75,z,G1);lbl('ATM','#1f6fd1','#fff',0.5,0.18,x+0.31,1.5,z,PI/2,G1);}
+   {const x=X0+0.35,z=3.0,lk=ctex(256,256,(g,w,h)=>{g.fillStyle='#f2f2ef';g.fillRect(0,0,w,h);g.strokeStyle='#9aa0a6';g.lineWidth=4;for(let i=0;i<4;i++)for(let j=0;j<6;j++)g.strokeRect(6+i*61,6+j*41,56,36);g.fillStyle='#f07a2a';g.fillRect(64,6,60,40);});
+     box(0.55,1.9,1.8,M(0xf2f2ef),x,0,z,G1);const fc=new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.9),new THREE.MeshBasicMaterial({map:lk}));fc.position.set(x+0.28,0.95,z);fc.rotation.y=PI/2;G1.add(fc);lbl('무인택배','#f07a2a','#fff',0.9,0.22,x+0.29,2.05,z,PI/2,G1);}
+   {const x=X0+0.35,z=6.0;box(0.55,0.9,2.4,M(0xe4e2dc),x,0,z,G1);box(0.6,0.04,2.45,M(0x9aa0a6),x,0.9,z,G1);
+     for(const dz of [-0.85,-0.3])box(0.4,0.28,0.5,M(0x1d1d1f),x,0.94,z+dz,G1);box(0.35,0.5,0.35,M(0xf6f6f4),x,0.94,z+0.35,G1);box(0.02,0.06,0.1,M(0xd8322a),x+0.18,1.2,z+0.35,G1);
+     for(const [dz,c] of [[1.45,0x48a868],[1.65,0x2f6db5],[1.85,0x6d7178]])box(0.4,0.75,0.18,M(c),x,0,z+dz,G1);
+     lbl('전자레인지 · 온수 · 분리수거','#ffffff','#333',1.8,0.2,x+0.29,1.65,z,PI/2,G1);}
+   /* 주방 냉장고 쪽(동쪽 남): 냉장 워크인 — 유리문 너머 음료 */
+   {const x0=15.9,z0=13.2,z1=17.6,L=z1-z0,zc=(z0+z1)/2;box(EX-x0,HH,L,M(0xd9dde0),(x0+EX)/2,0,zc,G1);
+    const f=new THREE.Mesh(new THREE.PlaneGeometry(L,2.0),new THREE.MeshBasicMaterial({map:coolTex}));f.position.set(x0-0.01,1.05,zc);f.rotation.y=-PI/2;G1.add(f);
+    for(let k=0;k<=4;k++)box(0.05,2.1,0.05,M(0x8e959b),x0-0.03,0,z0+k*L/4,G1);lbl('워크인 냉장','#1f6fd1','#ffffff',2.0,0.3,x0-0.02,2.35,zc,-PI/2,G1);}
+   /* 주방 싱크대 쪽(동쪽 가운데): 선반 */
+   {const x=EX-0.4,zc=10.9,L=3.6;box(0.6,1.9,L,M(0xf2f2ef),x,0,zc,G1);const f=new THREE.Mesh(new THREE.PlaneGeometry(L,1.8),new THREE.MeshBasicMaterial({map:shelfTex(5,5)}));f.position.set(x-0.31,0.95,zc);f.rotation.y=-PI/2;G1.add(f);}
+   /* 계산대 + 담배 쇼케이스 — 식당 테이블 맨 뒤쪽 (대표님 #35681) */
+   {const cx=6.0,cz=16.4;box(3.0,0.95,0.65,M(0xe9e7e2),cx,0,cz,G1);box(3.05,0.04,0.7,M(0x2f6db5),cx,0.95,cz,G1);box(0.35,0.28,0.3,M(0x2a2c30),cx-0.7,0.99,cz,G1);box(0.3,0.04,0.2,M(0x3a3c40),cx+0.4,0.99,cz,G1);
+    box(3.4,1.9,0.35,M(0x3b3f45),cx,0.4,Z1-0.25,G1);for(let r=0;r<5;r++)box(3.2,0.22,0.02,BM([0xd8322a,0x2f6db5,0xf2f2f2,0x48a868,0xf2c14e][r]),cx,0.55+r*0.33,Z1-0.44,G1);
+    lbl('GS25','#1f6fd1','#ffffff',1.6,0.4,cx,2.5,Z1-0.45,PI,G1);}
+   /* ---- 2층: 불 꺼진 텅 빈 임대 공간 ---- */
+   const G2=room(BM(0x2b2c2e),BM(0x333436),BM(0x3a3c3f),BM(0x232426),BM(0x6f8394),GLS(0x55606a,0.35),true);EL.of2=G2;
+   lbl('임대 문의','#d9d6cf','#222',0.8,0.5,12.1,1.5,GC-0.05,PI,G2);
+   /* 3층 물건 숨기기 목록 (엘베 칸 주변은 남김) */
+   EL.hide=null;EL.otherOn=false;
+   EL.setOther=(on)=>{if(!EL.hide){EL.hide=[];const b=new THREE.Box3(),c=new THREE.Vector3();for(const o of S.children){if(o===G1||o===G2||o===cam||o.isLight)continue;b.setFromObject(o);if(b.isEmpty())continue;b.getCenter(c);
+       if(c.x>10.9&&c.x<13.9&&c.z>3.6&&c.z<5.95&&b.max.z<6.2)continue;EL.hide.push(o);}}
+     for(const o of EL.hide){if(on){o.userData._v=o.visible;o.visible=false;}else o.visible=o.userData._v!==false;}};
    EL.block=col(11.45,12.75,CZN-0.06,CZN+0.03);EL.block.on=false;}
   const dm=new THREE.MeshBasicMaterial({map:labelTex('1','#111','#ff6a2a',64,48,36)});
   const dp=new THREE.Mesh(new THREE.PlaneGeometry(0.24,0.17),dm);dp.position.set(cx,2.45,CZN+0.215);S.add(dp);
@@ -728,7 +800,7 @@ function elUpdate(dt){
   if(EL.openHeld&&!EL.moving){EL.want=true;EL.hold=Math.max(EL.hold,1.5);}
   if(EL.want&&!EL.moving){EL.hold-=dt;if(EL.hold<=0&&!inDoor)EL.want=false;}
   /* 다른 층: 문 밖은 그 층 로비만 보이고 나갈 수 없음 */
-  EL.of1.visible=EL.floor===1&&inCar;EL.of2.visible=EL.floor===2&&inCar;EL.block.on=EL.floor!==3;
+  {const other=EL.floor!==3&&inCar;if(other!==EL.otherOn){EL.otherOn=other;EL.setOther(other);}EL.of1.visible=other&&EL.floor===1;EL.of2.visible=other&&EL.floor===2;}EL.block.on=EL.floor!==3;
   /* 문이 다 닫히면 출발 */
   if(EL.pending&&!EL.want&&EL.door.open<0.04){EL.pending=false;EL.moving=true;EL.t=0;}
   if(EL.moving){EL.t+=dt;if(EL.t>=1.6){EL.t=0;
