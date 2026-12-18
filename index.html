@@ -756,17 +756,19 @@ function bigFridge(x,z,yaw){
   /* 첫 줄을 유리벽·자동문에서 1.6m 이상 띄움 (대표님 지적: 문과 테이블이 너무 붙어 있음) */
   /* 대표님 배치도(IMG_1203) + 사진 IMG_1112·1154·1119: 1줄은 서쪽 창가부터 끊김 없이 길게,
      2줄은 서쪽 4개 + 동쪽 3개, 3줄은 가운데 2개 + 동쪽 2개 (서남쪽은 흰 작업대·빨간 진열장 자리) */
-  const groups=[[0.3,6,10.6],
-                [0.9,4,12.85],[9.0,3,12.85],
-                [4.75,2,15.75],[10.2,2,15.75]];
+  /* 대표님 #34118·#34133: 에어컨에서 카펫타일 5장(0.5m×5=2.5m) 띄우고, 3줄 간격을 좁혀 정수기 앞 공간 확보 */
+  const R1=9.45+2.5+D/2, P=1.8;
+  const groups=[[0.3,6,R1],
+                [0.9,4,R1+P],[9.0,3,R1+P],
+                [4.75,2,R1+2*P],[10.2,2,R1+2*P]];
   const tops=[],legs=[],chairs=[];
   for(const [x0,n,zc] of groups){
     const x1=x0+n*T, z0=zc-D/2, z1=zc+D/2;
     for(let k=0;k<n;k++){const tx=x0+T*(k+.5);tops.push([tx,zc,T-0.012,D]);
       for(const lx of [-1,1])for(const lz of [-1,1])legs.push([tx+lx*(T/2-0.08),zc+lz*(D/2-0.08)]);
       for(const dx of [-0.62,0,0.62]){
-        if(rnd()<0.92)chairs.push([tx+dx+(rnd()-.5)*0.06,z0-0.4-rnd()*0.04,PI+(rnd()-.5)*0.16]);
-        if(rnd()<0.92)chairs.push([tx+dx+(rnd()-.5)*0.06,z1+0.4+rnd()*0.04,(rnd()-.5)*0.16]);}}
+        if(rnd()<0.92)chairs.push([tx+dx+(rnd()-.5)*0.06,z0-0.08-rnd()*0.04,PI+(rnd()-.5)*0.16]);
+        if(rnd()<0.92)chairs.push([tx+dx+(rnd()-.5)*0.06,z1+0.08+rnd()*0.04,(rnd()-.5)*0.16]);}}
     col(x0,x1,z0,z1);TABLES.push({x0:x0+0.1,x1:x1-0.1,z0:z0+0.08,z1:z1-0.08,h:0.765});
   }
   const tm=M(0xe9e7e2), fm=M(0x3b3c40);
@@ -789,7 +791,7 @@ function bigFridge(x,z,yaw){
 
   /* 사진 IMG_1202·1186 (남쪽 창을 따라 서쪽을 본 장면):
      남쪽 창가 줄 끝을 막는 흰 작업대(서쪽 창가) · 그 북쪽 옆 빨간 유리 진열장 · 남쪽 창가 2도어 냉장고 + 빨간 선풍기 */
-  const WZ=15.9;
+  const WZ=16.7;
   box(0.62,0.86,2.0,M(0xeeeeec),0.45,0,WZ);box(0.66,0.04,2.04,M(0x1d1d1f),0.45,0.86,WZ);box(0.02,0.84,2.0,M(0x1d1d1f),0.77,0.02,WZ);
   col(0.14,0.78,WZ-1.0,WZ+1.0);TABLES.push({x0:0.2,x1:0.72,z0:WZ-0.95,z1:WZ+0.95,h:0.9});
   box(0.34,0.5,0.4,STEEL,0.45,0.9,WZ+0.6);cyl(0.07,0.09,0.22,BLACK,0.45,1.4,WZ+0.55,12);box(0.26,0.1,0.2,CLEAR,0.45,1.28,WZ+0.7);
@@ -803,8 +805,8 @@ function bigFridge(x,z,yaw){
    for(let k=0;k<4;k++)box(0.12,0.1,0.1,M([0xf2c14e,0xe85a4f,0x48a868,0xffffff][k]),-0.12+(k%2)*0.24,0.37+(k>>1)*0.3,0,g);
    col(0.78,1.32,WZ-1.73,WZ-1.17);}
   /* 창가에 기대 둔 흰 접이식 의자 */
-  for(const z of [13.0,13.45]){const c=grp(0.52,z,0);const p=box(0.45,0.85,0.05,M(0xe8e8e6),0,0,0,c);p.rotation.x=0.18;}
-  col(0.3,0.75,12.8,13.65);
+  for(const z of [13.95,14.4]){const c=grp(0.52,z,0);const p=box(0.45,0.85,0.05,M(0xe8e8e6),0,0,0,c);p.rotation.x=0.18;}
+  col(0.3,0.75,13.75,14.6);
   /* 남쪽 창가: 2도어 냉장고(진회색 스테인리스) + 빨간 선풍기 */
   {const x=9.2,z=DZ-0.42,g=grp(x,z,0);
    box(0.7,1.75,0.68,M(0x5b5f64),0,0,0,g);box(0.7,0.02,0.7,M(0x2a2c30),0,1.22,0,g);
@@ -871,7 +873,6 @@ function stTable(x,z,lx,lz){
   /* 나무 사다리 */
   {const l=grp(16.3,16.85,0.4);for(const a of [-1,1]){const p1=box(0.04,1.2,0.05,M(0xb08a5a),a*0.22,0,0,l);p1.rotation.z=a*0.12;}
    for(let k=0;k<3;k++)box(0.44,0.03,0.06,M(0xa07a4a),0,0.35+k*0.3,0,l);col(16.05,16.55,16.6,17.1);}
-  box(0.4,0.42,0.4,M(0x9ec6e2),15.9,0,12.3);
   box(0.5,0.65,0.06,STEEL,15.6,1.35,GC+0.13);
 }
 fan(20.15,16.7,-PI/2+0.35,true); fan(17.35,16.95,PI-0.4,true);
@@ -1005,7 +1006,7 @@ $('bLight').onclick=()=>{lightsOn=!lightsOn;applyLights();toast(lightsOn?'조명
 let blindsDown=true;
 function applyBlinds(){$('bBlind').setAttribute('aria-pressed',blindsDown);BL.target=blindsDown?1.4:0.18;}
 $('bBlind').onclick=()=>{blindsDown=!blindsDown;applyBlinds();toast(blindsDown?'블라인드를 내렸어요':'블라인드를 올렸어요');};
-const WARPS=[['카페 카운터 앞',3.9,4.3,0],['식당 홀',7.4,14.5,0],['자동문 앞 (엘리베이터 쪽)',12.1,10.2,0],['주방 (냉장고 앞)',19.6,15.75,-PI/2],['복도 (유리벽)',12.4,7.85,-PI/2],['계단실',9.3,6.4,0.3]];
+const WARPS=[['카페 카운터 앞',3.9,4.3,0],['식당 홀',7.4,11.0,PI],['자동문 앞 (엘리베이터 쪽)',12.1,10.2,0],['주방 (냉장고 앞)',19.6,15.75,-PI/2],['복도 (유리벽)',12.4,7.85,-PI/2],['계단실',9.3,6.4,0.3]];
 $('warp').innerHTML=WARPS.map((w,i)=>`<button data-i="${i}">${w[0]}</button>`).join('');
 $('warp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=WARPS[+b.dataset.i];pl.sit=null;pl.x=w[1];pl.z=w[2];pl.yaw=w[3];pl.pitch=-0.05;toggleWarp(false);});
 function toggleWarp(on){$('warp').classList.toggle('on',on);$('bWarp').setAttribute('aria-expanded',on);}
