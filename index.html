@@ -461,7 +461,8 @@ glassRun(true,GC,GX+0.21,9.8);   /* 자동문A는 카페 동쪽 벽으로 이동
 box(0.34,H,0.4,WALL,9.97,0,GC); col(9.8,10.14,GC-0.2,GC+0.2);
 glassRun(true,GC,10.14,11.15);
 const doorB=autoDoor(true,12.1,GC,1.9);   /* 자동문B: 나가면 바로 앞이 엘리베이터 (대표님 #31133) */
-glassRun(true,GC,13.05,KX-0.4);
+box(1.1,H,0.24,WALL,13.6,0,GC); col(13.05,14.15,GC-0.12,GC+0.12);   /* 자동문B 옆(싱크대 쪽) 벽, 앞에 정수기 (대표님 #34344) */
+glassRun(true,GC,14.15,KX-0.4);
 box(0.4,H,0.4,WALL,KX-0.2,0,GC); col(KX-0.4,KX,GC-0.2,GC+0.2);
 /* 주방 북쪽 유리벽 · 흰 벽 */
 glassRun(true,GC,KX,20.4);
@@ -623,7 +624,7 @@ function elUpdate(dt){
     g.font="700 24px 'Gothic A1',sans-serif";g.fillStyle='#9a958c';g.fillText('JASUNG BAPTIST CHURCH',256,262);});
   const mat=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.16),new THREE.MeshLambertMaterial({map:matTex}));mat.rotation.x=-PI/2;mat.rotation.z=PI/2;mat.position.set(7.55,0.006,7.15);S.add(mat);
   /* 정수기 — 홀 쪽, 유리벽·기둥 바로 옆(자동문 오른쪽), 선반·소화기와 나란히. 정면은 홀을 향함 */
-  {const x=10.30,z=9.12;
+  {const x=13.6,z=9.12;
    box(0.38,1.00,0.38,M(0xf2f3f5),x,0.16,z);
    box(0.40,0.16,0.40,M(0x9fc6dd),x,1.16,z);
    box(0.32,0.10,0.02,M(0x1d1f22),x,0.62,z+0.20);
@@ -916,7 +917,7 @@ function stTable(x,z,lx,lz){
   for(const a of [-1,1])for(const b of [-1,1])box(0.035,0.85,0.035,STEEL,x+a*(lx/2-0.03),0,z+b*(lz/2-0.03));
   col(x-lx/2,x+lx/2,z-lz/2,z+lz/2);TABLES.push({x0:x-lx/2+0.06,x1:x+lx/2-0.06,z0:z-lz/2+0.06,z1:z+lz/2-0.06,h:0.9});}
 { /* 주방 (대표님 #31106 + 사진 IMG_1118·1116·1114): 동쪽 벽 북→남 = 긴 싱크대 2개(뒤 스텐판) · 큰 냄비 받침 · 화로 · 4도어 냉장고 · 치킨타올 선반, 북쪽 유리벽 모서리 = 검은 선반 */
-  const sink=(z0,len)=>{const x=21.15,cz=z0+len/2,g=grp(x,cz,-PI/2);
+  const sink=(z0,len)=>{const x=21.15,cz=z0+len/2,g=grp(x,cz,PI/2);   /* 180도 돌려 방 쪽에서 쓰게 (대표님 #34344) */
     box(len,0.06,0.78,STEEL,0,0.84,0,g);box(len,0.34,0.05,STEEL,0,0.9,0.37,g);
     for(const k of [-1,1]){box(len/2-0.12,0.03,0.6,STEEL2,k*len/4,0.8,-0.02,g);box(len/2-0.06,0.3,0.66,STEEL,k*len/4,0.52,-0.02,g);
       cyl(0.015,0.015,0.38,STEEL,k*len/4,0.86,0.3,8,g);}
@@ -936,11 +937,16 @@ function stTable(x,z,lx,lz){
    col(x-0.4,x+0.6,z-0.62,z+0.62);
    cyl(0.3,0.28,0.42,STEEL,x,0.88,z-0.3,22);cyl(0.31,0.31,0.03,STEEL2,x,1.3,z-0.3,22);
    cyl(0.24,0.22,0.24,M(0x1b1c1f),x-0.1,0.2,z+0.25,20);}
-  /* 검은 5단 선반 (북쪽 유리벽 모서리, 사진 IMG_1118) */
-  {const x=19.6,z=9.28,w=1.15,d=0.45;
-   for(const a of [-1,1])for(const b of [-1,1])box(0.035,1.85,0.035,M(0x1d1d1f),x+a*(w/2-0.02),0,z+b*(d/2-0.02));
-   for(const y of [0.12,0.6,1.08,1.55]){box(w,0.022,d,M(0x26262a),x,y,z);
-     for(let k=0;k<3;k++){const r=y<0.5?0.19:0.14;cyl(r,r*0.95,y<0.5?0.32:0.22,y>1.4?M(0x1f2023):STEEL,x-0.38+k*0.38,y+0.02,z,18);}}
+  /* 벽 바로 옆 주방 3층 선반 + 그 옆 작은 주방 선반 (대표님 #34344) */
+  {const x=14.75,z=9.3,w=1.15,d=0.45;
+   for(const a of [-1,1])for(const b of [-1,1])box(0.035,1.25,0.035,M(0x1d1d1f),x+a*(w/2-0.02),0,z+b*(d/2-0.02));
+   for(const y of [0.12,0.62,1.2]){box(w,0.022,d,M(0x26262a),x,y,z);
+     for(let k=0;k<3;k++){const r=y<0.5?0.19:0.14;cyl(r,r*0.95,y<0.5?0.32:0.22,y>1.1?M(0x1f2023):STEEL,x-0.38+k*0.38,y+0.02,z,18);}}
+   col(x-w/2,x+w/2,z-d/2,z+d/2);}
+  {const x=15.8,z=9.25,w=0.8,d=0.4;
+   for(const a of [-1,1])for(const b of [-1,1])box(0.03,0.9,0.03,STEEL,x+a*(w/2-0.02),0,z+b*(d/2-0.02));
+   for(const y of [0.1,0.5,0.88]){box(w,0.02,d,STEEL,x,y,z);}
+   for(let k=0;k<3;k++)box(0.2,0.12,0.25,M([0xe8e8ea,0x2f6db5,0xf2f2f2][k]),x-0.25+k*0.25,0.9,z);
    col(x-w/2,x+w/2,z-d/2,z+d/2);}
   /* 4도어 냉장고 (화로 남쪽, 동벽) */
   bigFridge(21.05,15.75,PI/2);
@@ -952,10 +958,10 @@ function stTable(x,z,lx,lz){
      else for(let k=0;k<3;k++)cyl(0.04,0.04,0.2,M([0xd8322a,0xf28b2a,0x3a8f5c][k]),-0.3+k*0.3,y+0.03,0,10,g);}
    col(x-d/2,x+d/2,z-w/2,z+w/2);}
   /* 주방 작업대 (대표님 #34192): 싱크대 앞 2개 + 냉장고 앞 1개, 모두 가로(동서 방향) */
-  stTable(19.1,10.3,1.8,0.7); stTable(19.1,11.75,1.8,0.7); stTable(18.9,15.75,1.8,0.7);
-  box(0.6,0.12,0.4,STEEL2,18.7,0.9,10.3);box(0.5,0.1,0.36,STEEL2,19.5,0.9,11.75);
-  box(0.42,0.3,0.32,M(0xe8e8ea),19.4,0.15,11.75);
-  for(let k=0;k<3;k++)cyl(0.15,0.13,0.08,M(0x1f2023),18.35+k*0.55,0.48,15.75,18);
+  stTable(15.45,10.45,0.7,1.8); stTable(16.25,10.45,0.7,1.8); stTable(19.4,15.75,0.7,1.8);   /* 싱크대와 같은 방향(남북) */
+  box(0.4,0.12,0.6,STEEL2,15.45,0.9,10.1);box(0.36,0.1,0.5,STEEL2,16.25,0.9,10.8);
+  box(0.32,0.3,0.42,M(0xe8e8ea),16.25,0.15,10.45);
+  for(let k=0;k<3;k++)cyl(0.15,0.13,0.08,M(0x1f2023),19.4,0.48,15.2+k*0.55,18);
   /* 밥솥 4대 + 전자레인지 — 남쪽 창가 바닥, 동쪽 모서리 가까이 (사진 IMG_1116·1181) */
   for(const [x,z] of [[19.6,17.6],[20.1,17.65],[20.6,17.55],[19.9,17.1]]){
     cyl(0.19,0.17,0.3,M(0x2a2b2c),x,0,z,18);cyl(0.2,0.19,0.06,M(0x3a3b3e),x,0.3,z,18);cyl(0.06,0.04,0.05,M(0xb0b2b4),x,0.36,z,10);
@@ -1086,7 +1092,7 @@ const mapBase=document.createElement('canvas');mapBase.width=MW;mapBase.height=M
   g.fillText('카페',mx(2.6),my(4.6));g.fillText('홀',mx(6.6),my(16.0));g.fillText('주방',mx(17.0),my(17.2));
   g.font="700 10px 'Gothic A1',sans-serif";
   g.fillText('복도',mx(13.0),my(8.15));g.fillText('계단',mx(8.0),my(3.0));g.fillText('엘베',mx(11.6),my(5.2));
-  g.fillText('자동문',mx(7.6),my(6.9));g.fillText('자동문',mx(12.1),my(9.4));g.fillText('정수기',mx(9.2),my(9.6));}
+  g.fillText('자동문',mx(7.6),my(6.9));g.fillText('자동문',mx(12.1),my(9.4));g.fillText('정수기',mx(13.6),my(9.6));}
 function drawMap(){mg.clearRect(0,0,MW,MH);mg.drawImage(mapBase,0,0);const px=mx(pl.x),py=my(pl.z),fx=-Math.sin(pl.yaw),fz=-Math.cos(pl.yaw);
   mg.save();mg.translate(px,py);mg.rotate(Math.atan2(fz,fx));mg.fillStyle='rgba(255,207,46,.22)';mg.beginPath();mg.moveTo(0,0);mg.arc(0,0,34,-0.6,0.6);mg.fill();mg.fillStyle='#ffcf2e';mg.beginPath();mg.moveTo(10,0);mg.lineTo(-6,-6);mg.lineTo(-3,0);mg.lineTo(-6,6);mg.fill();mg.restore();}
 
