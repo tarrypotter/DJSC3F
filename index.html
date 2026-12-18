@@ -533,6 +533,8 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
   const di=new THREE.Mesh(new THREE.PlaneGeometry(0.2,0.14),dm);di.rotation.y=PI;di.position.set(cx,2.2,CZN-0.03);S.add(di);
   EL.setDisp=(t)=>{const o=dm.map;dm.map=labelTex(t,'#111','#ff6a2a',64,48,36);dm.needsUpdate=true;o.dispose();};
   box(0.1,0.22,0.02,M(0x1b1d22),13.0,1.0,CZN+0.21);
+  /* 엘베 문 앞 바닥 노란 점자블록 (사진 IMG_1122·1222) */
+  {const TY=M(0xf2b51c),bx=12.1,bz=CZN+0.6;box(0.45,0.012,0.45,TY,bx,0,bz);for(let i=0;i<5;i++)for(let j=0;j<5;j++)cyl(0.025,0.03,0.012,TY,bx-0.18+i*0.09,0.012,bz-0.18+j*0.09,8);}
   /* 호출 버튼 위 현재 층 표시 (대표님 #34424) */
   box(0.16,0.12,0.02,M(0x1b1d22),13.0,1.3,CZN+0.21);
   {const d2=new THREE.Mesh(new THREE.PlaneGeometry(0.13,0.09),dm);d2.position.set(13.0,1.36,CZN+0.222);S.add(d2);}
