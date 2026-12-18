@@ -47,7 +47,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #hint{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 14px;font-size:13px;color:#e8e4da;text-align:center;max-width:min(92vw,460px);transition:opacity .6s}
 #toast{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);padding:12px 18px;font-weight:600;font-size:15px;opacity:0;transition:opacity .3s;text-align:center}
 #toast.on{opacity:1}
-#elPanel{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:8px;padding:12px;align-items:center}
+#elPanel{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:none;pointer-events:auto;flex-direction:column;gap:8px;padding:12px;align-items:center}
 #elPanel.on{display:flex}
 #elBtns{display:grid;grid-template-columns:repeat(2,52px);gap:8px}
 #elBtns button,#elClose{min-height:44px;border-radius:22px;font-weight:700}
@@ -579,7 +579,7 @@ const doorA=autoDoor(false,GX,7.15,1.9);
 /* ---- 엘리베이터 (대표님 #34145·#34226: 작동) — 가까이 가면 문이 열리고, 안에서 버튼을 누르면 운행 ---- */
 const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]};
 {
-  const X0=11.4,X1=12.85,Z0=3.9,cx=12.1,ZC=(Z0+CZN)/2;
+  const X0=11.4,X1=12.85,Z0=3.9,cx=12.1,ZC=(Z0+CZN)/2;EL.cx=cx;EL.cz=ZC;
   box(0.2,4.6,CZN,marbleWall,STX+0.1,0,CZN/2); col(STX,STX+0.2,0,CZN);
   box(X1-X0,0.02,CZN-Z0,M(0xcdbfa6),(X0+X1)/2,0.001,ZC);
   box(0.05,2.3,CZN-Z0,STEEL,X0+0.025,0,ZC); box(0.05,2.3,CZN-Z0,STEEL,X1-0.025,0,ZC);
@@ -617,6 +617,10 @@ $('elClose').onclick=()=>elPanel(false);
 function elPanel(on){const el=$('elPanel');el.classList.toggle('on',on);}
 function elRide(f){elPanel(false);if(EL.moving)return;if(f===EL.floor){EL.want=true;EL.hold=4;return;}EL.want=false;EL.target=f;EL.moving=true;EL.t=-1.6;toast(f+'층 버튼을 눌렀어요. 문이 닫혀요');}
 function elUpdate(dt){
+  /* 엘리베이터 안에 서면 층 버튼판이 저절로 뜨고, 밖으로 나가면 사라짐 (대표님 #35194) */
+  {const inCar=pl.x>11.45&&pl.x<12.8&&pl.z>3.95&&pl.z<CZN-0.05,on=$('elPanel').classList.contains('on');
+   if(inCar&&!EL.auto&&!EL.moving){elPanel(true);EL.auto=true;}
+   if(!inCar){if(on)elPanel(false);EL.auto=false;}}
   const inDoor=pl.x>11.35&&pl.x<12.85&&pl.z>CZN-0.6&&pl.z<CZN+0.6;
   const near=Math.hypot(pl.x-12.1,pl.z-(CZN+0.6))<1.5;
   EL.btn.color.setHex(EL.moving&&EL.target===3?0xff8a2a:0x553322);
@@ -624,7 +628,7 @@ function elUpdate(dt){
   if(EL.want&&!EL.moving){EL.hold-=dt;if(EL.hold<=0&&!inDoor)EL.want=false;}
   if(EL.moving){EL.t+=dt;if(EL.t>=1.1){EL.t=0;
     if(EL.floor!==EL.target){EL.floor+=EL.target>EL.floor?1:-1;EL.setDisp((EL.floor<1?'B'+(1-EL.floor):String(EL.floor))+(EL.target>EL.floor?'▲':EL.target<EL.floor?'▼':''));}
-    else{EL.moving=false;if(EL.floor===3){EL.want=true;EL.hold=5;if(Math.hypot(pl.x-12.1,pl.z-5)<3)toast('띵! 3층입니다');}
+    else{EL.moving=false;EL.auto=false;if(EL.floor===3){EL.want=true;EL.hold=5;if(Math.hypot(pl.x-12.1,pl.z-5)<3)toast('띵! 3층입니다');}
       else{const fl=EL.floor<1?'B'+(1-EL.floor):EL.floor;EL.setDisp(String(fl));toast('띵! '+fl+'층입니다 — 이 3D에는 3층만 있어서 문은 열리지 않아요. 3층을 누르면 돌아가요');EL.atOther=true;}}}}
 }
 /* ---- 여자화장실 내부 (대표님 #34146·#34225: 남자화장실 쪽으로) ---- */
@@ -1071,20 +1075,21 @@ function stTable(x,z,lx,lz){
   box(0.4,0.12,0.6,STEEL2,15.2,0.9,10.1);box(0.36,0.1,0.5,STEEL2,15.2,0.9,12.6);
   box(0.32,0.3,0.42,M(0xe8e8ea),15.2,0.15,12.35);
   for(let k=0;k<3;k++)cyl(0.15,0.13,0.08,M(0x1f2023),15.2,0.48,15.2+k*0.55,18);
-  /* 밥솥·전자레인지 — 치킨타올 선반 앞 바닥을 따라 남북 일렬 (사진 IMG_1231): 검정 밥솥 3대 → 남쪽 끝 검정 전자레인지, 선반 옆 은색 밥솥 1대 */
+  /* 밥솥·전자레인지 — 사진 IMG_1231 다시 대조: 냉장고 앞 선풍기에서 남쪽 창가를 따라 서쪽(홀 쪽)으로 한 줄,
+     검정 밥솥 3대 → 서쪽 끝 검정 전자레인지, 은색 밥솥은 줄 뒤(창 쪽) (대표님 #35196) */
   const rice=(x,z,c,t)=>{cyl(0.18,0.17,0.28,M(c),x,0,z,20);cyl(0.19,0.18,0.07,M(t),x,0.28,z,20);cyl(0.05,0.04,0.04,M(0xb0b2b4),x,0.35,z,10);
-    box(0.06,0.03,0.12,M(0xf2f2f2),x,0.39,z);col(x-0.2,x+0.2,z-0.2,z+0.2);};
-  for(const z of [16.7,17.1,17.5])rice(EX-1.05,z,0x26272a,0x3a3b3e);
-  rice(EX-0.68,17.05,0x9ea2a6,0xc3c6c9);
-  box(0.38,0.3,0.5,M(0x1d1d1f),EX-0.95,0,17.82);box(0.01,0.22,0.34,M(0x101113),EX-1.141,0.05,17.78);
-  for(const dz of [0.19,0.19])cyl(0.025,0.025,0.02,M(0x8a8d90),EX-1.15,0.2,17.82+dz,10).rotation.z=PI/2;
-  col(EX-1.14,EX-0.76,17.57,18.05);
+    box(0.12,0.03,0.06,M(0xf2f2f2),x,0.39,z);col(x-0.2,x+0.2,z-0.2,z+0.2);};
+  [[16.75,17.2],[16.3,17.3],[15.85,17.4]].forEach(([x,z])=>rice(x,z,0x26272a,0x3a3b3e));
+  rice(16.55,17.72,0x9ea2a6,0xc3c6c9);
+  box(0.5,0.3,0.38,M(0x1d1d1f),15.3,0,17.62);box(0.34,0.22,0.01,M(0x101113),15.26,0.05,17.425);
+  for(const dx of [0.12,0.12])cyl(0.025,0.025,0.02,M(0x8a8d90),15.3+dx,0.2,17.42,10).rotation.x=PI/2;
+  col(15.05,15.55,17.43,17.81);
   /* 나무 사다리 */
   {const l=grp(14.3,16.85,0.4);for(const a of [-1,1]){const p1=box(0.04,1.2,0.05,M(0xb08a5a),a*0.22,0,0,l);p1.rotation.z=a*0.12;}
    for(let k=0;k<3;k++)box(0.44,0.03,0.06,M(0xa07a4a),0,0.35+k*0.3,0,l);col(14.05,14.55,16.6,17.1);}
   box(0.5,0.65,0.06,STEEL,15.6,1.35,GC+0.13);
 }
-fan(EX-1.2,16.25,-PI/2+0.35,true); fan(EX-1.55,17.75,-PI/2+0.25,true); fan(13.4,16.95,PI-0.4,true);
+fan(EX-1.25,16.6,-PI/2+0.35,true); fan(14.85,17.55,PI-0.5,true); fan(13.4,16.95,PI-0.4,true);
 /* ---------- 천장 조명 패널 (홀·주방·카페) ---------- */
 {
   const pos=[];
