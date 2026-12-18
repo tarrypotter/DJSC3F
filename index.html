@@ -862,8 +862,11 @@ box(0.55,0.7,0.06,STEEL,EX-0.65,1.35,GC-0.16);
 /* 주방 서쪽: 홀과 트인 경계 */
 
 /* 카페 동쪽 벽 (계단실·복도 쪽) + 자동문A: 계단 바로 옆, 열고 들어가면 카페·에어컨이 보임 (대표님 #31133, 사진 IMG_1124·1120) */
-wallX(GX,0,6.2,H,WALL,null,1); col(GX-0.05,GX+0.2,0,6.2);
-box(0.02,H,6.2,marbleWall,GX+0.21,0,3.1);
+/* 서쪽은 낮은 벽+통유리 — 카페에서 계단 단·난간이 한눈에 보임 (나무벽처럼 가리던 솔리드 벽 제거) */
+box(0.2,0.85,5.6,WALL,GX+0.1,0,2.8);box(0.03,H-0.85,5.6,CLEAR,GX+0.1,0.85,2.8);
+box(0.08,0.06,5.6,STEEL2,GX+0.1,0.85,2.8);box(0.08,0.06,5.6,STEEL2,GX+0.1,H-0.06,2.8);
+for(const z of [0.05,1.4,2.8,4.2,5.55])box(0.08,H,0.08,STEEL2,GX+0.1,0,z);
+wallX(GX,5.6,6.2,H,WALL,null,1); col(GX-0.05,GX+0.2,0,6.2);
 box(0.2,H,0.65,WALL,GX,0,8.43); col(GX-0.05,GX+0.2,8.1,GC);
 box(0.02,H,0.65,marbleWall,GX+0.11,0,8.43);
 box(0.24,H-2.5,1.9,WALL,GX,2.5,7.15);
@@ -994,6 +997,7 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
    const room=(fm,crm,wm,cm,gm,igm,dark)=>{const g=new THREE.Group();g.visible=false;S.add(g);
      for(const [sx0,sx1,sz0,sz1] of [[X0,GX,Z0,Z1],[STX,X1,Z0,Z1],[GX,STX,CZN,Z1]]){box(sx1-sx0,0.02,sz1-sz0,fm,(sx0+sx1)/2,0.0,(sz0+sz1)/2,g);box(sx1-sx0,0.05,sz1-sz0,cm,(sx0+sx1)/2,HH,(sz0+sz1)/2,g);}   /* 바닥·천장 — 계단실(x6.8~11.2,z0~5.6) 위아래는 뚫림 */
      box(EX-GX,0.02,GC-CZN,crm,(GX+EX)/2,0.012,(CZN+GC)/2,g);
+     box(1.1,0.02,CZN,fm,10.65,0,CZN/2,g);   /* 계단 동쪽 알코브 바닥 (벽 제거로 드러남) */
      box(0.08,0.34,CZN,wm,GX+0.04,HH-0.04,CZN/2,g);box(0.08,0.34,CZN,wm,STX-0.04,HH-0.04,CZN/2,g);box(STX-GX,0.34,0.08,wm,(GX+STX)/2,HH-0.04,CZN-0.04,g);   /* 계단 개구부 슬래브 단면 */
      box(0.05,2.3,CZN-3.9,STEEL,11.425,0,(3.9+CZN)/2,g);box(0.05,2.3,CZN-3.9,STEEL,12.825,0,(3.9+CZN)/2,g);box(1.45,2.3,0.05,STEEL,12.1,0,3.925,g);box(1.45,0.02,CZN-3.9,M(0xcdbfa6),12.1,0.001,(3.9+CZN)/2,g);box(1.45,0.05,CZN-3.9,M(0xededed),12.1,2.3,(3.9+CZN)/2,g);   /* 엘베 샤프트 안벽 */
      box(0.1,0.22,0.02,M(0x1b1d22),13.0,1.0,CZN+0.21,g);{const cb=new THREE.Mesh(new THREE.CircleGeometry(0.025,16),M(0xff8a2a));cb.position.set(13.0,1.11,CZN+0.222);g.add(cb);}
@@ -1009,8 +1013,9 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
      for(let z=2;z<DZ;z+=2){box(0.08,HH,0.1,wm,X0+0.04,0,z,g);if(z>CZN)box(0.08,HH,0.1,wm,X1-0.04,0,z,g);}for(let x=2;x<EX;x+=2)box(0.1,HH,0.08,wm,x,0,Z1-0.04,g);
      /* 복도 북쪽 벽(엘베 문만 뚫림) */
      box(11.45-STX,HH,0.2,wm,(STX+11.45)/2,0,CZN+0.02,g);for(const [a,b] of [[12.75,13.82],[14.78,EX]])box(b-a,HH,0.2,wm,(a+b)/2,0,CZN+0.02,g);box(0.96,HH-2.1,0.2,wm,14.3,2.1,CZN+0.02,g);box(1.3,HH-2.2,0.2,wm,12.1,2.2,CZN+0.02,g);box(11.22-STX,HH,CZN-0.1,wm,(STX+11.22)/2,0,(CZN-0.1)/2,g);box(12.98-11.22,HH,3.6,wm,12.1,0,1.8,g);   /* 복도 북쪽 벽 · 엘베/여/남 화장실 문 · 계단실은 트임 */
-     /* 카페 동쪽 벽 (문 자리 z 6.2~8.1) */
-     box(0.2,HH,6.2,wm,GX,0,3.1,g);box(0.2,HH,GC-8.1,wm,GX,0,(8.1+GC)/2,g);box(0.2,HH-2.5,1.9,wm,GX,2.5,7.15,g);
+     /* 카페 동쪽 벽 (문 자리 z 6.2~8.1) — 계단 구간(z0~5.6)은 낮은 벽+유리라 계단이 보임 */
+     box(0.2,0.85,5.6,wm,GX,0,2.8,g);box(0.03,HH-0.85,5.6,igm,GX,0.85,2.8,g);box(0.2,HH,0.6,wm,GX,0,5.9,g);
+     for(const z of [0.05,1.4,2.8,4.2,5.55])box(0.08,HH,0.08,wm,GX,0,z,g);box(0.2,HH,GC-8.1,wm,GX,0,(8.1+GC)/2,g);box(0.2,HH-2.5,1.9,wm,GX,2.5,7.15,g);
      /* 홀·주방 북쪽 유리벽 + 기둥 (3층과 같은 자리), 자동문 자리 11.15~13.05 */
      box(0.42,HH,0.42,wm,GX,0,GC,g);box(0.34,HH,0.4,wm,9.97,0,GC,g);box(1.1,HH,0.24,wm,13.6,0,GC,g);box(0.4,HH,0.4,wm,KX-0.2,0,GC,g);box(1.2,HH,0.24,wm,EX-0.6,0,GC,g);
      for(const [a,b] of [[GX+0.21,9.8],[10.14,11.15],[14.15,KX-0.4],[KX,EX-1.2]])box(b-a,HH-0.35,0.03,igm,(a+b)/2,0,GC,g);
@@ -1074,7 +1079,7 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
     const f=new THREE.Mesh(new THREE.PlaneGeometry(L,2.0),new THREE.MeshBasicMaterial({map:coolTex}));f.position.set(x0-0.01,1.05,zc);f.rotation.y=-PI/2;G1.add(f);
     for(let k=0;k<=4;k++)box(0.05,2.1,0.05,M(0x8e959b),x0-0.03,0,z0+k*L/4,G1);lbl('워크인 냉장','#1f6fd1','#ffffff',2.0,0.3,x0-0.02,2.35,zc,-PI/2,G1);}
    /* 주방 싱크대 쪽(동쪽 가운데): 선반 */
-   {const x=14.8,zc=10.9,L=3.6;box(0.6,1.9,L,M(0xf2f2ef),x,0,zc,G1);const f=new THREE.Mesh(new THREE.PlaneGeometry(L,1.8),new THREE.MeshBasicMaterial({map:shelfTex(5,5)}));f.position.set(x-0.31,0.95,zc);f.rotation.y=-PI/2;G1.add(f);}
+   {const x=14.8,zc=9.55,L=1.3;box(0.6,1.9,L,M(0xf2f2ef),x,0,zc,G1);const f=new THREE.Mesh(new THREE.PlaneGeometry(L,1.8),new THREE.MeshBasicMaterial({map:shelfTex(5,5)}));f.position.set(x-0.31,0.95,zc);f.rotation.y=-PI/2;G1.add(f);}   /* 출구 시야(z10.4~12.6)를 가리지 않게 북쪽으로 축소 */
    /* 계산대 + 담배 쇼케이스 — 식당 테이블 맨 뒤쪽 (대표님 #35681) */
    {const cx=6.0,cz=16.4;box(3.0,0.95,0.65,M(0xe9e7e2),cx,0,cz,G1);box(3.05,0.04,0.7,M(0x2f6db5),cx,0.95,cz,G1);box(0.35,0.28,0.3,M(0x2a2c30),cx-0.7,0.99,cz,G1);box(0.3,0.04,0.2,M(0x3a3c40),cx+0.4,0.99,cz,G1);
     box(3.4,1.9,0.35,M(0x3b3f45),cx,0.4,Z1-0.25,G1);for(let r=0;r<5;r++)box(3.2,0.22,0.02,BM([0xd8322a,0x2f6db5,0xf2f2f2,0x48a868,0xf2c14e][r]),cx,0.55+r*0.33,Z1-0.44,G1);
@@ -1184,7 +1189,7 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
    fc(12,GX-0.1,GX+0.1,0,6.2);fc(12,GX-0.1,GX+0.1,8.1,GC);fc(12,GX,EX,GC-0.12,GC+0.12);
    for(const [tx,tz] of [[2.9,2.0],[5.3,2.0],[2.9,5.0],[5.3,5.0]])fc(1,tx-0.55,tx+0.55,tz-0.85,tz+0.85);
    fc(1,0,0.75,0.8,7.4);fc(1,0,0.92,9.0,14.5);fc(1,1.25,1.95,9.2,14.25);for(const x of [2.9,4.3,5.7,7.1,8.5])fc(1,x-0.31,x+0.31,9.7,14.1);
-   fc(1,10.3,13.9,GC+0.12,GC+0.85);fc(1,16.65,17.15,9.5,9.9);fc(1,7.9,9.55,16.1,16.7);fc(1,4.5,7.5,16.05,16.75);fc(1,4.3,7.7,Z1-0.45,DZ);fc(1,15.9,EX,13.2,17.6);fc(1,14.5,15.1,9.1,12.7);
+   fc(1,10.3,13.9,GC+0.12,GC+0.85);fc(1,16.65,17.15,9.5,9.9);fc(1,7.9,9.55,16.1,16.7);fc(1,4.5,7.5,16.05,16.75);fc(1,4.3,7.7,Z1-0.45,DZ);fc(1,15.9,EX,13.2,17.6);fc(1,14.5,15.1,8.85,10.25);
    fc(1,8.5,10.1,5.2,5.62);   /* 1층 아래(지하)로 내려가는 계단 입구는 막음 */
    EL.of1.position.y=-2*H;EL.of2.position.y=-H;EL.of1.visible=true;EL.of2.visible=true;   /* 1층=-6.4, 2층=-3.2, 3층=0 — 실제 높이로 쌓음 */
    /* ---- 옥상(CURF=4)·1층 밖(CURF=1)에서는 바깥 그룹(OUT)을 통째로 옮겨 바닥 높이를 맞춘다(setFloor) — 3층 외벽·옥상 구조물은 OUT.extra.
@@ -1306,7 +1311,7 @@ function elUpdate(dt){
         사이에 스텐 난간(파란 수건), 계단 아래 분리수거함, 북쪽 큰 창 ---- */
 {
   const _stBefore=new Set(S.children);
-  const SG=tmat(granite,1.25,0.6), SN=M(0x9b9590), SK=M(0x1c1c1e), ZF=5.5, LZ=2.5, UX0=6.95, UX1=8.42, DX0=8.5, DX1=10.1, N=10, RIS=0.16;
+  const SG=M(0xb4b9be), SN=M(0x9b9590), SK=M(0x1c1c1e), ZF=5.5, LZ=2.5, UX0=6.95, UX1=8.42, DX0=8.5, DX1=10.1, N=10, RIS=0.16;
   /* 실제 보행 계단(꺾어 오르는 중간참 방식): 서쪽 계단 남쪽 입구(0m)→북쪽 중간참(+1.6m),
      동쪽 계단 남쪽 입구(0m)→북쪽 중간참(-1.6m). 중간참에서 건너면 층 기준이 바뀌어
      반대쪽 계단을 마저 오르내려 윗층/아랫층 복도로 나간다. 포탈 순간이동 없음. */
@@ -1332,9 +1337,11 @@ function elUpdate(dt){
   box(DX1-DX0,1.6,LZ,SG,(DX0+DX1)/2,-3.2,LZ/2);                                /* 동쪽 중간참 (-1.6m) */
   box(DX1-DX0,0.03,LZ,TR,(DX0+DX1)/2,-1.6,LZ/2);
   box(DX1-DX0,0.035,0.09,YL,(DX0+DX1)/2,-1.6,LZ-0.05);box(0.09,0.035,LZ,YL,DX0+0.05,-1.6,LZ/2);
-  box(0.12,4.6,ZF,marbleWall,DX1+0.06,-1.6,ZF/2);                              /* 동쪽 벽 */
-  box(DX1-DX0+0.2,4.6,0.12,marbleWall,(DX0+DX1)/2,-1.6,0.06);                  /* 북쪽 벽 */
-  box(STX-DX1,4.6,ZF,marbleWall,(DX1+STX)/2,0,ZF/2);col(DX1,STX,0,ZF);        /* 엘베 쪽 벽 */
+  /* 동쪽은 두꺼운 벽 대신 스텐 난간 — 내려가는 계단과 분리수거함이 엘베 쪽에서 한눈에 보임 */
+  box(0.05,0.05,ZF,STEEL,DX1+0.06,0.95,ZF/2);box(0.05,0.05,ZF,STEEL,DX1+0.06,0.5,ZF/2);
+  for(let z=0.3;z<ZF;z+=0.85)cyl(0.02,0.02,0.95,STEEL,DX1+0.06,0,z,8);
+  col(DX1,DX1+0.14,0,ZF);
+  box(DX1-DX0+0.2,0.9,0.12,WALL,(DX0+DX1)/2,-1.6,0.06);box(DX1-DX0+0.2,3.7,0.03,CLEAR,(DX0+DX1)/2,-0.7,0.06);   /* 북쪽 낮은 벽+유리 (창 가리던 벽 제거) */
   /* 동쪽 계단 위로 지나가는 윗층 계단 밑판 (천장 뚫린 계단실) */
   {const sl2=Math.atan2(RIS,0.3),LL=Math.hypot(N*0.3,N*RIS);
    const slab=box(DX1-DX0,0.12,LL,SG,(DX0+DX1)/2,0,ZF-N*0.15);slab.rotation.x=-sl2;slab.position.y=2.32;
@@ -1383,10 +1390,16 @@ function elUpdate(dt){
   /* 층별 계단 입구: 상인방 + 안내 표지 + 바닥 유도선 — 어느 쪽이 오르는/내리는 계단인지 한눈에 */
   {const sgn=(t,bg,x,y,z,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.3,0.3),new THREE.MeshBasicMaterial({map:labelTex(t,bg,'#ffffff',256,60,34)}));m.position.set(x,y,z);m.rotation.y=ry||0;S.add(m);return m;};
    for(const [dy,up,dn] of [[0,'계단 ↑ 옥상','계단 ↓ 2층'],[-H,'계단 ↑ 3층','계단 ↓ 1층'],[-2*H,'계단 ↑ 2층','지하 없음']]){
-     box(3.4,0.34,0.16,marbleWall,8.45,dy+2.42,5.6);
      sgn(up,'#1f6fd1',7.68,dy+2.59,5.7);sgn(dn,dy===-2*H?'#8a8d92':'#1f9d55',9.3,dy+2.59,5.7);
+     sgn('계단','#232326',7.0,dy+2.3,5.95,PI/2);sgn('계단','#232326',7.02,dy+2.3,5.95,-PI/2);   /* 복도에서 보이는 돌출 표지 */
      box(0.55,0.016,0.2,M(0x1f6fd1),7.68,dy+0.012,5.95);box(0.55,0.016,0.2,M(dy===-2*H?0x8a8d92:0x1f9d55),9.3,dy+0.012,5.95);}
    sgn('출구 →','#1f9d55',17.86,-2*H+2.35,11.5,-PI/2);   /* 1층 출구 표지 (GS25 정문 위, 1층에만) */
+   {const e1=sgn('출구 EXIT →','#1f9d55',15.6,-2*H+2.35,11.5,-PI/2);e1.scale.set(1.7,1.5,1);
+    const e2=sgn('← 출구 EXIT','#1f9d55',15.62,-2*H+2.35,11.5,PI/2);e2.scale.set(1.7,1.5,1);
+    box(0.08,2.35,0.12,M(0x1f9d55),17.92,-2*H,10.38);box(0.08,2.35,0.12,M(0x1f9d55),17.92,-2*H,12.62);
+    box(0.08,0.14,2.36,M(0x1f9d55),17.92,-2*H+2.35,11.5);   /* 출구 녹색 문틀 — 멀리서도 보임 */
+    box(8.6,0.016,0.18,M(0x1f9d55),13.5,-2*H+0.014,11.5);
+    for(const x of [10.5,12.5,14.5,16.5])box(0.34,0.016,0.34,M(0x1f9d55),x,-2*H+0.016,11.5).rotation.y=PI/4;}   /* 출구 직선 유도선·화살표 */
    box(2.2,0.016,0.14,M(0xf2b51c),8.2,-2*H+0.012,7.15);box(0.14,0.016,7.85,M(0xf2b51c),6.4,-2*H+0.012,11.07);box(9.0,0.016,0.14,M(0xf2b51c),10.9,-2*H+0.012,15.0);box(0.14,0.016,3.5,M(0xf2b51c),15.4,-2*H+0.012,13.25);box(2.6,0.016,0.14,M(0xf2b51c),16.7,-2*H+0.012,11.5);   /* 1층 계단 하단→카페 문→GS25→출구 유도선 (실제 동선) */
    box(0.8,0.04,2.3,STEEL,18.15,-2*H,11.5);}   /* 1층 출구 문턱 */
 }
