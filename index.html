@@ -803,18 +803,32 @@ blindTex.repeat.set(1,BL.len/0.11);
   unitX(-93.5,7,2,0xefefec,'정육식당','#ffffff','#c8322a');
   unitX(-101,10,3,0xd5d5d0,'상가','#4a5560','#ffffff',false);
   unitX(-109.5,7,2,0xefe9df,'옥계상가','#4a5560','#ffffff');            /* x −113~−106 */
-  /* x −127.8~−114.2: 카포스 한밭카인테리어 (대종로 62 · 36.29874,127.45502) — 확정 x ≈ −121, 입구는 도로에서 살짝 안쪽(앞마당) */
-  {const g=grp(-121,42.6,0,OUT);
-   box(13.6,6.6,8,M(0xdfe0dc),0,GY,0,g);
-   box(13.8,0.35,8.2,M(0x8f9398),0,GY+6.6,0,g);
-   box(13.2,1.25,0.22,M(0xf07a1e),0,GY+5.2,-4.05,g);
-   const cp=new THREE.Mesh(new THREE.PlaneGeometry(12.8,1.12),sign('카포스 한밭카인테리어','#f07a1e','#ffffff',12.8,1.12));cp.position.set(0,GY+5.2,-4.19);cp.rotation.y=PI;g.add(cp);
-   for(const [bx,bw] of [[-3.7,4.6],[1.4,4.6]]){box(bw,3.2,0.14,M(0x2a2e33),bx,GY+0.15,-4.02,g);
-     for(let k=0;k<3;k++)box(bw-0.3,0.08,0.06,M(0xb8bcc0),bx,GY+0.55+k*0.1,-3.93,g);}
-   const t1=new THREE.Mesh(new THREE.PlaneGeometry(3.4,0.5),sign('엔진오일 · 타이어 · 정비','#ffffff','#1b1d22',3.4,0.5));t1.position.set(5.0,GY+4.0,-4.19);t1.rotation.y=PI;g.add(t1);
-   box(1.0,0.7,0.4,M(0xe9e7e2),6.4,GY+0.35,-4.5,g);
-   {const g2=mkCar(0x9aa2aa);g2.position.set(4.9,GY+0.02,-0.6);g2.rotation.y=0.35;g.add(g2);}   /* 정비 중 차량 */
-   ob(13.6,0.05,4.6,M(0x8f8f8a),0,GY+0.01,-6.3);   /* 카포스 앞마당(도로에서 들어오는 입구 여유) */
+  /* x −127.8~−114.2: 카포스 한밭카인테리어 (대종로 62 · 네이버 place 16078549 · 36.2987613,127.4550238) — 확정 x ≈ −121
+     네이버 장소 사진 대조: 1층 정비소. 청록 파사드 'carpos · 한밭카인테리어 285-1681', 왼쪽 위 흰 간판 '중고차 매입·판매·위탁·폐차 010-2844-8925',
+     앞마당에 파란 2주식 리프트·정비 중 차량, 입구는 도로에서 살짝 안쪽(콘크리트 앞마당). */
+  {const g=grp(-121,44.1,0,OUT);
+   box(13.6,3.9,8,M(0xe7e6e1),0,GY,0,g);
+   box(13.8,0.3,8.2,M(0x9a9ea1),0,GY+3.9,0,g);
+   box(13.4,1.35,0.26,M(0x2b85a6),0,GY+2.35,-4.05,g);
+   {const fs=ctex(1024,128,(c,w,h)=>{const gr=c.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#69b7c9');gr.addColorStop(.45,'#2d86a8');gr.addColorStop(1,'#1d6f93');c.fillStyle=gr;c.fillRect(0,0,w,h);
+      c.fillStyle='#ffffff';c.font="italic 900 62px 'Gothic A1',sans-serif";c.textAlign='left';c.textBaseline='middle';c.fillText('carpos',70,h/2+4);
+      c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=5;c.beginPath();c.ellipse(196,h/2,116,50,0,0,7);c.stroke();
+      c.fillStyle='#ffffff';c.font="800 54px 'Gothic A1',sans-serif";c.textAlign='right';c.fillText('한밭카인테리어  285-1681',w-40,h/2+4);});
+    const fm2=new THREE.Mesh(new THREE.PlaneGeometry(13.3,1.3),new THREE.MeshBasicMaterial({map:fs}));fm2.position.set(0,GY+3.02,-4.20);fm2.rotation.y=PI;g.add(fm2);}
+   box(5.2,1.05,0.2,M(0xf2f2f2),-3.9,GY+3.9,-4.02,g);
+   {const ut=ctex(1024,192,(c,w,h)=>{c.fillStyle='#f2f2f2';c.fillRect(0,0,w,h);c.fillStyle='#34373c';c.textAlign='center';c.textBaseline='middle';
+      c.font="800 58px 'Gothic A1',sans-serif";c.fillText('중고차 매입·판매·위탁·폐차',w/2,64);c.font="800 46px 'Gothic A1',sans-serif";c.fillText('010-2844-8925',w/2,140);});
+    const us=new THREE.Mesh(new THREE.PlaneGeometry(5.0,0.95),new THREE.MeshBasicMaterial({map:ut}));us.position.set(-3.9,GY+4.42,-4.13);us.rotation.y=PI;g.add(us);}
+   box(4.6,2.2,0.14,M(0x2a2e33),-4.2,GY+0.12,-4.02,g);              /* 왼쪽 사무실·부품 진열 */
+   box(4.3,0.16,0.08,M(0x3b82c4),-4.2,GY+0.9,-3.93,g);box(4.3,0.16,0.08,M(0x3b82c4),-4.2,GY+1.5,-3.93,g);
+   for(let k=0;k<6;k++)box(0.36,0.5,0.1,M([0x2f6db5,0xe8c11c,0x3f9b5a,0xd0457a][k%4]),-6.0+k*0.72,GY+0.98,-3.92,g);
+   box(7.6,2.6,0.14,M(0x1f2327),1.8,GY+0.12,-4.02,g);               /* 리프트 작업장 개구부 */
+   for(const lx of [0.6,3.6]){box(0.16,2.9,0.16,M(0x2f6fd0),lx,GY+0.05,-5.5,g);box(0.6,0.7,0.3,M(0x3f8ae0),lx,GY+1.7,-5.4,g);}   /* 앞마당 파란 2주식 리프트 */
+   box(3.2,0.16,1.4,M(0x5f646a),2.1,GY+0.06,-5.3,g);
+   {const g2=mkCar(0x23262b);g2.position.set(2.1,GY+0.10,-5.3);g2.rotation.y=PI/2;g.add(g2);}   /* 리프트 위 정비 중 검은 차 (사진 2) */
+   {const g3=mkCar(0xcfd3d6);g3.position.set(-8.6,GY+0.02,-5.0);g3.rotation.y=PI/2;g.add(g3);}  /* 옆에 세워 둔 매매 차량 */
+   box(1.0,0.7,0.4,M(0xe9e7e2),-5.8,GY+0.35,-4.35,g);
+   ob(13.6,0.05,2.5,M(0x9a9a95),0,GY+0.01,-5.25);   /* 카포스 앞마당 — 도로 인도(37.5)와 가게(40.1) 사이 진입 여유 */
   }
   /* x −146~−129: 카포스 옆 연분홍 벽돌 4층 건물 */
   {ob(17,12.4,8,tmat(ctex(128,128,(c,W2,H2)=>{c.fillStyle='#d9a39a';c.fillRect(0,0,W2,H2);c.strokeStyle='rgba(255,240,235,.4)';c.lineWidth=2;
@@ -830,8 +844,8 @@ blindTex.repeat.set(1,BL.len/0.11);
   unitX(114,12,2,0xefe9df,'상가','#4a5560','#ffffff');
   unitX(128,12,3,0xdce0e3,'상가','#4a5560','#ffffff',false);
 
-  /* ===== 정류장 맞은편(길 건너 x −75~−45): 솔빛아파트 — 초록 유리 발코니 12~13층(약 38m) 고층 아파트 (정류장 로드뷰에서 가장 크게 보임) ===== */
-  {const g=grp(-60,52,0,OUT),W=30,D=12,Hh=37.5;
+  /* ===== 정류장 맞은편(길 건너 x −75~−45): 솔빛아파트(대종로 66 · 옥계동 45-3 · 2013년 · 1개동 49세대 · 지하1/지상13층) — 초록 유리 발코니 13층(약 38m) ===== */
+  {const g=grp(-60,53.5,0,OUT),W=26,D=15,Hh=37.5;
    box(W,Hh,D,tmat(ctex(256,256,(c,w,h)=>{c.fillStyle='#e9ebe8';c.fillRect(0,0,w,h);
      for(let r=0;r<13;r++){for(let k=0;k<2;k++){c.fillStyle='#6fb59a';c.fillRect(6+k*124,r*19.6+2,114,14);c.fillStyle='rgba(255,255,255,.28)';c.fillRect(6+k*124,r*19.6+2,114,3);c.fillStyle='#3f7f6b';c.fillRect(120+k*124,r*19.6+2,4,14);}
        c.fillStyle='rgba(255,255,255,.55)';c.fillRect(0,r*19.6+16,w,2);}}),5,13),0,GY,0,g);
@@ -1020,14 +1034,14 @@ blindTex.repeat.set(1,BL.len/0.11);
      box(1.6,1.6,0.25,haze(0xbccdce),0,GY+h+2.2,d/2+0.2,g);};
    tower(-66,70,16,12,44,0.1);tower(-82,64,14,12,38,-0.15);   /* 솔빛아파트 쪽 (남서 멀리) */
    tower(92,6,16,12,46,0);tower(100,-12,14,12,38,0.1);        /* 은혜아파트 쪽 (동북 멀리) */
-   /* 금릉빌리지 (모암로13번길 105 · 36.299407,127.452467) — 확정 x ≈ +57, z ≈ −69 (GS25 북서 뒤편 약 90m, 대종로에서는 안 보이는 골목 안쪽) */
+   /* 금릉빌리지 (모암로13번길 105 · 옥계동 35-9 · 동 3개·호 14개 → 4층 빌라) — 확정 x ≈ +57, z ≈ −69 (GS25 북서 뒤편 약 90m, 대종로에서는 안 보이는 골목 안쪽) */
    {const vm=(c)=>new THREE.MeshBasicMaterial({color:c,fog:false});
-    const villa=(x,z,w,d,h,ry)=>{const g=grp(x,z,ry||0,OUT);box(w,h,d,vm(0xe3ddd0),0,GY,0,g);box(w+0.4,0.5,d+0.4,vm(0xc9c4b8),0,GY+h,0,g);
+    const villa=(x,z,w,d,h,ry)=>{const g=grp(x,z,ry||0,OUT);box(w,h,d,vm(0xe4d2b4),0,GY,0,g);box(w+0.4,0.5,d+0.4,vm(0xa9765f),0,GY+h,0,g);
       for(let f=0;f<Math.round(h/2.9);f++)for(let xx=-w/2+1.5;xx<w/2-0.8;xx+=2.2){box(1.15,1.15,0.06,vm(0x8fa3b2),xx,GY+1.7+f*2.9,d/2+0.04,g);box(1.15,1.15,0.06,vm(0x8fa3b2),xx,GY+1.7+f*2.9,-d/2-0.04,g);}
       box(w*0.7,0.8,0.08,vm(0x7c8794),0,GY+h-0.9,d/2+0.08,g);return g;};
-    villa(52,-66,15,7,14.5,0.18);villa(63,-72,15,7,17.4,-0.12);villa(43,-74,14,7,14.5,0.3);villa(68,-60,13,6,11.6,0.05);
+    villa(52,-66,15,7,12.0,0.18);villa(63,-72,15,7,12.6,-0.12);villa(43,-74,14,7,12.0,0.3);villa(68,-60,13,6,11.6,0.05);
     const gs=new THREE.Mesh(new THREE.PlaneGeometry(11,1.6),new THREE.MeshBasicMaterial({map:labelTex('금릉빌리지','#e9e4d8','#3a3a3a',384,56,40),fog:false}));
-    gs.position.set(57.5,GY+12.2,-62.4);OUT.add(gs);}
+    gs.position.set(57.5,GY+11.0,-62.4);OUT.add(gs);}
   }
 
   /* ============ 1층 밖(대종로·인도·골목·주차장) 걸어 다닐 때 충돌 (fl=1) ============ */
