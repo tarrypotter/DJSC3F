@@ -455,10 +455,11 @@ blindTex.repeat.set(1,BL.len/0.11);
 
   /* ---- 실물 사진(IMG_1237·1234) 기준 바깥 외벽 재질 ----
      북쪽 골목 면: 1층 검은 화강석 돌벽 · 2·3층 창문 없는 밝은 흰 타일 / 대종로·남쪽 면: 짙은 차콜 슬레이트 + 2·3층 큰 유리창 */
-  const dstoneTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#25272b';g.fillRect(0,0,w,h);
-    for(let i=0;i<2800;i++){const v=rnd()<.5?205:10;g.fillStyle=`rgba(${v},${v},${v+4},${0.04+rnd()*0.08})`;g.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1+rnd()*2);}
-    g.strokeStyle='rgba(6,7,9,.8)';g.lineWidth=3;for(let k=0;k<=w;k+=128){g.beginPath();g.moveTo(k,0);g.lineTo(k,h);g.stroke();g.beginPath();g.moveTo(0,k);g.lineTo(w,k);g.stroke();}
-    g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=1;for(let k=0;k<=w;k+=128){g.beginPath();g.moveTo(k+2,0);g.lineTo(k+2,h);g.stroke();g.beginPath();g.moveTo(0,k+2);g.lineTo(w,k+2);g.stroke();}});
+  /* 검은 화강석(로드뷰 2026.10~11: 광택 흑회색 화강석에 밝은 회색·검은 점박이, 0.8m 판재 줄눈) */
+  const dstoneTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#2a2d32';g.fillRect(0,0,w,h);
+    for(let i=0;i<3200;i++){const v=rnd()<.5?212:10;g.fillStyle=`rgba(${v},${v},${v+4},${0.05+rnd()*0.1})`;g.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1+rnd()*2);}
+    g.strokeStyle='rgba(8,9,12,.68)';g.lineWidth=2.5;for(let k=0;k<=w;k+=128){g.beginPath();g.moveTo(k,0);g.lineTo(k,h);g.stroke();g.beginPath();g.moveTo(0,k);g.lineTo(w,k);g.stroke();}
+    g.strokeStyle='rgba(255,255,255,.055)';g.lineWidth=1;for(let k=0;k<=w;k+=128){g.beginPath();g.moveTo(k+2,0);g.lineTo(k+2,h);g.stroke();g.beginPath();g.moveTo(0,k+2);g.lineTo(w,k+2);g.stroke();}});
   const wTileTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#eff1f0';g.fillRect(0,0,w,h);
     g.strokeStyle='rgba(176,181,180,.8)';g.lineWidth=2;for(let k=0;k<=w;k+=64){g.beginPath();g.moveTo(k,0);g.lineTo(k,h);g.stroke();g.beginPath();g.moveTo(0,k);g.lineTo(w,k);g.stroke();}
     for(let y=6;y<h;y+=64)for(let x=6;x<w;x+=64){g.fillStyle='rgba(206,210,209,.6)';g.fillRect(x+16,y+16,32,32);g.fillStyle='rgba(250,252,251,.7)';g.fillRect(x+16,y+16,32,5);}
@@ -488,7 +489,8 @@ blindTex.repeat.set(1,BL.len/0.11);
     return g;};
   /* --- 1F 동쪽(X1) 면 (75-1 쪽) — 네이버 2026.11·카카오 2026.10 로드뷰: GS25 유리 쇼윈도우·파란 천막·간판은 남쪽(대종로)과 서쪽(골목) 면에만 있고,
      동쪽 면은 이웃 75-1 집·담장에 붙은 검은 화강석 옆벽 (천막·쇼윈도우·포스터 없음) --- */
-  ob(0.3,H,dB,DST(dB,H),X1-0.15,GY+H/2,zcB);
+  ob(0.3,H,dB,DST(dB,H),X1-0.15,GY,zcB);                              /* 1F 동쪽 옆벽 — 바닥(GY)~1층 천장까지 검은 화강석 (전에는 GY+H/2부터라 아래 1.6m가 비어 있었다) */
+  ob(0.42,0.72,dB+0.30,DST(dB+0.30,0.72),X1-0.10,GY+2.48,zcB-0.08);   /* 1F 상부 검은 화강석 띠 — 남동 모서리를 감아 동쪽 면까지 (로드뷰 2026.11) */
   /* GS25 정문은 남쪽 계산대 옆 (대표님 사진 IMG_1239) */
   /* GS25 기둥간판 (로드뷰: 대종로 인도 모서리에 선 흰 원통 기둥 — 2026.11 네이버 기준) */
   /* 네이버 로드뷰 2026.11: 흰 원통 기둥 + 파란 상단 + 파란 GS25 세로 글자 */
@@ -514,12 +516,17 @@ blindTex.repeat.set(1,BL.len/0.11);
    pl(0.95,0.24,sign('대종로71번길','#1c4f9c','#ffffff',0.95,0.24,'Daejong-ro 71beon-gil'),spx,GY+2.68,spz+0.035,0,0);
    const bag1=new THREE.Mesh(new THREE.SphereGeometry(0.27,8,6),M(0xe9ebee));bag1.position.set(spx+0.42,GY+0.18,spz+0.14);bag1.scale.set(1,1.15,0.95);OUT.add(bag1);
    const bag2=new THREE.Mesh(new THREE.SphereGeometry(0.24,8,6),M(0xdfe3e8));bag2.position.set(spx+0.72,GY+0.15,spz-0.06);bag2.scale.set(1,1.1,0.95);OUT.add(bag2);}
-  {const hatchTex=ctex(256,96,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='rgba(232,183,36,.92)';for(let i=-h;i<w+h;i+=44){g.beginPath();g.moveTo(i,h);g.lineTo(i+h,0);g.lineTo(i+h+20,0);g.lineTo(i+20,h);g.closePath();g.fill();}});
-   const ht=new THREE.Mesh(new THREE.PlaneGeometry(4.6,1.4),new THREE.MeshBasicMaterial({map:hatchTex,transparent:true,depthWrite:false}));ht.rotation.x=-PI/2;ht.position.set(7.0,GY+0.105,20.55);OUT.add(ht);}
+  /* 노란 정차금지 빗금 — 네이버 2026.11: 인도 타일이 아니라 GS25 진입로(드롭 커브) 앞 도로변(연석 바로 밖 z 22.0~23.4), 횡단보도 동쪽 끝~가로등 표지판 앞(x ≈ 5.6~9.4)에 0.5m 간격 빗금 */
+  {const hatchTex=ctex(256,96,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='rgba(232,183,36,.92)';for(let i=-h;i<w+h;i+=36){g.beginPath();g.moveTo(i,h);g.lineTo(i+h*0.85,0);g.lineTo(i+h*0.85+15,0);g.lineTo(i+15,h);g.closePath();g.fill();}});
+   const ht=new THREE.Mesh(new THREE.PlaneGeometry(3.8,1.3),new THREE.MeshBasicMaterial({map:hatchTex,transparent:true,depthWrite:false}));ht.rotation.x=-PI/2;ht.position.set(7.5,GY+0.046,22.68);OUT.add(ht);}
+  pl(10.6,2.12,tmat(asphTex,2.6,0.55),5.55,GY+0.104,20.94,-PI/2);   /* GS25 앞 아스팔트 진입로 — 단상 앞(z 19.9~22)은 인도 타일 대신 아스팔트(드롭 커브, 인도 윗면 GY+0.10 바로 위) */
   {const aw=ob(16.8,0.06,1.30,M(0x1e5fd0),8.8,GY+2.54,Z1+0.66);aw.rotation.x=0.22;ob(16.8,0.22,0.05,M(0x184fc0),8.8,GY+2.24,Z1+1.30);for(const xx of [2.0,8.8,15.6])ob(0.05,0.05,0.9,M(0xd9dde0),xx,GY+2.62,Z1+0.45);}   /* 대종로 정면 파란 접이천막 — 정문부터 오른쪽 끝까지 (로드뷰 IMG_1234) */
-  for(let k=0;k<3;k++)ob(2.4,0.06,0.42,M([0xc9ccd0,0xbfc3c6,0xb5b9bc][k]),3.5,GY+0.02+k*0.0,Z1+0.25+k*0.42);   /* 정문 앞 계단 3칸 (로드뷰 IMG_1234) */
-  for(let k=0;k<3;k++)ob(2.4,0.05,0.04,M(0x8f9499),3.5,GY+0.08,Z1+0.46+k*0.42);
-  for(const dx of [-1.25,1.25]){ob(0.05,0.9,0.05,STEEL,3.5+dx,GY+0.08,Z1+0.2);ob(0.05,0.9,0.05,STEEL,3.5+dx,GY+0.08,Z1+1.4);ob(0.05,0.05,1.25,STEEL,3.5+dx,GY+0.95,Z1+0.8);}
+  /* 정문 앞 단상·계단 — 네이버 2026.11 로드뷰: 서쪽 모서리(x −0.35)부터 x≈10.45까지 낮은 단상, 정문 앞만 2칸 계단, 그 앞(z 19.9~22)은 아스팔트 진입로 */
+  ob(10.8,0.14,1.30,M(0xc9ccd0),5.05,GY+0.04,19.26);    /* 단상 (x −0.35~10.45, z 18.61~19.91, 윗면 GY+0.18) */
+  ob(2.4,0.09,0.44,M(0xbfc3c6),3.5,GY+0.18,19.68);      /* 정문 계단 1칸 (윗면 GY+0.27) */
+  ob(2.4,0.09,0.42,M(0xb5b9bc),3.5,GY+0.27,19.24);      /* 정문 계단 2칸 (윗면 GY+0.36) */
+  for(const [zz,yy] of [[19.88,0.15],[19.43,0.24],[19.01,0.33]])ob(2.4,0.035,0.05,M(0x8f9499),3.5,GY+yy,zz);
+  for(const dx of [-1.25,1.25]){ob(0.05,1.03,0.05,STEEL,3.5+dx,GY+0.05,Z1+0.2);ob(0.05,1.03,0.05,STEEL,3.5+dx,GY+0.05,Z1+1.4);ob(0.05,0.05,1.25,STEEL,3.5+dx,GY+1.05,Z1+0.8);}
   /* --- 2층 (로드뷰: 큰 유리창 + 흰 틀 + 임대문의 종이) --- */
   ob(0.3,H,dB,UPL(dB,H),X1-0.15,y2,zcB);ob(wB,H,0.3,UPL(wB,H),cxB,y2,Z1-0.15);ob(0.3,H,dB,UPL(dB,H),X0+0.15,y2,zcB);ob(wB,H,0.3,WHT(wB,H),cxB,y2,Z0+0.15);   /* 2F: 2026.10~11 로드뷰 — 대종로·골목·동쪽 모두 밝은 흰 회색 패널 외벽 + 큰 유리창, 북쪽 골목 면=창문 없는 흰 타일 */
   bigWin(X1+0.02,-1.75,4.6,7.2,2.0,'e',skyMat,4,'임대문의');bigWin(X1+0.02,-1.75,13.5,7.6,2.0,'e',skyMat,4,'임대문의');
