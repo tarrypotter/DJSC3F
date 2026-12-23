@@ -680,6 +680,15 @@ blindTex.repeat.set(1,BL.len/0.11);
     for(const a of [-0.82,0.82])for(const b of [-1.4,1.4]){const w=cyl(0.33,0.33,0.24,M(0x1b1b1d),a,0.21,b,12,g);w.rotation.z=PI/2;}
     box(0.4,0.12,0.05,BM(0xf7f3dc),-0.55,0.5,2.2,g);box(0.4,0.12,0.05,BM(0xf7f3dc),0.55,0.5,2.2,g);
     box(0.4,0.1,0.05,BM(0xc8342a),-0.55,0.52,-2.2,g);box(0.4,0.1,0.05,BM(0xc8342a),0.55,0.52,-2.2,g);return g;};
+  /* 승합차(1박스 밴) — 앞쪽(+z)이 차머리, 뒷면에 원하는 글씨(lbl) */
+  const mkVan=(c,lbl)=>{const g=new THREE.Group();box(1.95,1.62,4.9,M(c),0,0.42,-0.05,g);box(1.86,0.78,0.9,M(c),0,0.42,2.3,g);
+    box(1.76,0.66,0.06,BM(0x2c3238),0,1.16,2.32,g);
+    for(const s of [-1,1])box(0.05,0.55,2.5,BM(0x2c3238),s*0.985,1.32,0.15,g);
+    for(const a of [-0.85,0.85])for(const b of [-1.55,1.55]){const w=cyl(0.35,0.35,0.24,M(0x1b1b1d),a,0.22,b,12,g);w.rotation.z=PI/2;}
+    box(0.34,0.14,0.05,BM(0xf7f3dc),-0.62,0.62,2.78,g);box(0.34,0.14,0.05,BM(0xf7f3dc),0.62,0.62,2.78,g);
+    box(0.28,0.3,0.05,BM(0xc8342a),-0.72,0.9,-2.52,g);box(0.28,0.3,0.05,BM(0xc8342a),0.72,0.9,-2.52,g);
+    if(lbl){const m=new THREE.Mesh(new THREE.PlaneGeometry(1.5,0.34),sign(lbl,'#f2f2f0','#c8322a',1.5,0.34));m.position.set(0,1.05,-2.52);m.rotation.y=PI;g.add(m);}
+    return g;};
   /* 앞 인도(z 18.5~22, 골목 입구 x −4.6~−0.2 에서 끊김) · 건너편 인도(z 34~37.5, 옆 골목 x −44~−42(폭 2m) 에서 끊김)
      남동쪽(−x) 연장: 대종로·인도·중앙분리대를 x −160까지 이어 옥계동 정류장(대종로 64-1)·카포스 한밭카인테리어(대종로 62)까지 담는다. */
   const SX0=-160, SX1=135;
@@ -737,7 +746,7 @@ blindTex.repeat.set(1,BL.len/0.11);
   /* 건너편 옆 골목(x −44~−42, 폭 2m) 바닥 — 횡단보도 x −44는 그대로 */
   pl(2,13,tmat(asphTex,0.5,3),-43.0,GY+0.012,40.5,-PI/2);
   /* 중앙분리대 — 화단 + 소나무 가로수 (로드뷰 IMG_1235·1236·rv4) : 횡단보도 4곳 자리를 비운 구간 */
-  const MDSEG=[[-157,-115],[-109,-88],[-41,-6.9],[0.2,103],[109,133]],MDz=28;   /* 정류장 앞 x −88~−47 구간은 화단 대신 노란 이중선·볼라드·낮은 펜스 */
+  const MDSEG=[[-140,-115],[-109,-88],[-41,-6.9],[0.2,103],[109,133]],MDz=28;   /* 정류장 앞 x −88~−47 구간은 화단 대신 노란 이중선·볼라드·낮은 펜스 · 아래쪽 끝은 x −140 너머가 차선만 보여 −140에서 끝냄(정확한 종료 지점 미확인) */
   /* 중앙분리대 화단 — 로드뷰(네이버 2026.11·카카오 2026.10·IMG_1236): 낮은 회녹색 관목이 빈틈없이 깔리고 꽃은 없음 */
   const hedgeC=[0x55684a,0x62745a,0x4a5c42,0x6d7a5a];
   for(const [a,b] of MDSEG){ob(b-a,0.22,1.3,M(0x8f8c84),(a+b)/2,GY+0.02,MDz);ob(b-a-0.6,0.07,1.02,M(0x46573c),(a+b)/2,GY+0.24,MDz);
@@ -749,7 +758,16 @@ blindTex.repeat.set(1,BL.len/0.11);
    for(const [ax,dir] of [[1.15,-1],[-7.8,1]]){const g=grp(ax,MDz,0,OUT);
      box(1.15,0.92,0.95,tmat(stripeTex,1.3,1),0,GY+0.14,0,g);
      box(0.22,0.34,0.72,M(0xf1c41b),0.5,GY+0.4,0,g);
-     const ar=new THREE.Mesh(new THREE.PlaneGeometry(0.56,0.56),new THREE.MeshBasicMaterial({map:chevTex}));ar.position.set(0.56,GY+0.6,0);ar.rotation.y=PI/2;g.add(ar);}}
+     const ar=new THREE.Mesh(new THREE.PlaneGeometry(0.56,0.56),new THREE.MeshBasicMaterial({map:chevTex}));ar.position.set(0.56,GY+0.6,0);ar.rotation.y=PI/2;g.add(ar);}
+   /* 위쪽 횡단보도(x +106) 중앙분리대 끝 — 노랑·검정 충격흡수대 + 파란 표지판('안전지대') 2기 */
+   for(const [ax,dir] of [[102.05,1],[109.95,-1]]){const g=grp(ax,MDz,0,OUT);
+     box(1.15,0.92,0.95,tmat(stripeTex,1.3,1),0,GY+0.14,0,g);
+     box(0.22,0.34,0.72,M(0xf1c41b),0.5,GY+0.4,0,g);
+     const ar=new THREE.Mesh(new THREE.PlaneGeometry(0.56,0.56),new THREE.MeshBasicMaterial({map:chevTex}));ar.position.set(0.56,GY+0.6,0);ar.rotation.y=PI/2;g.add(ar);
+     cyl(0.035,0.04,1.7,M(0x8a8f94),0,GY+0.92,0,8,g);
+     const bs=sign('안전지대','#1f5fd0','#ffffff',0.95,0.5);
+     for(const s of [-1,1]){const o=new THREE.Mesh(new THREE.PlaneGeometry(0.95,0.5),bs);o.position.set(s*0.03,GY+2.38,0);o.rotation.y=s>0?PI/2:-PI/2;g.add(o);}
+     box(0.05,0.54,1.0,M(0x1f5fd0),0,GY+2.11,0,g);}}
   /* 중앙분리대 끝 반사 볼라드(노랑·검정) */
   for(const ax of [2.4,-8.6]){cyl(0.11,0.13,0.95,M(0xe8b724),ax,GY+0.02,MDz,10,OUT);cyl(0.115,0.115,0.18,M(0x1b1d22),ax,GY+0.46,MDz,10,OUT);cyl(0.12,0.12,0.16,M(0xf4f4f0),ax,GY+0.78,MDz,10,OUT);}
   /* 정류장 앞 중앙분리대: 노란 이중선(이미 도로 중앙에 있음) + 검정·노랑 볼라드 + 낮은 펜스 */
@@ -759,7 +777,7 @@ blindTex.repeat.set(1,BL.len/0.11);
    for(let x2=-86;x2<-48;x2+=3.8)ob(0.06,0.22,0.06,M(0x3d4247),x2,GY+0.42,MDz-0.28);}
   /* 중앙분리대 소나무 — 로드뷰(네이버 2026.11·카카오 2026.10·IMG_1236): 갈색 줄기 위로 가지가 층층이 뻗고 올리브빛 잎이 달린 소나무 */
   const pineC=[0x4f6b3f,0x5d7a48,0x46603a,0x6b7f4d];
-  for(const x2 of [-152,-140,-128,-121,-100,-94,-35,-24,-14,-1.6,7,16,26,36,44,56,68,80,92,98,115,127]){
+  for(const x2 of [-128,-121,-100,-94,-35,-24,-14,-1.6,7,16,26,36,44,56,68,80,92,98,115,127]){
     const ph=(x2*0.37)%6.283;
     cyl(0.09,0.18,4.7,M(0x6a4b36),x2,GY+0.24,MDz,8,OUT);
     for(const [ty,tr,tx,tz,ang] of [[2.75,1.25,0.55,-0.15,0.4],[3.4,1.15,-0.5,0.25,2.6],[4.0,0.95,0.4,-0.2,4.4],[4.55,0.72,-0.15,0.15,1.3]]){
@@ -784,6 +802,15 @@ blindTex.repeat.set(1,BL.len/0.11);
   const POLE=M(0x596069),LAMP=BM(0xfff2c0);
   for(const x of [-132,-84,-60.8,-30,-8,14,36,58,86,118])for(const [z,d] of [[20.6,1],[35.4,-1]]){
     cyl(0.07,0.1,7.0,POLE,x,SWtop,z,8,OUT);ob(0.08,0.08,1.7,POLE,x,SWtop+6.95,z+d*0.85);ob(0.22,0.1,0.5,LAMP,x,SWtop+6.86,z+d*1.7);ob(0.28,0.05,0.56,M(0x3a3f45),x,SWtop+6.96,z+d*1.7);}
+  /* 80 앞 태극기 단 가로등 (건너편 인도 x 69.5) */
+  {const lx=69.5,lz=35.4;
+   cyl(0.07,0.1,7.0,POLE,lx,SWtop,lz,8,OUT);ob(0.08,0.08,1.7,POLE,lx,SWtop+6.95,lz-0.85);ob(0.22,0.1,0.5,LAMP,lx,SWtop+6.86,lz-1.7);ob(0.28,0.05,0.56,M(0x3a3f45),lx,SWtop+6.96,lz-1.7);
+   const ft=ctex(128,86,(c,w,h)=>{c.fillStyle='#f7f7f5';c.fillRect(0,0,w,h);
+     c.fillStyle='#cd2e3a';c.beginPath();c.arc(w/2,h/2,20,Math.PI,0);c.fill();c.fillStyle='#0047a0';c.beginPath();c.arc(w/2,h/2,20,0,Math.PI);c.fill();
+     c.fillStyle='#cd2e3a';c.beginPath();c.arc(w/2-10,h/2,10,0,7);c.fill();c.fillStyle='#0047a0';c.beginPath();c.arc(w/2+10,h/2,10,0,7);c.fill();
+     c.fillStyle='#1b1d22';for(const [dx,dy,a] of [[-38,-24,-0.6],[38,-24,0.6],[-38,24,0.6],[38,24,-0.6]]){c.save();c.translate(w/2+dx,h/2+dy);c.rotate(a);for(let k=-1;k<=1;k++)c.fillRect(-11,k*7-2.5,22,5);c.restore();}});
+   const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.05,0.7),new THREE.MeshBasicMaterial({map:ft,side:THREE.DoubleSide}));fl.position.set(lx+0.58,SWtop+5.2,lz+0.02);fl.rotation.y=0.15;OUT.add(fl);
+   cyl(0.025,0.025,0.9,M(0xd9d9d9),lx+0.1,SWtop+5.65,lz,6,OUT);}
   /* 전신주 + 전선 (로드뷰: 건물 앞을 가로지르는 검은 전선 다발) */
   const UP0=M(0x6d6a64),WIRE=BM(0x2d3135);
   for(const x of [-140,-118,-96,-74,-52,-30,-6,14,36,58,80,102,124]){
@@ -823,7 +850,7 @@ blindTex.repeat.set(1,BL.len/0.11);
     pl(w-0.6,1.0,sign(t,bg,fg,w-0.6,1.0),xc,GY+2.75,37.36,0,PI);
     ob(w-0.9,0.06,0.5,M(0x39424b),xc,GY+2.7,37.15);ob(0.25,h,0.25,M(0xcfc9bf),xc+w/2-0.14,GY,37.33);
     ob(w-1.1,0.05,0.68,M(0x5a616b),xc,GY+2.16,37.02);ob(w-1.3,0.12,0.1,M(0x8f959c),xc,GY,37.28);};
-  unitX(52.5,9,3,0xd7d7d2,'상가','#4a5560','#ffffff',false);         /* x 48~57 */
+  unitX(52.5,9,3,0xd7d7d2,'상가','#d84a8a','#ffffff',false);         /* x 48~57 분홍 간판 가게(이름 미확인 → '상가') */
   /* x 37.95~46.45: 미라클센터 (대종로 78) + 1층 'Grace' 카페 (짙은 빨강 차양) — 카카오 로드뷰 2026.10 */
   {ob(8.5,10.6,8,M(0xe6e3dc),42.2,GY,41.4);ob(8.8,0.35,8.3,M(0xa9a6a0),42.2,GY+10.6,41.4);
    for(let r=0;r<2;r++)for(const xx of [39.4,42.2,45.0]){pl(1.8,1.3,BM(0x4a5a6a),xx,GY+5.0+r*2.9,37.38,0,PI);ob(1.94,0.07,0.12,M(0xcfd2d4),xx,GY+4.27+r*2.9,37.36);}
@@ -1039,24 +1066,58 @@ blindTex.repeat.set(1,BL.len/0.11);
     box(0.34,0.62,0.9,M(0xe7e5e0),-7.0,GY+0.24,1.6,g);}
    ob(13.6,0.05,2.5,M(0x9a9a95),0,GY+0.01,-5.25);   /* 카포스 앞마당 — 도로 인도(37.5)와 가게(40.1) 사이 진입 여유 */
   }
-  /* x −146~−129: 카포스 옆 연분홍 벽돌 4층 건물 */
-  {ob(17,12.4,8,tmat(ctex(128,128,(c,W2,H2)=>{c.fillStyle='#d9a39a';c.fillRect(0,0,W2,H2);c.strokeStyle='rgba(255,240,235,.4)';c.lineWidth=2;
-      for(let y=0;y<=H2;y+=12){c.beginPath();c.moveTo(0,y);c.lineTo(W2,y);c.stroke();}for(let y=0;y<H2;y+=12)for(let x=((y/12)%2)*14;x<W2;x+=28){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+12);c.stroke();}}),4,3.4),-137.5,GY,41.4);
-   ob(17.3,0.35,8.3,M(0xb98b83),-137.5,GY+12.4,41.4);
+  /* x −146~−129: 카포스 옆 붉은 벽돌 4층 건물 — 1층 큰 '이태리' 간판 + 붉은 줄무늬 차양 (기존 '연분홍빌라' 이름·김밥사랑 간판 제거) */
+  {ob(17,12.4,8,tmat(brickTex,5,3.2),-137.5,GY,41.4);
+   ob(17.3,0.35,8.3,M(0x7a3e30),-137.5,GY+12.4,41.4);
    for(let r=0;r<4;r++)for(const xx of [-143.4,-137.5,-131.6]){
      const isDoor=(r===0&&xx===-137.5);
-     if(isDoor){pl(1.5,2.3,BM(0x3a3028),xx,GY+1.15,37.34,0,PI);pl(1.7,0.14,new THREE.MeshBasicMaterial({color:0x4a4038}).map?BM(0x4a4038):BM(0x4a4038),xx,GY+2.38,37.2,0,PI);box(2.1,0.12,0.54,M(0x8f7a70),xx,GY+2.55,37.56,OUT);}
-     else if(!(r===0&&xx===-143.4)){pl(2.1,1.25,BM(0x47545f),xx,GY+1.9+r*2.9,37.34,0,PI);box(2.26,0.09,0.12,M(0xf0e4de),xx,GY+1.25+r*2.9,37.3,OUT);box(0.09,1.25,0.12,M(0xf0e4de),xx-1.08,GY+1.9+r*2.9,37.3,OUT);box(0.09,1.25,0.12,M(0xf0e4de),xx+1.08,GY+1.9+r*2.9,37.3,OUT);}}
+     if(isDoor){pl(1.5,2.3,BM(0x3a3028),xx,GY+1.15,37.34,0,PI);box(2.1,0.12,0.54,M(0x8f7a70),xx,GY+2.55,37.56,OUT);}
+     else{pl(2.1,1.25,BM(0x47545f),xx,GY+1.9+r*2.9,37.34,0,PI);box(2.26,0.09,0.12,M(0xf0e4de),xx,GY+1.25+r*2.9,37.3,OUT);box(0.09,1.25,0.12,M(0xf0e4de),xx-1.08,GY+1.9+r*2.9,37.3,OUT);box(0.09,1.25,0.12,M(0xf0e4de),xx+1.08,GY+1.9+r*2.9,37.3,OUT);}}
+   for(const xx of [-143.4,-131.6])pl(2.3,1.85,glowW,xx,GY+1.15,37.36,0,PI);
+   /* 1층 '이태리' 큰 간판 + 붉은 줄무늬 차양 */
+   {const it=ctex(768,128,(c,w,h)=>{c.fillStyle='#f6f4ee';c.fillRect(0,0,w,h);c.fillStyle='#c8322a';c.font="900 100px 'Gothic A1',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('이태리',w/2,h/2+6);});
+    box(8.6,1.05,0.16,M(0xf2f0ea),-137.5,GY+2.85,37.52,OUT);
+    const o=new THREE.Mesh(new THREE.PlaneGeometry(8.4,0.95),new THREE.MeshBasicMaterial({map:it}));o.position.set(-137.5,GY+3.375,37.42);o.rotation.y=PI;OUT.add(o);
+    const stIt=ctex(128,32,(c,w,h)=>{for(let i=0;i<w;i+=16){c.fillStyle=(i/16)%2?'#f4f1ea':'#c8322a';c.fillRect(i,0,16,h);}});
+    box(16.4,0.3,1.0,tmat(stIt,5,1),-137.5,GY+2.48,37.05,OUT);}
    for(let r=1;r<4;r++)for(const zz of [39.6,43.2]){const o=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.15),BM(0x47545f));o.position.set(-129.02,GY+1.9+r*2.9,zz);o.rotation.y=PI/2;OUT.add(o);const o2=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.15),BM(0x47545f));o2.position.set(-145.98,GY+1.9+r*2.9,zz);o2.rotation.y=-PI/2;OUT.add(o2);}
-   /* 대종로 57 김밥사랑 (연분홍빌라 1층 왼쪽 칸) */
-   pl(3.2,0.8,sign('김밥사랑','#e07a1f','#ffffff',3.2,0.8),-143.4,GY+2.85,37.34,0,PI);
-   pl(3.2,1.8,glowW,-143.4,GY+1.15,37.36,0,PI);box(3.5,0.1,0.5,M(0x39424b),-143.4,GY+2.38,37.52,OUT);
    cyl(0.95,0.95,1.6,M(0xd6dadd),-143.5,GY+12.4,43.0,16,OUT);   /* 옥상 물탱크 */
-   box(0.7,0.6,0.5,M(0xe7e5e0),-130.2,GY+0.2,38.2,OUT);
-   pl(10.0,0.9,sign('연분홍빌라','#f4ebe6','#8a4a42',10.0,0.9),-137.5,GY+11.4,37.3,0,PI);}
-  unitX(-152,10,2,0xe6dcd0,'상가','#4a5560','#ffffff',false);
-  unitX(64,10,2,0xe6dcd0,'상가','#4a5560','#ffffff',false);
-  unitX(76,10,2,0xe9e2d4,'상가','#4a5560','#ffffff');
+   box(0.7,0.6,0.5,M(0xe7e5e0),-130.2,GY+0.2,38.2,OUT);}
+  /* x −154~−144: 대종로 58 (옥계동 50-23) — 흰 타일 4층, 파란 창틀, 1층 '대박수제만두'·'만니먹어도 돼지생막창'·'부산꼬장어' + '옥계중앙교회', 아래쪽(−x) 옆길 */
+  {const wt=ctex(128,128,(c,w,h)=>{c.fillStyle='#eef0ee';c.fillRect(0,0,w,h);c.strokeStyle='rgba(170,176,178,.55)';c.lineWidth=2;
+     for(let k=0;k<=w;k+=32){c.beginPath();c.moveTo(k,0);c.lineTo(k,h);c.stroke();c.beginPath();c.moveTo(0,k);c.lineTo(w,k);c.stroke();}
+     for(let i=0;i<60;i++){c.fillStyle='rgba(180,186,188,.08)';c.fillRect(rnd()*w,rnd()*h,14,3);}});
+   ob(10,12.4,8,tmat(wt,3,3.2),-149,GY,41.4);ob(10.3,0.35,8.3,M(0x9aa2a8),-149,GY+12.4,41.4);
+   for(let r=1;r<4;r++)for(const xx of [-152.4,-149,-145.6]){
+     pl(1.9,1.3,BM(0x5a6b7c),xx,GY+1.95+r*3.0,37.34,0,PI);
+     box(2.14,0.1,0.12,M(0x3a6fb0),xx,GY+1.28+r*3.0,37.30,OUT);box(2.14,0.1,0.12,M(0x3a6fb0),xx,GY+2.62+r*3.0,37.30,OUT);
+     box(0.1,1.44,0.12,M(0x3a6fb0),xx-1.05,GY+1.28+r*3.0,37.30,OUT);box(0.1,1.44,0.12,M(0x3a6fb0),xx+1.05,GY+1.28+r*3.0,37.30,OUT);}
+   for(const [sx,sw,t,bg,fg] of [[-152.2,3.2,'대박수제만두','#f2c81e','#1b1d22'],[-149.0,3.5,'만니먹어도 돼지생막창','#c8322a','#ffffff'],[-145.6,3.1,'부산꼬장어','#1f5a3a','#ffffff']]){
+     pl(sw-0.25,1.6,glowW,sx,GY+1.05,37.38,0,PI);
+     pl(sw-0.1,0.74,sign(t,bg,fg,sw-0.1,0.74),sx,GY+2.72,37.36,0,PI);
+     box(sw-0.15,0.05,0.46,M(0x39424b),sx,GY+2.32,37.18,OUT);}
+   box(1.0,2.05,0.1,M(0x353a40),-149,GY,37.31,OUT);
+   ob(5.8,0.82,0.16,M(0x2b3e52),-149.3,GY+3.45,37.44);
+   pl(5.6,0.72,sign('옥계중앙교회','#23406b','#ffffff',5.6,0.72),-149.3,GY+3.84,37.35,0,PI);
+   /* 아래쪽(−x) 옆길 */
+   pl(5.2,13.0,tmat(asphTex,1.4,3.4),-157.3,GY+0.012,44.0,-PI/2,0);}
+  /* x 58.5~80.5: 건너편 80 (옥계동 42-20) — 2층, 1층 노란/파란 간판 중고가전 가게 줄, 2층 '태광이앤씨'·'창성산업' */
+  {const st80=ctex(256,128,(c,w,h)=>{c.fillStyle='#e7e2d8';c.fillRect(0,0,w,h);c.fillStyle='#55626f';
+     for(let x=10;x<w;x+=44){c.fillRect(x,16,30,34);c.fillStyle='#b9b2a4';c.fillRect(x-3,54,36,5);c.fillStyle='#55626f';}
+     c.fillStyle='rgba(120,112,100,.25)';c.fillRect(0,0,w,4);});
+   const xc=69.5,W=22.0,H=6.2,zc=41.4;
+   ob(W-0.3,H,8,tmat(st80,3.0,2),xc,GY,zc);ob(W+0.1,0.32,8.2,M(0xb9b2a4),xc,GY+H,zc);
+   for(const [sx,sw,bg,fg] of [[61.5,4.6,'#f2c81e','#1b1d22'],[66.3,4.6,'#1f5fd0','#ffffff'],[71.1,4.6,'#f2c81e','#1b1d22'],[75.9,4.6,'#1f5fd0','#ffffff']]){
+     pl(sw-0.3,1.9,glowW,sx,GY+1.05,37.36,0,PI);
+     pl(sw-0.15,0.82,sign('중고가전',bg,fg,sw-0.15,0.82),sx,GY+2.78,37.34,0,PI);
+     box(sw-0.25,0.06,0.5,M(0x39424b),sx,GY+2.72,37.18,OUT);
+     box(0.95,2.05,0.1,M(0x353a40),sx,GY,37.33,OUT);}
+   for(const xx of [59.0,64.0,68.8,73.6,78.2])box(0.22,3.1,0.22,M(0xcfc9bf),xx,GY,37.33,OUT);
+   for(const [sx,sw,t,bg] of [[63.5,7.0,'태광이앤씨','#23406b'],[75.5,7.0,'창성산업','#1f6b6f']]){
+     ob(sw+0.2,0.82,0.16,M(0x2f3b48),sx,GY+3.45,37.44);
+     pl(sw,0.72,sign(t,bg,'#ffffff',sw,0.72),sx,GY+3.84,37.35,0,PI);}
+   for(const xx of [61.2,64.6,68.0,71.4,74.8,78.2]){pl(1.8,1.25,BM(0x4a5a6a),xx,GY+4.95,37.38,0,PI);ob(1.94,0.07,0.12,M(0xcfd2d4),xx,GY+4.27,37.36);}
+  }
   unitX(88,10,2,0xf0c9cf,'상가','#2f6db5','#ffffff');
   unitX(100,10,2,0xe6dcd0,'옥계상가','#4a5560','#ffffff');
   unitX(114,12,2,0xefe9df,'상가','#4a5560','#ffffff');
@@ -1233,6 +1294,15 @@ blindTex.repeat.set(1,BL.len/0.11);
    pl(3.8,1.8,glowW,-85.2,GY+1.15,18.36,0,0);pl(2.0,1.8,glowW,-81.9,GY+1.15,18.36,0,0);
    ob(4.6,0.06,0.56,M(0x39424b),-85.2,GY+2.32,18.5);
    ob(0.5,2.15,0.5,M(0x1f8a6c),-80.9,GY+0.02,20.3);pl(0.46,1.5,sign('+','#1f8a6c','#ffffff',0.46,1.5),-80.9,GY+1.2,20.58,0,0);
+   /* 앞 인도 자전거 거치대 + 자전거 4대 */
+   {const st=M(0x8f959c);
+    for(const zz of [19.0,19.55]){ob(6.6,0.06,0.06,st,-84.6,GY+0.42,zz);ob(6.6,0.04,0.04,st,-84.6,GY+0.72,zz);}
+    for(let k=0;k<7;k++)for(const zz of [19.0,19.55])ob(0.05,0.78,0.05,st,-87.7+k*1.05,GY,zz);
+    for(const [bx,bc] of [[-86.6,0x3b6ea5],[-85.4,0xc8322a],[-84.2,0x2f8f6a],[-83.0,0x4a4e55]]){const g=grp(bx,19.27,0,OUT);
+      for(const wxx of [-0.52,0.52]){const w=cyl(0.32,0.32,0.04,M(0x1f2124),wxx,GY+0.34,0,14,g);w.rotation.x=PI/2;}
+      box(0.78,0.045,0.045,M(bc),0,GY+0.66,0,g);box(0.05,0.28,0.05,st,-0.28,GY+0.68,0,g);box(0.26,0.06,0.1,M(0x1b1b1b),-0.28,GY+0.94,0,g);
+      box(0.05,0.33,0.05,st,0.36,GY+0.68,0,g);box(0.05,0.05,0.44,st,0.36,GY+1.0,0,g);
+      box(0.05,0.5,0.05,M(bc),-0.02,GY+0.36,0,g);}}
    box(0.5,0.62,0.9,M(0xe7e5e0),-88.25,GY+0.25,15.2,OUT);}
   /* 새마을금고(x −79)와 63(x −88)·61 사이 좁은 빈 터: 낮은 검은 철제 담장 + 정원수 */
   {ob(5.0,0.35,0.26,M(0xb2ada3),-90.8,GY,18.55);
@@ -1295,10 +1365,23 @@ blindTex.repeat.set(1,BL.len/0.11);
    const o=new THREE.Mesh(new THREE.PlaneGeometry(1.1,0.34),sign('공중전화','#12747b','#ffffff',1.1,0.34));o.position.set(0,GY+2.4,0.05);g.add(o);
    const o2=new THREE.Mesh(new THREE.PlaneGeometry(1.1,0.34),sign('공중전화','#12747b','#ffffff',1.1,0.34));o2.position.set(0,GY+2.4,-0.05);o2.rotation.y=PI;g.add(o2);
    box(0.34,0.5,0.2,M(0x2b3338),0.3,GY+1.05,0.32,g);box(0.34,0.5,0.2,M(0x2b3338),-0.3,GY+1.05,0.32,g);}
-  {ob(16,10.4,12,M(0xd3d6da),-146,GY,12.3);ob(16.3,0.36,12.3,M(0x9a9da2),-146,GY+10.4,12.3);
-   pl(12.2,0.95,sign('대종로빌딩','#1b1d22','#ffcf2e',12.2,0.95),-146,GY+7.9,18.32,0,0);
-   for(let r=0;r<2;r++)for(const xx of [-150,-146,-142])pl(1.8,1.3,BM(0x4a5a6a),xx,GY+4.3+r*2.9,18.36,0,0);
-   pl(12.0,2.0,glowW,-146,GY+1.15,18.36,0,0);}
+  /* 대종로 57 김밥사랑 — 우리 쪽 x≈−156로 이동(기존 건너편 −143.4에서) */
+  {ob(5.6,5.8,9.8,M(0xe8e2d6),-157.0,GY,13.4);ob(5.9,0.3,10.1,M(0x8f8a80),-157.0,GY+5.8,13.4);
+   pl(4.4,0.85,sign('김밥사랑','#e07a1f','#ffffff',4.4,0.85),-157.0,GY+2.85,18.34,0,0);
+   pl(4.2,1.75,glowW,-156.6,GY+1.15,18.36,0,0);
+   box(4.9,0.1,0.5,M(0x39424b),-157.0,GY+2.38,18.52,OUT);
+   box(1.0,2.05,0.1,M(0x353a40),-158.4,GY,18.36,OUT);}
+  /* 대종로 57 바로 위(옆) — 회색 돌벽 2층 + 큰 흰 간판 '대산할인마트' (기존 '대종로빌딩' x −146 자리 대체) */
+  {ob(16,6.8,12,tmat(ctex(128,128,(c,w,h)=>{c.fillStyle='#9a9b98';c.fillRect(0,0,w,h);
+      for(let y=0;y<h;y+=32){c.fillStyle='rgba(60,62,60,.35)';c.fillRect(0,y,w,2);c.fillStyle='rgba(255,255,255,.12)';c.fillRect(0,y+2,w,2);}
+      for(let y=0;y<h;y+=32)for(let x2=((y/32)%2)*32;x2<w;x2+=64){c.fillStyle='rgba(60,62,60,.28)';c.fillRect(x2,y,2,32);}
+      for(let i=0;i<50;i++){c.fillStyle='rgba(255,255,255,.05)';c.fillRect(rnd()*w,rnd()*h,12,3);}}),4,2.2),-146,GY,12.3);
+   ob(16.3,0.36,12.3,M(0x7b7d7a),-146,GY+6.8,12.3);
+   box(13.0,1.45,0.2,M(0xf6f5f1),-146,GY+4.85,18.36,OUT);
+   pl(12.6,1.3,sign('대산할인마트','#f6f5f1','#1f3d6b',12.6,1.3),-146,GY+5.58,18.46,0,0);
+   for(const xx of [-150.5,-146,-141.5]){pl(1.9,1.25,BM(0x4a5a6a),xx,GY+3.55,18.36,0,0);ob(2.04,0.07,0.12,M(0xcfd2d4),xx,GY+2.86,18.38);}
+   pl(13.4,2.0,glowW,-146,GY+1.15,18.36,0,0);
+   box(1.2,2.2,0.12,M(0x2e3b46),-149.2,GY,18.39,OUT);box(1.2,2.2,0.12,M(0x2e3b46),-142.8,GY,18.39,OUT);}
 
   /* ===================== 북쪽(Z0) = 주차장 마당 + 자성교회 (모암로7번길 117 — 카카오 로드뷰 2026.10) ===================== */
   /* 마당 주변 시멘트 바닥·골목 북쪽 연장·교회 진입로 */
@@ -1391,7 +1474,7 @@ blindTex.repeat.set(1,BL.len/0.11);
    box(1.1,0.35,1.1,M(0xb9b6ae),W/2-1.3,GY+Hh,0,g);
    box(0.20,2.9,0.20,M(0xf6f6f3),W/2-1.3,GY+Hh+0.35,0,g);box(1.45,0.20,0.20,M(0xf6f6f3),W/2-1.3,GY+Hh+2.5,0,g);}
 
-  /* ===================== 동쪽(EX 밖) = 이웃 집들: 75-1 · 75(파란 지붕) · 115 · 77 섬김주간보호센터·솔트커뮤니케이션즈 ===================== */
+  /* ===================== 동쪽(EX 밖) = 이웃 집들: 75-1 · 75(파란 지붕) · 75 앞 담장 · 115 · 77 섬김주간보호센터(초록 정면·진입로·흰 2층) · 79 삼성중고센터 · 79-1 울엄마해장 · 옆길 · 83 영빈관 ===================== */
   {const g=grp(25.2,3.6,0,OUT);box(6,4.2,5.4,M(0xdedad0),0,GY,0,g);
    const sh=new THREE.Shape();sh.moveTo(-5.4/2-0.3,0);sh.lineTo(5.4/2+0.3,0);sh.lineTo(0,1.1);sh.lineTo(-5.4/2-0.3,0);
    const rg=new THREE.ExtrudeGeometry(sh,{depth:6.6,bevelEnabled:false});rg.translate(0,0,-3.3);
@@ -1403,12 +1486,75 @@ blindTex.repeat.set(1,BL.len/0.11);
    const r=new THREE.Mesh(rg,tmat(ctex(128,128,(c,W2,H2)=>{c.fillStyle='#2d6fb8';c.fillRect(0,0,W2,H2);for(let y=0;y<H2;y+=12){c.fillStyle='rgba(16,48,90,.35)';c.fillRect(0,y,W2,2);}for(let x2=0;x2<W2;x2+=14){c.fillStyle='rgba(255,255,255,.14)';c.fillRect(x2,0,2,H2);}}),4,1,{side:THREE.DoubleSide}));r.rotation.y=PI/2;r.position.y=GY+h;g.add(r);   /* 파란 지붕 */
    for(const [wz,ww] of [[-2.4,1.2],[0.3,1.5],[2.7,1.0]]){box(0.05,1.16,ww+0.18,M(0x2d6fb8),-w/2-0.02,GY+1.1,wz,g);box(0.06,1.0,ww,M(0x445b70),-w/2-0.03,GY+1.18,wz,g);}   /* 서쪽 파란 창틀 창 */
    box(0.06,1.9,1.3,M(0x5a3b28),-w/2-0.04,GY,-2.4,g);}
+  /* 75 앞 인도: 콘크리트 담장(1.5m) + 안쪽 나무 2그루 */
+  {const cwt=tmat(ctex(128,64,(c,W2,H2)=>{c.fillStyle='#b7b5af';c.fillRect(0,0,W2,H2);c.strokeStyle='rgba(90,88,84,.35)';c.lineWidth=2;for(let k=0;k<=W2;k+=32){c.beginPath();c.moveTo(k,0);c.lineTo(k,H2);c.stroke();}for(let i=0;i<26;i++){c.fillStyle='rgba(120,118,112,.12)';c.fillRect(rnd()*W2,rnd()*H2,12,3);}}),5,1);
+   ob(9.0,1.45,0.24,cwt,25.2,GY,18.2);ob(9.3,0.14,0.4,M(0x8f8d87),25.2,GY+1.45,18.2);
+   ob(0.42,1.65,0.42,M(0x9d9b95),20.9,GY,18.2);ob(0.5,0.12,0.5,M(0x7f7d78),20.9,GY+1.65,18.2);
+   tree(22.8,16.7);tree(27.6,16.8);}
   {const x=29.8,z=-7.0;ob(8.2,6.4,8.4,M(0xe8e6e0),x,GY,z);ob(8.5,0.28,8.7,M(0xb9b5ab),x,GY+6.4,z);
    for(let r=0;r<2;r++){pl(2.6,1.1,BM(0x54687a),x-4.12,GY+1.5+r*3.0,z-2.4,0,-PI/2);pl(2.6,1.1,BM(0x54687a),x-4.12,GY+1.5+r*3.0,z+2.4,0,-PI/2);}
    pl(3.2,0.55,sign('115','#e8e6e0','#5a5a5a',3.2,0.55),x-4.24,GY+6.72,z,0,-PI/2);}
-  {const x=42,z=8.5;ob(10,9.2,9,tmat(brickTex,2,2),x,GY,z);ob(10.4,0.35,9.4,M(0x9a8f80),x,GY+9.2,z);   /* 77 섬김주간보호센터·솔트커뮤니케이션즈(벽돌) */
-   pl(7.5,1.05,sign('섬김주간보호센터','#ffffff','#2f6db5',7.5,1.05),x-5.03,GY+8.0,z,0,-PI/2);
-   pl(6.0,0.85,sign('솔트커뮤니케이션즈','#2b3e52','#ffffff',6.0,0.85),x-5.03,GY+6.75,z,0,-PI/2);}
+  /* ===== 77 섬김주간보호센터 (기존 위치 x≈41 유지) — 대종로(+z) 보는 짙은 초록 낮은 정면 + 흰 글씨, 벽돌 화단·관목·흰 세로 간판, +x 옆 진입로(흰 승합차)·안쪽 흰 2층 ===== */
+  {const gf=ctex(256,128,(c,w,h)=>{c.fillStyle='#1e4a36';c.fillRect(0,0,w,h);for(let k=0;k<=w;k+=32){c.fillStyle='rgba(6,22,14,.4)';c.fillRect(k,0,2,h);}for(let y=0;y<=h;y+=64){c.fillStyle='rgba(255,255,255,.05)';c.fillRect(0,y,w,1);}for(let i=0;i<50;i++){c.fillStyle='rgba(255,255,255,.03)';c.fillRect(rnd()*w,rnd()*h,10,2);}});
+   ob(9.9,3.3,3.2,tmat(gf,4,1),41.45,GY,16.7);ob(10.15,0.24,3.45,M(0x152e22),41.45,GY+3.3,16.7);
+   pl(7.4,0.9,sign('섬김주간보호센터','#1e4a36','#ffffff',7.4,0.9),41.45,GY+2.32,18.34,0,0);
+   box(1.35,2.1,0.08,M(0x1b3f31),40.7,GY,18.34,OUT);for(const s of [-1,1])pl(0.52,1.9,new THREE.MeshBasicMaterial({color:0x3f6b5e}),40.7+s*0.33,GY+0.2,18.39,0,0);
+   pl(2.2,1.25,BM(0x3a5a52),43.6,GY+1.12,18.35,0,0);
+   /* 인도 쪽 붉은 벽돌 화단 + 관목 */
+   for(const [bx,bw] of [[38.25,3.1],[43.65,4.4]]){ob(bw,0.48,0.62,tmat(brickTex,Math.max(1,Math.round(bw/1.4)),0.6),bx,GY,18.72);ob(bw+0.08,0.07,0.7,M(0x8a4a3c),bx,GY+0.48,18.72);
+     for(let k=0;k<Math.round(bw/0.55);k++){const sx=bx-bw/2+0.35+k*0.55;const c=new THREE.Mesh(new THREE.SphereGeometry(0.3,7,5),M(k%3?0x4f7a46:0x5e8b50));c.position.set(sx,GY+0.78,18.72);c.scale.set(1.1,0.8,0.9);OUT.add(c);}}
+   /* 흰 세로 간판 */
+   {const vt=ctex(96,512,(c,w,h)=>{c.fillStyle='#f6f6f3';c.fillRect(0,0,w,h);c.fillStyle='#1e4a36';c.font="900 62px 'Gothic A1',sans-serif";c.textAlign='center';c.textBaseline='middle';['섬','김','주','간','보','호','센','터'].forEach((ch,i)=>c.fillText(ch,w/2,40+i*61));});
+    box(0.58,2.5,0.2,M(0xf6f6f3),46.2,GY,18.95,OUT);const o=new THREE.Mesh(new THREE.PlaneGeometry(0.52,2.42),new THREE.MeshBasicMaterial({map:vt}));o.position.set(46.2,GY+1.25,19.06);OUT.add(o);}
+   /* +x 옆 진입로(아스팔트) + 흰 승합차 */
+   pl(5.6,9.0,tmat(asphTex,1.6,2.6),49.5,GY+0.012,13.95,-PI/2);
+   {const g=mkVan(0xf3f4f1,'섬김주간보호');g.position.set(49.5,GY+0.02,13.4);g.rotation.y=PI;OUT.add(g);}
+   /* 진입로 안쪽 흰 2층 건물 */
+   {ob(13.2,6.4,7.1,M(0xf1f0ec),44.9,GY,5.95);ob(13.5,0.3,7.4,M(0xb9b7b2),44.9,GY+6.4,5.95);
+    for(const xx of [40.6,44.3,48.0])pl(1.55,1.25,BM(0x4a5a6a),xx,GY+4.72,9.52,0,0);
+    for(const xx of [40.6,44.3])pl(1.55,1.35,BM(0x4a5a6a),xx,GY+1.5,9.52,0,0);
+    box(1.15,2.1,0.1,M(0x4a3a30),49.2,GY,9.54,OUT);box(1.5,0.1,0.56,M(0x8f8a80),49.2,GY+2.3,9.8,OUT);
+    for(const yy of [GY+1.5,GY+4.7]){const o=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.2),BM(0x4a5a6a));o.position.set(51.52,yy,5.95);o.rotation.y=PI/2;OUT.add(o);}}}
+  /* ===== 79 삼성중고센터 (옥계동 41-2 · x≈64) — 베이지 2층, 1층 노란 간판, 앞마당 흰 소형차·트럭 ===== */
+  {const beige=ctex(128,128,(c,w,h)=>{c.fillStyle='#d8c9ad';c.fillRect(0,0,w,h);c.strokeStyle='rgba(120,100,70,.22)';c.lineWidth=2;for(let k=0;k<=w;k+=32){c.beginPath();c.moveTo(k,0);c.lineTo(k,h);c.stroke();}for(let k=0;k<=h;k+=32){c.beginPath();c.moveTo(0,k);c.lineTo(w,k);c.stroke();}for(let i=0;i<40;i++){c.fillStyle='rgba(255,255,255,.06)';c.fillRect(rnd()*w,rnd()*h,16,3);}});
+   ob(11,7.2,9.2,tmat(beige,3,2),64,GY,9.6);ob(11.3,0.32,9.5,M(0x9a8f7a),64,GY+7.2,9.6);
+   pl(8.8,1.95,glowW,64,GY+1.18,14.24,0,0);
+   pl(7.8,1.0,sign('삼성중고센터','#f2c81e','#1b1d22',7.8,1.0),64,GY+2.9,14.24,0,0);
+   box(1.1,2.1,0.1,M(0x3a3d42),64,GY,14.26,OUT);
+   for(const xx of [60.6,64,67.4]){pl(1.65,1.25,BM(0x4a5a6a),xx,GY+5.05,14.24,0,0);box(1.8,0.08,0.12,M(0xcfc7b4),xx,GY+4.32,14.2,OUT);}
+   for(const yy of [GY+1.4,GY+4.9]){const o=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.2),BM(0x4a5a6a));o.position.set(69.52,yy,9.6);o.rotation.y=PI/2;OUT.add(o);}
+   /* 앞마당 */
+   pl(18.5,4.2,M(0xb7b5ae),62.25,GY+0.008,16.3,-PI/2);
+   {const g=mkCar(0xf4f5f3);g.position.set(60.9,GY+0.03,16.5);g.rotation.y=PI/2;g.scale.set(0.86,0.92,0.86);OUT.add(g);}
+   {const tk=new THREE.Group();box(1.8,1.05,4.2,M(0xf4f3ef),0,0.32,0,tk);box(1.72,1.05,1.4,M(0xe7e8e6),0,0.32,2.1,tk);box(1.6,0.5,0.06,M(0x3a4a58),0,1.2,2.78,tk);
+    for(const a of [-0.82,0.82])for(const b of [-1.3,1.6]){const w=cyl(0.33,0.33,0.24,M(0x1b1b1d),a,0.22,b,12,tk);w.rotation.z=PI/2;}
+    tk.position.set(67.5,GY+0.02,16.5);tk.rotation.y=-PI/2;OUT.add(tk);}}
+  /* ===== 79-1 울엄마해장 대전직영점 (대종로 79-1) — 79와 83 사이 회색 건물, 1층 빨간 간판 + 세로 간판 ===== */
+  {const gray=ctex(128,128,(c,w,h)=>{c.fillStyle='#b7bbc0';c.fillRect(0,0,w,h);c.strokeStyle='rgba(70,74,80,.25)';c.lineWidth=2;for(let k=0;k<=w;k+=32){c.beginPath();c.moveTo(k,0);c.lineTo(k,h);c.stroke();}for(let k=0;k<=h;k+=32){c.beginPath();c.moveTo(0,k);c.lineTo(w,k);c.stroke();}});
+   ob(14,9.4,12.6,tmat(gray,4.5,2.6),78.5,GY,11.6);ob(14.3,0.34,12.9,M(0x6e7278),78.5,GY+9.4,11.6);
+   pl(7.2,1.85,glowW,78.5,GY+1.15,17.94,0,0);
+   pl(7.0,1.0,sign('울엄마해장','#c8322a','#ffffff',7.0,1.0,'대전직영점'),78.5,GY+2.86,17.94,0,0);
+   box(1.1,2.1,0.1,M(0x3a3028),78.5,GY,17.96,OUT);
+   for(let r=0;r<2;r++)for(const xx of [74.4,78.5,82.6]){pl(1.7,1.25,BM(0x4a5a6a),xx,GY+4.9+r*2.9,17.94,0,0);box(1.85,0.08,0.12,M(0xcfd2d6),xx,GY+4.15+r*2.9,17.9,OUT);}
+   /* 세로 간판(빨강) */
+   {const vt=ctex(96,420,(c,w,h)=>{c.fillStyle='#c8322a';c.fillRect(0,0,w,h);c.fillStyle='#ffffff';c.font="900 66px 'Gothic A1',sans-serif";c.textAlign='center';c.textBaseline='middle';['울','엄','마','해','장'].forEach((ch,i)=>c.fillText(ch,w/2,46+i*82));});
+    box(0.7,3.1,0.22,M(0xc8322a),72.0,GY+2.6,18.02,OUT);const o=new THREE.Mesh(new THREE.PlaneGeometry(0.64,3.0),new THREE.MeshBasicMaterial({map:vt}));o.position.set(72.0,GY+4.15,18.14);OUT.add(o);}
+   /* 건물 동쪽 옆면 창 */
+   for(const yy of [GY+1.5,GY+4.5,GY+7.3]){const o=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.2),BM(0x4a5a6a));o.position.set(85.52,yy,11.6);o.rotation.y=PI/2;OUT.add(o);}}
+  /* ===== 옆길(79-1 과 83 사이, 폭 추정) ===== */
+  pl(13.5,30,tmat(asphTex,4,8),93.25,GY+0.010,3.5,-PI/2);
+  /* ===== 83 영빈관 (중국집, 대종로 83 · x≈107, 1~2층 분홍 건물) — 1·2층 '영빈관' 간판 하나씩, 앞 주차 차량·초록 수거함 ===== */
+  {const pink=ctex(128,128,(c,w,h)=>{c.fillStyle='#e3b6ba';c.fillRect(0,0,w,h);c.strokeStyle='rgba(150,95,100,.22)';c.lineWidth=2;for(let y=0;y<=h;y+=24){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}for(let i=0;i<40;i++){c.fillStyle='rgba(255,255,255,.07)';c.fillRect(rnd()*w,rnd()*h,14,3);}});
+   ob(12.4,6.4,11.9,tmat(pink,4,2),106.8,GY,11.95);ob(12.7,0.3,12.2,M(0xa87d81),106.8,GY+6.4,11.95);
+   pl(7.6,1.85,glowW,106.8,GY+1.15,17.92,0,0);
+   pl(6.6,1.0,sign('영빈관','#c8322a','#ffffff',6.6,1.0),106.8,GY+2.82,17.92,0,0);
+   pl(6.0,0.9,sign('영빈관','#b0261f','#ffe27a',6.0,0.9),106.8,GY+5.72,17.92,0,0);
+   box(1.15,2.1,0.1,M(0x3a2f28),106.8,GY,17.94,OUT);
+   for(const xx of [103.8,106.8,109.8]){pl(1.55,1.15,BM(0x4a5a6a),xx,GY+4.25,17.92,0,0);box(1.7,0.07,0.12,M(0xd8c9c9),xx,GY+3.6,17.88,OUT);}
+   for(const yy of [GY+1.5,GY+4.4]){const o=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.2),BM(0x4a5a6a));o.position.set(113.02,yy,11.95);o.rotation.y=PI/2;OUT.add(o);}
+   /* 앞 주차 차량(도로변) + 초록 수거함(인도) */
+   {const g=mkCar(0xdfe2e5);g.position.set(110.8,GY+0.03,23.25);g.rotation.y=PI/2;OUT.add(g);}
+   {ob(1.05,1.05,0.75,M(0x2f8a5a),111.3,GY+0.14,19.05);ob(1.12,0.1,0.82,M(0x1f6944),111.3,GY+1.19,19.05);pl(0.7,0.28,sign('의류수거','#1f6944','#ffffff',0.7,0.28),111.3,GY+0.72,19.43,0,0);}}
 
   /* ===================== 뒤쪽 2열 건물 (길 건너 상가 뒤) + 먼 동네 ===================== */
   const hm=[M(0xeeeae2),M(0xe2d6c2),M(0xd6d9dc),M(0xc9b49a)];
@@ -1422,7 +1568,7 @@ blindTex.repeat.set(1,BL.len/0.11);
       const wb=new THREE.Mesh(new THREE.PlaneGeometry(1.1,0.9),GL2);wb.position.set(s*w/4,GY+f*2.9+1.5,-d/2-0.03);wb.rotation.y=PI;g.add(wb);}};
   [[-56,-8,9,8,2,0,0],[-94,-10,9,8,2,0.05,1],[-118,-8,8,8,2,0,2],[-58,-26,9,8,3,0,3],[-62,-44,9,7,2,0,1],
    [-12,-52,9,8,2,0.1,2],[8,-52,9,8,3,0,0],[28,-48,8,7,2,0,1],[-30,-48,8,7,2,-0.05,3],[46,-24,9,8,2,0,2],[36,-22,9,8,2,0,3],
-   [52,-16,9,8,2,0,0],[54,4,8,8,2,0.05,1],[54,12,8,7,2,0,2],[-72,-26,9,8,2,0,0],[74,-20,9,8,2,0,1],
+   [52,-16,9,8,2,0,0],[-72,-26,9,8,2,0,0],[74,-20,9,8,2,0,1],
    [-70,54,9,8,2,0,0],[-50,58,9,8,2,0,2],[-30,56,9,8,2,0,1],[-10,56,9,8,2,0,3],[12,54,9,7,2,0,1],
    [54,50,9,8,2,0,0],[70,44,9,8,2,0,3],[74,58,9,8,2,0,1],[-90,54,9,8,2,0,2],
    [2,-43,9,8,2,0,1],[22,-42,9,8,2,0,2],[40,-44,9,8,2,0,0]
@@ -1443,6 +1589,7 @@ blindTex.repeat.set(1,BL.len/0.11);
   for(let i=0;i<26;i++){const a=i/26*PI*2,r=72+(i*37%11),h=8+(i*53%17);const x=10+Math.cos(a)*r,z=10+Math.sin(a)*r;
     if(x<-30&&z>-36&&z<58)continue;   /* 연장한 대종로·앞 인도 남동쪽(새마을금고·옥계세탁) 자리는 비움 */
     if(x>-30&&x<98&&z>-98&&z<-27)continue;   /* 북서쪽 모암로13번길·금릉빌리지·집들 자리는 비움 */
+    if(i===0||i===1)continue;   /* 새 79~83 건물 자리(82,10)·도로 위(83.8,28.2) 비움 */
     ob(10+(i*7%6),h,10,M([0xc9ccd0,0xbfc4c9,0xd3cfc7][i%3]),x,GY,z,a);}
   /* 멀리 보이는 아파트 (3층 창가 사진 IMG_1143·1150·1151: 서쪽 골목 너머 붉은 지붕 뒤 흰-연두 아파트, 남쪽 멀리 타워) — 안개와 무관하게 흐릿하게 */
   {const haze=(c)=>new THREE.MeshBasicMaterial({color:c,fog:false});
@@ -1451,7 +1598,7 @@ blindTex.repeat.set(1,BL.len/0.11);
      for(let xx=-w/2+1.4;xx<w/2-0.5;xx+=2.3){box(1.0,h*0.78,0.06,haze(0x93c1c2),xx,GY+h*0.14,d/2+0.05,g);box(1.0,h*0.78,0.06,haze(0x93c1c2),xx,GY+h*0.14,-d/2-0.05,g);}
      box(1.6,1.6,0.25,haze(0xbccdce),0,GY+h+2.2,d/2+0.2,g);};
    tower(-66,70,16,12,44,0.1);tower(-82,64,14,12,38,-0.15);   /* 솔빛아파트 쪽 (남서 멀리) */
-   tower(92,6,16,12,46,0);tower(100,-12,14,12,38,0.1);        /* 은혜아파트 쪽 (동북 멀리) */
+   tower(112,-6,16,12,46,0);tower(125,-18,14,12,38,0.1);        /* 은혜아파트 쪽 (동북 멀리) — 새 83 영빈관·옆길 뒤로 비켜 섬 */
    /* 금릉빌리지 (모암로13번길 105 · 옥계동 35-9 — 카카오 로드뷰 2026.10: 흰 타일, 1층 필로티 주차장 + 주거 4층 = 5층 약 14m, 평지붕 난간, 주차장 입구 위 큰 글씨 간판) — x ≈ +57, z ≈ −66
       진입 골목(모암로13번길) z −34 에서 진입로를 따라 북쪽으로 → 필로티 주차장. 옆 빌라들은 시야를 가리지 않게 좌우로 비켜 세족 */
    {const vm=(c)=>new THREE.MeshBasicMaterial({color:c,fog:false});
@@ -1511,13 +1658,14 @@ blindTex.repeat.set(1,BL.len/0.11);
   c1(-12.8,-4.45,-16.9,18.5);                                   /* A동 (골목 서쪽) */
   /* 동쪽(75·115·77 쪽)과 도로 건너편 건물 안은 못 들어감 */
   c1(18.25,140,-40,18.45);
-  c1(-140,-12.9,-40,18.45);
+  c1(-160,-12.9,-40,18.45);
   c1(-175,175,37.25,70);
   /* 중앙분리대 */
   for(const [a,b] of MDSEG)c1(a,b,27.3,28.7);
   /* 가로수·가로등·전신주·버스정류장 */
   for(const [x,z] of TREES)c1(x-0.3,x+0.3,z-0.3,z+0.3);
   for(const x of [-132,-84,-60.8,-30,-8,14,36,58,86,118]){c1(x-0.18,x+0.18,20.42,20.78);c1(x-0.18,x+0.18,35.22,35.58);}
+  c1(69.32,69.68,35.22,35.58);   /* 80 앞 태극기 단 가로등 */
   for(const x of [-140,-118,-96,-74,-52,-30,-6,14,36,58,80,102,124])c1(x-0.22,x+0.22,20.75,21.25);
   c1(-57.7,-53.3,20.0,21.2);c1(-81.2,-76.8,34.8,36.0);          /* 옥계동 정류장 20970(x−52)·20980(x−79) */
   for(const xc of XWC){c1(xc-3.2,xc-2.8,20.9,21.6);c1(xc+2.8,xc+3.2,34.4,35.1);}
