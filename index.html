@@ -1076,8 +1076,8 @@ blindTex.repeat.set(1,BL.len/0.11);
    for(const xx of [-143.4,-131.6])pl(2.3,1.85,glowW,xx,GY+1.15,37.36,0,PI);
    /* 1층 '이태리' 큰 간판 + 붉은 줄무늬 차양 */
    {const it=ctex(768,128,(c,w,h)=>{c.fillStyle='#f6f4ee';c.fillRect(0,0,w,h);c.fillStyle='#c8322a';c.font="900 100px 'Gothic A1',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('이태리',w/2,h/2+6);});
-    box(8.6,1.05,0.16,M(0xf2f0ea),-137.5,GY+2.85,37.52,OUT);
-    const o=new THREE.Mesh(new THREE.PlaneGeometry(8.4,0.95),new THREE.MeshBasicMaterial({map:it}));o.position.set(-137.5,GY+3.375,37.42);o.rotation.y=PI;OUT.add(o);
+    box(8.6,1.05,0.16,M(0xf2f0ea),-137.5,GY+2.85,37.46,OUT);
+    const o=new THREE.Mesh(new THREE.PlaneGeometry(8.4,0.95),new THREE.MeshBasicMaterial({map:it}));o.position.set(-137.5,GY+3.375,37.36);o.rotation.y=PI;OUT.add(o);
     const stIt=ctex(128,32,(c,w,h)=>{for(let i=0;i<w;i+=16){c.fillStyle=(i/16)%2?'#f4f1ea':'#c8322a';c.fillRect(i,0,16,h);}});
     box(16.4,0.3,1.0,tmat(stIt,5,1),-137.5,GY+2.48,37.05,OUT);}
    for(let r=1;r<4;r++)for(const zz of [39.6,43.2]){const o=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.15),BM(0x47545f));o.position.set(-129.02,GY+1.9+r*2.9,zz);o.rotation.y=PI/2;OUT.add(o);const o2=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.15),BM(0x47545f));o2.position.set(-145.98,GY+1.9+r*2.9,zz);o2.rotation.y=-PI/2;OUT.add(o2);}
@@ -1299,10 +1299,10 @@ blindTex.repeat.set(1,BL.len/0.11);
     for(const zz of [19.0,19.55]){ob(6.6,0.06,0.06,st,-84.6,GY+0.42,zz);ob(6.6,0.04,0.04,st,-84.6,GY+0.72,zz);}
     for(let k=0;k<7;k++)for(const zz of [19.0,19.55])ob(0.05,0.78,0.05,st,-87.7+k*1.05,GY,zz);
     for(const [bx,bc] of [[-86.6,0x3b6ea5],[-85.4,0xc8322a],[-84.2,0x2f8f6a],[-83.0,0x4a4e55]]){const g=grp(bx,19.27,0,OUT);
-      for(const wxx of [-0.52,0.52]){const w=cyl(0.32,0.32,0.04,M(0x1f2124),wxx,GY+0.34,0,14,g);w.rotation.x=PI/2;}
+      for(const wxx of [-0.52,0.52]){const w=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.035,6,18),M(0x1f2124));w.position.set(wxx,GY+0.34,0);g.add(w);}
       box(0.78,0.045,0.045,M(bc),0,GY+0.66,0,g);box(0.05,0.28,0.05,st,-0.28,GY+0.68,0,g);box(0.26,0.06,0.1,M(0x1b1b1b),-0.28,GY+0.94,0,g);
       box(0.05,0.33,0.05,st,0.36,GY+0.68,0,g);box(0.05,0.05,0.44,st,0.36,GY+1.0,0,g);
-      box(0.05,0.5,0.05,M(bc),-0.02,GY+0.36,0,g);}}
+      box(0.05,0.5,0.05,M(bc),-0.02,GY+0.36,0,g);box(0.5,0.04,0.04,M(bc),-0.27,GY+0.42,0,g);box(0.46,0.04,0.04,M(bc),0.2,GY+0.62,0,g);}}
    box(0.5,0.62,0.9,M(0xe7e5e0),-88.25,GY+0.25,15.2,OUT);}
   /* 새마을금고(x −79)와 63(x −88)·61 사이 좁은 빈 터: 낮은 검은 철제 담장 + 정원수 */
   {ob(5.0,0.35,0.26,M(0xb2ada3),-90.8,GY,18.55);
