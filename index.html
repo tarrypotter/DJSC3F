@@ -71,7 +71,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #elPanel.on{display:flex}
 #elBtns{display:grid;grid-template-columns:repeat(2,52px);gap:8px}
 #elBtns button,#elClose{min-height:44px;border-radius:22px;font-weight:700}
-#bCafe{background:rgba(233,189,148,.95);color:#17120c;font-weight:800}
+#btns #bCafe{background:rgba(233,189,148,.95);color:#17120c;font-weight:800}
 /* ===== 카페 키오스크 · 태블릿 (확대 캠) ===== */
 #kv{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:radial-gradient(125% 95% at 50% 44%,rgba(14,16,21,.5),rgba(5,6,9,.96));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .26s ease}
 #kv.on{display:flex}#kv.show{opacity:1}
@@ -2892,11 +2892,12 @@ function loadDrinks(){let a=[];try{a=JSON.parse(sessionStorage.getItem('djsc3f.d
 function freeSpot(){for(let i=0;i<SPOTS.length;i++)if(!DR.some(d=>d.st==='ready'&&d.sp===i||d===BREW&&d.sp===i))return i;return -1;}
 const nearCtr=()=>CURF===3&&Math.hypot(pl.x-Math.max(CTR.x0,Math.min(CTR.x1,pl.x)),pl.z-Math.max(CTR.z0,Math.min(CTR.z1,pl.z)))<1.75;
 function takeDrink(d,quiet){if(HELD||!d)return false;HELD=d;d.st='held';S.remove(d.g);cam.add(d.g);d.g.position.set(HX(),-0.3,-0.55);d.g.rotation.set(0,0,0);d.sip=0;
-  if(!quiet){tone(520,0,.08,.03);toast(d.food?'디저트를 들었어요':'음료를 들었어요 · 마시거나 원하는 곳에 내려놓을 수 있어요');saveDrinks();}return true;}
+  if(!quiet){tone(520,0,.08,.03);if(isEmpty(d))returnHint(d);else toast(d.food?'디저트를 들었어요':'음료를 들었어요 · 마시거나 원하는 곳에 내려놓을 수 있어요');saveDrinks();}return true;}
 function takeCup(){return takeDrink(DR.find(d=>d.st==='ready'));}
 function tableNear(){if(CURF!==3)return null;let best=null,bd=9;for(const t of TABLES.concat(CTRT)){const nx=Math.max(t.x0,Math.min(pl.x-Math.sin(pl.yaw)*.45,t.x1)),nz=Math.max(t.z0,Math.min(pl.z-Math.cos(pl.yaw)*.45,t.z1)),dd=Math.hypot(nx-pl.x,nz-pl.z);if(dd<bd){bd=dd;best={t,nx,nz};}}return bd<1.0?best:null;}
 const CTRT=[{x0:1.75,x1:2.35,z0:2.86,z1:2.92,h:CTY}];
-function putDrink(b){const d=HELD;if(!d||!b)return;let x=b.nx,z=b.nz;for(let k=0;k<12&&DR.some(o=>o!==d&&(o.st==='placed'||o.st==='ready')&&Math.hypot(o.g.position.x-x,o.g.position.z-z)<.1);k++){x=Math.max(b.t.x0,Math.min(b.t.x1,b.nx+Math.cos(k*2.4)*(.1+k*.02)));z=Math.max(b.t.z0,Math.min(b.t.z1,b.nz+Math.sin(k*2.4)*(.1+k*.02)));}
+function putDrink(b){const d=HELD;if(!d||!b)return;if(isEmpty(d)&&CURF===3&&b.nx>CTR.x0&&b.nx<CTR.x1+.6&&b.nz>CTR.z0&&b.nz<CTR.z1+.05&&b.t.h>1){dropDrink();return;}   /* 빈 컵을 카운터에 놓으면 반납 */
+  let x=b.nx,z=b.nz;for(let k=0;k<12&&DR.some(o=>o!==d&&(o.st==='placed'||o.st==='ready')&&Math.hypot(o.g.position.x-x,o.g.position.z-z)<.1);k++){x=Math.max(b.t.x0,Math.min(b.t.x1,b.nx+Math.cos(k*2.4)*(.1+k*.02)));z=Math.max(b.t.z0,Math.min(b.t.z1,b.nz+Math.sin(k*2.4)*(.1+k*.02)));}
   HELD=null;d.st='placed';cam.remove(d.g);S.add(d.g);d.g.position.set(x,b.t.h,z);d.g.rotation.set(0,rnd()*6,0);tone(240,0,.06,.05);saveDrinks();}
 function placedNear(){if(HELD)return null;let b=null,bd=1.45;for(const d of DR)if(d.st==='placed'){const p=d.g.position,dy=cam.position.y-p.y,r=Math.hypot(p.x-pl.x,p.z-pl.z);if(dy>-.7&&dy<2&&r<bd){bd=r;b=d;}}return b;}
 /* 바라보는 곳에 내려놓기: 식탁·선반·바닥·계단·길 — 어느 층, 어디든 (대표님 #112971) */
@@ -2913,12 +2914,18 @@ function aimSpot(){
 function putAim(){const q=HELD&&aimSpot();if(!q){if(HELD)toast('여기에는 내려놓을 수 없어요');return;}putDrink({t:{x0:q.x-.14,x1:q.x+.14,z0:q.z-.14,z1:q.z+.14,h:q.y+.001},nx:q.x,nz:q.z});}
 const HX=()=>{const w=Math.tan(cam.fov*PI/360)*.55*cam.aspect;return cam.aspect<.8?-w*.3:Math.min(.24,w*.6);};   /* 세로 화면에서도 든 컵이 보이게 */
 function sipDrink(){const d=HELD;if(!d||d.sip>0)return;d.sip=1.5;snd();}
-function dropDrink(){const d=HELD;if(!d)return;HELD=null;cam.remove(d.g);DR.splice(DR.indexOf(d),1);toast('빈 컵을 치웠어요');saveDrinks();}
+/* 빈 컵은 카페 카운터에 반납 (대표님 #113518) */
+const isEmpty=d=>!!d&&d.lv<=.03, vessel=d=>d&&d.food?'빈 접시':'빈 컵';
+function dropDrink(){const d=HELD;if(!d)return;HELD=null;cam.remove(d.g);DR.splice(DR.indexOf(d),1);tone(520,0,.08,.04);toast(vessel(d)+'을 반납했어요'.replace('을',d.food?'를':'을'));bubbleSay('감사합니다! 맛있게 드셨어요?',2600);saveDrinks();}
+function returnHint(d){const v=vessel(d)+(d&&d.food?'는':'은');toast(CURF===4||CURF<3?v+' 3층 카페 카운터에 반납해 주세요':v+' 카페 카운터에 반납해 주세요 · 여기서 약 '+Math.max(1,Math.round(Math.hypot(pl.x-2.9,pl.z-3)))+'m');}
+{const g=new THREE.Group();g.position.set(3.86,CTY,2.74);g.userData.keep=true;                       /* 반납 쟁반 + 안내판 */
+ box(0.34,0.012,0.24,M(0x3b2a20),0,0,0,g);for(const z of [-.115,.115])box(0.34,0.026,0.01,M(0x2a1d16),0,0,z,g);for(const x of [-.165,.165])box(0.01,0.026,0.24,M(0x2a1d16),x,0,0,g);
+ box(0.24,0.13,0.012,M(0x2a1d16),0,0.012,-.09,g);const p=new THREE.Mesh(new THREE.PlaneGeometry(0.225,0.115),new THREE.MeshBasicMaterial({map:ctex(256,131,(c,w,h)=>{c.fillStyle='#fffaf0';c.fillRect(0,0,w,h);c.fillStyle='#1b1a17';c.textAlign='center';c.textBaseline='middle';c.font="800 46px 'Gothic A1',sans-serif";c.fillText('빈 컵 반납',w/2,h*.38);c.fillStyle='#8a5a2b';c.font="700 25px 'Gothic A1',sans-serif";c.fillText('여기에 놓아 주세요',w/2,h*.74);})}));p.position.set(0,.077,-.083);g.add(p);S.add(g);}
 INTER.push({x:0,z:0,r:1.35,all:true,dyn:()=>HELD?tableNear():null,label:()=>HELD&&HELD.food?'접시 내려놓기':'컵 내려놓기',act:b=>putDrink(b)});
 INTER.push({x:0,z:0,r:1.2,all:true,dyn:()=>placedNear(),label:d=>d.food?'접시 들기':'컵 들기',act:d=>takeDrink(d)});
 /* 노란 버튼과 별개로 뜨는 카페 버튼들 — 의자에 앉지 않아도, 앉아 있어도 쓸 수 있음 */
 function auxActs(){const a=[];
-  if(HELD){const e=HELD.lv<=.03;a.push(e?[HELD.food?'빈 접시 치우기':'빈 컵 치우기',dropDrink]:[HELD.food?'한 입 먹기':'한 모금 마시기',sipDrink]);a.push(['내려놓기',()=>{const t=pl.sit&&tableNear();t?putDrink(t):putAim();}]);}
+  if(HELD){const e=HELD.lv<=.03;a.push(e?(nearCtr()?[vessel(HELD)+' 반납하기',dropDrink]:[vessel(HELD)+' 반납 안내',()=>returnHint(HELD)]):[HELD.food?'한 입 먹기':'한 모금 마시기',sipDrink]);a.push(['내려놓기',()=>{const t=pl.sit&&tableNear();t?putDrink(t):putAim();}]);}
   else if(pl.sit){const p=placedNear();if(p)a.push([p.food?'접시 들기':'컵 들기',()=>takeDrink(placedNear())]);}
   if(nearCtr()){if(!HELD&&DR.some(d=>d.st==='ready'))a.push(['음료 받기',takeCup]);a.push(['카운터에서 주문',()=>openKiosk()]);}
   return a;}
@@ -2947,7 +2954,7 @@ function updateDrinks(dt,t){
   }
   pourM.visible=jug.visible=!!pour;if(pourG)pourG.gain.value+=((pour?.045:0)-pourG.gain.value)*Math.min(1,dt*10);
   for(const d of DR){if(!d.steam.length)continue;const on=d.lv>.05&&(d.st!=='brew'||d.lv>.5);for(const p of d.steam){const k=(t*.35+p.userData.o)%1;p.visible=on;p.position.set(Math.sin(k*5+p.userData.o*9)*.008,d.y0+d.hh*d.lv+.015+k*.11,Math.cos(k*4)*.005);p.scale.setScalar(.022+k*.05);p.material.opacity=on?.34*Math.sin(k*PI):0;}}
-  if(HELD){const d=HELD;if(!(d.sip>0))d.g.position.x=HX();if(d.sip>0){const was=d.sip;d.sip-=dt;const k=Math.sin(Math.max(0,Math.min(1,(1.5-d.sip)/1.5))*PI);d.g.position.set(HX()*(1-.92*k),-.3+(d.food?.14:.13)*k,-.55+.24*k);d.g.rotation.x=d.food?0:.75*k;if(was>.75&&d.sip<=.75){setLv(d,d.lv<=.26?0:d.lv-.2);tone(d.food?180:150,0,.12,.05);saveDrinks();}if(d.sip<=0){d.g.position.set(HX(),-.3,-.55);d.g.rotation.x=0;if(d.lv<=.03)toast(d.food?'다 먹었어요':'다 마셨어요');auxKey='';}}}
+  if(HELD){const d=HELD;if(!(d.sip>0))d.g.position.x=HX();if(d.sip>0){const was=d.sip;d.sip-=dt;const k=Math.sin(Math.max(0,Math.min(1,(1.5-d.sip)/1.5))*PI);d.g.position.set(HX()*(1-.92*k),-.3+(d.food?.14:.13)*k,-.55+.24*k);d.g.rotation.x=d.food?0:.75*k;if(was>.75&&d.sip<=.75){setLv(d,d.lv<=.26?0:d.lv-.2);tone(d.food?180:150,0,.12,.05);saveDrinks();}if(d.sip<=0){d.g.position.set(HX(),-.3,-.55);d.g.rotation.x=0;if(isEmpty(d)){nearCtr()?toast((d.food?'다 먹었어요':'다 마셨어요')+' · 카운터에 반납해 주세요'):returnHint(d);}auxKey='';}}}
   cup.state=BREW||DQ.length?'brew':DR.some(d=>d.st==='ready')?'ready':HELD?'held':DR.length?'placed':'none';
   updateAux();
 }
