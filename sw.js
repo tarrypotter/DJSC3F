@@ -9,3 +9,5 @@ self.addEventListener('fetch',e=>{
   e.respondWith(fetch(r,nav?{cache:'no-cache'}:undefined).then(x=>{if(x.ok||x.type==='opaque'){const c=x.clone();e.waitUntil(caches.open(C).then(k=>k.put(key,c)));}return x;})
     .catch(()=>caches.open(C).then(k=>k.match(key)).then(x=>x||Response.error())));
 });
+/* 음료 알림을 누르면 열려 있는 화면으로 돌아감 */
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{const c=l.find(c=>c.url.startsWith(self.registration.scope));return c?c.focus():self.clients.openWindow(self.registration.scope);}));});

@@ -67,6 +67,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #hint{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:9px 14px;font-size:13px;color:#e8e4da;text-align:center;max-width:min(92vw,460px);transition:opacity .6s}
 #toast{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);padding:12px 18px;font-weight:600;font-size:15px;opacity:0;transition:opacity .3s;text-align:center}
 #toast.on{opacity:1}
+#say{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);max-width:78vw;width:max-content;padding:12px 18px;border-radius:18px;background:rgba(255,255,255,.97);color:#1b1a17;font-weight:800;font-size:15.5px;line-height:1.4;text-align:center;opacity:0;transition:opacity .25s;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#say::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-top-color:rgba(255,255,255,.97);border-bottom:0}
+#say.on{opacity:1}#toast.on+#say.on{top:47%}
 #elPanel{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:none;pointer-events:auto;flex-direction:column;gap:8px;padding:12px;align-items:center}
 #elPanel.on{display:flex}
 #elBtns{display:grid;grid-template-columns:repeat(2,52px);gap:8px}
@@ -167,6 +170,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #kban{position:absolute;left:50%;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 68px);transform:translateX(-50%) translateY(14px);max-width:min(92vw,520px);padding:11px 16px;border-radius:14px;background:rgba(18,21,28,.92);border:1px solid rgba(233,189,148,.32);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:13.5px;line-height:1.4;color:#f6f3ec;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:12;text-align:center}
 #kban.on{opacity:1;transform:translateX(-50%) translateY(0)}
 #kban b{color:#f6dcc2;margin-right:7px}
+#kban,#say,#toast{word-break:keep-all}
+@media (max-width:600px){#kban{left:12px;max-width:calc(100vw - 196px);transform:translateY(14px)}#kban.on{transform:none}}
 #kban .sub{display:block;margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#cfcac0;line-height:1.45;font-weight:400}
 @media (max-width:820px){.ks-body{flex-direction:column}.ks-left{flex:1 1 52%;min-height:0}.ks-right{width:auto;flex:1 1 48%;min-height:0;max-height:none;border-left:0;border-top:1px solid rgba(255,255,255,.09)}.ks-tier{display:none}.ks-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));padding:8px 11px 14px}.ks-item{min-height:76px;padding:10px}.ks-item b{font-size:12.5px}.ks-cats{padding:8px 11px 2px}.ks-line{padding:7px 0}.ks-note{display:none}}
 @media (max-height:560px){.ks-name span{display:none}.ks-total b{font-size:16px}.ks-order{min-height:40px}.ks-top{padding:8px 12px}}
@@ -201,6 +206,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <button id="bBlind" aria-pressed="true">블라인드</button>
       <button id="bMap">🗺️ 지도</button>
       <button id="bCafe">📱 폰 주문</button>
+      <button id="bBoss">😊 F 사장님</button>
       <button id="bWarp" aria-expanded="false">구역 이동</button>
     </div>
     <div id="warp" class="chip"></div>
@@ -211,6 +217,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div id="hint" class="chip">왼쪽을 드래그해 걷고, 오른쪽을 드래그해 둘러보세요</div>
   <div id="kban"></div>
   <div id="toast" class="chip"></div>
+  <div id="say"></div>
   <div id="elPanel" class="chip"><b>엘리베이터</b><div id="elBtns"></div><button type="button" id="elClose">닫기</button></div>
   <div id="aux"></div>
   <button id="act"></button>
@@ -2619,7 +2626,7 @@ function bigFridge(x,z,yaw){
   box(3.25,1.02,0.68,pf,3.225,0,2.64); box(3.35,0.05,0.78,M(0x5a2d1d),3.225,1.02,2.64); col(1.6,4.85,2.3,2.98);
   box(1.85,1.02,0.68,pf,5.775,0,2.64); box(1.9,0.05,0.78,M(0x5a2d1d),5.75,1.02,2.64); col(4.85,6.7,2.3,2.98);   /* 일자 카운터 (사진 IMG_1192) */
   box(0.4,0.012,0.3,M(0x1d1d1f),3.35,1.07,2.72);box(0.7,0.006,0.42,M(0xc8683c),4.25,1.07,2.7);box(0.35,0.02,0.18,STEEL,3.85,1.07,2.45);
-  box(0.09,0.09,0.09,M(0xf2e6a8),3.0,1.07,2.6);cyl(0.04,0.035,0.12,WHITE,2.8,1.07,2.6,12);
+  box(0.09,0.09,0.09,M(0xf2e6a8),3.0,1.07,2.6);
   const mb=new THREE.Mesh(new THREE.PlaneGeometry(0.26,0.36),new THREE.MeshBasicMaterial({map:ctex(130,180,(g)=>{g.fillStyle='#fff';g.fillRect(0,0,130,180);g.fillStyle='#3a6fd8';g.font="800 22px 'Gothic A1',sans-serif";g.textAlign='center';g.fillText('COFFEE',65,28);g.fillStyle='#333';g.font="11px 'Gothic A1',sans-serif";g.textAlign='left';['아메리카노','카페라떼','바닐라라떼','유자차','아이스티','핫초코'].forEach((t,i)=>g.fillText(t,12,56+i*20));g.strokeStyle='#111';g.lineWidth=6;g.strokeRect(0,0,130,180);})}));
   mb.position.set(2.45,1.26,2.85);mb.rotation.y=0.2;S.add(mb);
   box(1.05,0.72,0.66,WHITE,1.08,0,2.64); col(0.55,1.6,2.3,2.98);
@@ -2629,7 +2636,7 @@ function bigFridge(x,z,yaw){
   for(let k=0;k<5;k++)cyl(0.035,0.035,0.18,M(0xf07a2a),0.71+k*0.17,0.75,2.78,10);
   for(let k=0;k<4;k++)cyl(0.05,0.05,0.1,M(0x3a2414),0.76+k*0.22,1.03,2.58,10);
   const bar=grp(3.05,2.14,0);
-  const bBody=M(0x33373e), bApron=M(0xe8e1d3), bSkin=M(0xe0b992), bCap=M(0x24272c);
+  const bBody=M(0x33373e), bApron=new THREE.MeshLambertMaterial({color:0xe8e1d3}), bSkin=M(0xe0b992), bCap=M(0x24272c);
   cyl(0.17,0.16,0.9,bBody,0,0,0,14,bar);
   cyl(0.19,0.18,0.48,bBody,0,0.9,0,14,bar);
   const apron=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.206,0.54,16,1,true,-PI/2,PI),bApron);apron.position.set(0,0.99,0);bar.add(apron);
@@ -2637,6 +2644,13 @@ function bigFridge(x,z,yaw){
   for(const s of [-1,1]){const a=cyl(0.052,0.048,0.44,bBody,s*0.2,0.72,0.03,10,bar);a.rotation.z=s*0.1;}
   const hd=new THREE.Mesh(new THREE.SphereGeometry(0.13,16,12),bSkin);hd.position.set(0,1.5,0.01);bar.add(hd);
   const cap=new THREE.Mesh(new THREE.SphereGeometry(0.136,14,10,0,Math.PI*2,0,Math.PI/2),bCap);cap.position.set(0,1.52,0.01);bar.add(cap);
+  /* 얼굴: F 사장님(웃는 눈·볼터치·크림 앞치마) / T 사장님(치켜든 눈썹·일자 입·검은 앞치마) */
+  {const fg=new THREE.Group();fg.position.set(0,1.5,.01);bar.add(fg);const ink=new THREE.MeshBasicMaterial({color:0x1d1a18});
+   for(const s of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.013,10,8),ink);e.position.set(s*.045,-.012,.121);fg.add(e);}
+   const br=[-1,1].map(s=>{const b=box(.046,.0095,.01,ink,s*.047,.009,.127,fg);return b;}),
+     ck=[-1,1].map(s=>{const c=new THREE.Mesh(new THREE.CircleGeometry(.018,14),new THREE.MeshBasicMaterial({color:0xf0907e,transparent:true,opacity:.7}));c.position.set(s*.073,-.045,.108);c.rotation.y=s*.55;fg.add(c);return c;}),
+     sm=new THREE.Mesh(new THREE.TorusGeometry(.03,.0052,6,16,PI),ink),fl=box(.05,.008,.008,ink,0,-.066,.117,fg);sm.rotation.z=PI;sm.position.set(0,-.045,.121);fg.add(sm);
+   bar.userData.mood=T=>{br.forEach((b,i)=>{const s=i?1:-1;b.rotation.z=T?s*.5:-s*.18;b.position.y=T?.012:.02;});ck.forEach(c=>c.visible=!T);sm.visible=!T;fl.visible=T;fl.rotation.z=T?.12:0;bApron.color.setHex(T?0x26282c:0xe8e1d3);};}
   DYN.push(bar);BARISTA=bar;
   stool(2.55,3.4,0xe8c11c,0);stool(3.3,3.4,0x222225,0);stool(4.3,3.4,0xe8c11c,0);
   /* 카페 비상문 왼쪽(판매대 뒤) 스탠드 에어컨 (대표님 #34353) — 벽과 구분되게 회색 그릴·통풍구 */
@@ -2683,14 +2697,7 @@ function bigFridge(x,z,yaw){
   TABLET={center:new THREE.Vector3(3.8,1.07+0.34,2.70+0.03),normal:new THREE.Vector3(0,Math.sin(TTILT),Math.cos(TTILT)),w:TW2,h:TH2};
   INTER.push({x:3.86,z:3.46,r:1.95,label:()=>!HELD&&DR.some(d=>d.st==='ready')?'음료 받기':'카페 주문',act:()=>{!HELD&&DR.some(d=>d.st==='ready')?takeCup():openKiosk();},face:true});
 }
-/* 카운터 위 컵 소품: 아이스 컵 3개 · 핫 컵 2개 (진열대 앞) */
-{
-  for(const [x,z,y,r] of [[2.28,2.86,1.07,0.4],[2.44,2.95,1.07,-0.7],[2.62,2.84,1.07,1.4]]){const c=icedCup();c.position.set(x,y,z);c.rotation.y=r;S.add(c);}
-  for(const [x,z] of [[4.6,2.62],[4.74,2.7]]){const c=hotCup();c.position.set(x,1.07,z);S.add(c);}
-  const t=new THREE.Mesh(new THREE.BoxGeometry(0.36,0.012,0.26),M(0x2a2c30));t.position.set(2.45,1.07,2.9);S.add(t);
-  col(2.25,2.65,2.78,3.02);
-}
-
+/* 카운터 위 장식용 컵은 치움 — 손님 음료만 올라오게 (대표님) */
 
 /* ---------- HALL: 접이식 테이블 180×75cm 기준 3줄 ----------
    영상 기준: 서쪽 창가에서 동쪽(주방)으로 길게 뻗은 3줄, 줄마다 가운데가 끊겨 있고
@@ -2943,7 +2950,26 @@ const HX=()=>{const w=Math.tan(cam.fov*PI/360)*.55*cam.aspect;return cam.aspect<
 function sipDrink(){const d=HELD;if(!d||d.sip>0)return;d.sip=1.5;snd();}
 /* 빈 컵은 카페 카운터에 반납 (대표님 #113518) */
 const isEmpty=d=>!!d&&d.lv<=.03, vessel=d=>d&&d.food?'빈 접시':'빈 컵';
-function dropDrink(){const d=HELD;if(!d)return;HELD=null;cam.remove(d.g);DR.splice(DR.indexOf(d),1);tone(520,0,.08,.04);toast(vessel(d)+'을 반납했어요'.replace('을',d.food?'를':'을'));bubbleSay('감사합니다! 맛있게 드셨어요?',2600);saveDrinks();}
+/* 반납한 컵은 사장님이 집어서 분리수거함에 넣는다 — 카운터에 빈 컵이 남지 않음 */
+const RET=[],BIN={x:2.02,z:1.42},TRAY=[3.86,2.77];let TIDY=null;
+{const g=new THREE.Group();g.position.set(BIN.x,0,BIN.z);g.userData.keep=true;[['종이','#2f6db5'],['플라스틱','#2f9e63'],['일반','#6b7078']].forEach(([n,c],i)=>{const x=(i-1)*.3,cm=M(parseInt(c.slice(1),16));
+  box(.27,.62,.27,M(0xe9eaec),x,0,0,g);box(.28,.05,.28,cm,x,.62,0,g);box(.15,.012,.09,M(0x15171b),x,.67,0,g);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(.23,.12),new THREE.MeshBasicMaterial({map:labelTex(n,c,'#ffffff',192,100,54)}));p.position.set(x,.42,.137);g.add(p);});S.add(g);col(BIN.x-.45,BIN.x+.45,BIN.z-.15,BIN.z+.15).keep=true;}
+function toReturn(d){const k=RET.length;d.st='ret';if(d.g.parent)d.g.parent.remove(d.g);S.add(d.g);d.g.rotation.set(0,rnd()*6,0);d.g.position.set(TRAY[0]+((k%3)-1)*.095,CTY+.013,TRAY[1]+(k>2?.07:0));RET.push(d);shadowTouch(d);}
+function updateTidy(dt,t){const b=BARISTA;if(!b)return false;
+  for(let i=DR.length-1;i>=0;i--){const d=DR[i],p=d.g.position;if(d.st==='placed'&&isEmpty(d)&&Math.abs(p.y-CTY)<.06&&p.x>CTR.x0&&p.x<CTR.x1+.9&&p.z>CTR.z0&&p.z<CTR.z1+.1){DR.splice(i,1);toReturn(d);saveDrinks();}}
+  if(!TIDY){if(BREW||!RET.length)return false;TIDY={d:RET[0],s:0,t:0};}
+  const T=TIDY,go=(x,z,v)=>{const dx=x-b.position.x,dz=z-b.position.z,r=Math.hypot(dx,dz),k=Math.min(r,v*dt);if(r>.02){b.position.x+=dx/r*k;b.position.z+=dz/r*k;b.position.y=Math.abs(Math.sin(t*9))*.025;}return r<.05;},
+    face=a=>{let q=((a-b.rotation.y+PI)%(2*PI)+2*PI)%(2*PI)-PI;b.rotation.y+=q*Math.min(1,dt*9);},
+    carry=()=>{const a=b.rotation.y;T.d.g.position.set(b.position.x+Math.sin(a)*.27,1.0,b.position.z+Math.cos(a)*.27);};
+  T.t+=dt;
+  if(T.s===0){face(Math.atan2(T.d.g.position.x-b.position.x,.5));if(go(T.d.g.position.x-.05,2.14,1.1)&&T.t>.9){T.s=1;T.t=0;T.from=T.d.g.position.clone();tone(300,0,.05,.04);}}
+  else if(T.s===1){face(0);b.position.y=0;const k=Math.min(1,T.t/.45),p=T.d.g.position;const tx=b.position.x+Math.sin(b.rotation.y)*.27,tz=b.position.z+Math.cos(b.rotation.y)*.27;p.set(T.from.x+(tx-T.from.x)*k,T.from.y+(1.0-T.from.y)*k+Math.sin(k*PI)*.08,T.from.z+(tz-T.from.z)*k);if(k>=1){T.s=2;T.t=0;R.shadowMap.needsUpdate=true;}}
+  else if(T.s===2){const bx=BIN.x+(T.d.food?.3:T.d.iced?0:-.3);const ok=go(bx,BIN.z+.5,1.1);face(ok?PI:Math.atan2(bx-b.position.x,BIN.z+.5-b.position.z));carry();if(ok&&T.t>.6&&Math.abs(Math.cos(b.rotation.y)+1)<.02){T.s=3;T.t=0;T.from=T.d.g.position.clone();T.to=bx;}}
+  else if(T.s===3){b.position.y=0;const k=Math.min(1,T.t/.5),p=T.d.g.position;p.set(T.from.x+(T.to-T.from.x)*k,T.from.y+Math.sin(k*PI)*.12-(T.from.y-.5)*k*k,T.from.z+(BIN.z-T.from.z)*k);T.d.g.rotation.x=-k*1.6;if(k>=1){S.remove(T.d.g);RET.splice(RET.indexOf(T.d),1);if(CURF===3){tone(170,0,.09,.06);tone(120,.07,.1,.05);}if(!RET.length&&CURF===3)bubbleSay(line('done'),2400);T.s=RET.length?9:4;T.t=0;}}
+  else if(T.s===4){if(go(BX0,2.14,1.1)){b.position.z=2.14;T.s=9;}face(0);}
+  if(T.s===9)TIDY=null;return true;}
+function dropDrink(){const d=HELD;if(!d)return;HELD=null;cam.remove(d.g);DR.splice(DR.indexOf(d),1);toReturn(d);tone(520,0,.08,.04);toast(vessel(d)+'을 반납했어요'.replace('을',d.food?'를':'을'));bubbleSay(line('ret'),2600);saveDrinks();}
 function returnHint(d){const v=vessel(d)+(d&&d.food?'는':'은');toast(CURF===4||CURF<3?v+' 3층 카페 카운터에 반납해 주세요':v+' 카페 카운터에 반납해 주세요 · 여기서 약 '+Math.max(1,Math.round(Math.hypot(pl.x-2.9,pl.z-3)))+'m');}
 {const g=new THREE.Group();g.position.set(3.86,CTY,2.74);g.userData.keep=true;                       /* 반납 쟁반 + 안내판 */
  box(0.34,0.012,0.24,M(0x3b2a20),0,0,0,g);for(const z of [-.115,.115])box(0.34,0.026,0.01,M(0x2a1d16),0,0,z,g);for(const x of [-.165,.165])box(0.01,0.026,0.24,M(0x2a1d16),x,0,0,g);
@@ -2955,14 +2981,15 @@ function auxActs(){const a=[];
   if(HELD){const e=HELD.lv<=.03;a.push(e?(nearCtr()?[vessel(HELD)+' 반납하기',dropDrink]:[vessel(HELD)+' 반납 안내',()=>{returnHint(HELD);navTo(PLACES[0],true);}]):[HELD.food?'한 입 먹기':'한 모금 마시기',sipDrink]);a.push(['내려놓기',()=>{const t=pl.sit&&tableNear();t?putDrink(t):putAim();}]);}
   else if(pl.sit){const p=placedNear();if(p)a.push([p.food?'접시 들기':'컵 들기',()=>takeDrink(placedNear())]);}
   if(nearCtr()){if(!HELD&&DR.some(d=>d.st==='ready'))a.push(['음료 받기',takeCup]);a.push(['카운터에서 주문',()=>openKiosk()]);}
+  else if(!HELD&&!pl.sit&&readyList().length&&!(ROUTE&&ROUTE.to===PLACES[0]))a.push(['☕ 음료 가지러 가기',()=>navTo(PLACES[0])]);
   return a;}
 let auxKey=null;
 function updateAux(){const a=started&&!kvBusy()?auxActs():[],k=a.map(x=>x[0]).join('|');if(k===auxKey)return;auxKey=k;const el=$('aux');el.innerHTML='';a.forEach(([t,f],i)=>{const b=document.createElement('button');b.type='button';b.append(t);if(i===0&&matchMedia('(pointer:fine)').matches){const q=document.createElement('kbd');q.textContent='Q';b.append(q);}b.onclick=()=>{f();auxKey=null;};el.append(b);});}
 const ease=k=>k<=0?0:k>=1?1:k*k*(3-2*k), seg=(t,a,b)=>ease((t-a)/(b-a));
 function updateDrinks(dt,t){
   if(BX0===null&&BARISTA)BX0=BARISTA.position.x;
-  if(!BREW&&DQ.length&&freeSpot()>=0){const q=DQ.shift();BREW=makeDrink(q.id,q.opt);BREW.st='brew';BREW.sp=freeSpot();BREW.g.position.set(BREWP[0],CTY,BREWP[1]);BREW.g.scale.setScalar(.01);if(BREW.lid)BREW.lid.visible=false;if(!BREW.food)BREW.liq.material=liqMat(BREW.q.b);DR.push(BREW);S.add(BREW.g);
-    bubbleSay((KSMENU_BY[q.id]||{}).name+(BREW.food?' 담고 있어요':' 만들고 있어요…'),3600);}
+  if(!BREW&&!TIDY&&DQ.length&&freeSpot()>=0){const q=DQ.shift();BREW=makeDrink(q.id,q.opt);BREW.st='brew';BREW.sp=freeSpot();BREW.g.position.set(BREWP[0],CTY,BREWP[1]);BREW.g.scale.setScalar(.01);if(BREW.lid)BREW.lid.visible=false;if(!BREW.food)BREW.liq.material=liqMat(BREW.q.b);DR.push(BREW);S.add(BREW.g);
+    bubbleSay(BREW.food?(KSMENU_BY[q.id]||{}).name+' 담고 있어요':line('make',(KSMENU_BY[q.id]||{}).name),3600);}
   let pour=null;
   if(BREW){const d=BREW,q=d.q;d.t+=dt;const T=d.t;d.g.scale.setScalar(Math.max(.01,seg(T,0,.35)));let end;
     if(d.food)end=1.4;
@@ -2981,7 +3008,7 @@ function updateDrinks(dt,t){
   }
   pourM.visible=jug.visible=!!pour;if(pourG)pourG.gain.value+=((pour?.045:0)-pourG.gain.value)*Math.min(1,dt*10);
   for(const d of DR){if(!d.steam.length)continue;const on=d.lv>.05&&(d.st!=='brew'||d.lv>.5);for(const p of d.steam){const k=(t*.35+p.userData.o)%1;p.visible=on;p.position.set(Math.sin(k*5+p.userData.o*9)*.008,d.y0+d.hh*d.lv+.015+k*.11,Math.cos(k*4)*.005);p.scale.setScalar(.022+k*.05);p.material.opacity=on?.34*Math.sin(k*PI):0;}}
-  if(HELD){const d=HELD;if(!(d.sip>0))d.g.position.x=HX();if(d.sip>0){const was=d.sip;d.sip-=dt;const k=Math.sin(Math.max(0,Math.min(1,(1.5-d.sip)/1.5))*PI);d.g.position.set(HX()*(1-.92*k),-.3+(d.food?.14:.13)*k,-.55+.24*k);d.g.rotation.x=d.food?0:.75*k;if(was>.75&&d.sip<=.75){setLv(d,d.lv<=.26?0:d.lv-.2);tone(d.food?180:150,0,.12,.05);saveDrinks();}if(d.sip<=0){d.g.position.set(HX(),-.3,-.55);d.g.rotation.x=0;if(isEmpty(d)){nearCtr()?toast((d.food?'다 먹었어요':'다 마셨어요')+' · 카운터에 반납해 주세요'):returnHint(d);}auxKey=null;}}}
+  if(HELD){const d=HELD;if(!(d.sip>0))d.g.position.x=HX();if(d.sip>0){const was=d.sip;d.sip-=dt;const k=Math.sin(Math.max(0,Math.min(1,(1.5-d.sip)/1.5))*PI);d.g.position.set(HX()*(1-.92*k),-.3+(d.food?.14:.13)*k,-.55+.24*k);d.g.rotation.x=d.food?0:.75*k;if(was>.75&&d.sip<=.75){setLv(d,d.lv<=.26?0:d.lv-.2);tone(d.food?180:150,0,.12,.05);saveDrinks();}if(d.sip<=0){d.g.position.set(HX(),-.3,-.55);d.g.rotation.x=0;if(isEmpty(d)){ytNotice(performance.now()/1000);nearCtr()?toast((d.food?'다 먹었어요':'다 마셨어요')+' · 카운터에 반납해 주세요'):returnHint(d);}auxKey=null;}}}
   cup.state=BREW||DQ.length?'brew':DR.some(d=>d.st==='ready')?'ready':HELD?'held':DR.length?'placed':'none';
   updateAux();
 }
@@ -3672,7 +3699,34 @@ const bubC=document.createElement('canvas');bubC.width=768;bubC.height=288;
 const bubT=new THREE.CanvasTexture(bubC);
 const bubS=new THREE.Sprite(new THREE.SpriteMaterial({map:bubT,transparent:true,depthTest:false,depthWrite:false}));
 bubS.visible=false;bubS.renderOrder=900;S.add(bubS);DYN.push(bubS);
+/* 사장님 성격: F(공감·친절) / T(팩트·직설). 고른 성격은 이 기기에 기억 */
+let BOSS='F';try{BOSS=localStorage.getItem('djsc3f.boss')==='T'?'T':'F';}catch(e){}
+const LINES={
+ F:{hello:['어서 오세요! 오늘 하루 어떠셨어요? 🥰','와, 오셨네요! 기다리고 있었어요 💛','날이 춥죠? 따뜻한 거 한 잔 드릴까요? ☕'],
+    order:['주문 들어왔어요! 정성껏 만들어 드릴게요 ☕','좋은 선택이에요! 금방 만들어 드릴게요 💛'],
+    make:['{} 만들고 있어요… 조금만 기다려 주세요 😊','{}에 마음을 담는 중이에요 💛'],
+    ready:['주문하신 메뉴 나왔습니다! 맛있게 드세요 😊','다 됐어요! 드시고 힘내세요 💛'],
+    remind:['음료 식기 전에 가져가세요 😊','바쁘신가 봐요. 천천히 오세요, 잘 챙겨 둘게요 💛','혹시 잊으셨을까 봐 한 번 더 알려 드려요 🥺'],
+    far:['{} 기다리고 있어요 · {}가져가 주세요 ☕','{} 잘 지키고 있을게요 · {}만나요 💛'],
+    ret:['감사합니다! 맛있게 드셨어요?','직접 가져다주셨네요! 덕분에 힘이 나요 🥹'],done:['분리수거까지 끝! ♻️','지구도 고마워할 거예요 🌏']},
+ T:{hello:['주문할 거예요, 구경할 거예요?','메뉴판 앞에 있어요. 물어보기 전에 읽어 보세요.','오셨네요. 용건부터 말씀하시죠.'],
+    order:['주문 확인. 빨리 해 달라고 해도 속도는 같아요.','또 그거요? 취향이 참 일관적이시네.'],
+    make:['{} 제조 중. 말 걸면 늦어져요.','{}. 쳐다본다고 빨리 안 돼요.'],
+    ready:['나왔어요. 식으면 제 탓 아닙니다.','완성. 감상은 됐고 드세요.'],
+    remind:['나왔다고 말했는데요.','얼음 녹는 중. 감정 문제가 아니라 물리예요.','카운터가 보관함이에요?','지금 {}번째 말하는 거예요. 세고 있어요.'],
+    far:['{} 방치 중 · {}가져가세요. 팩트예요.','{} 아직 그대로예요 · {}찾아가는 게 효율적입니다.'],
+    ret:['반납 확인. 이게 정상이에요.','오, 치우시네. 의외인데요.'],done:['분류 끝. 플라스틱은 플라스틱에. 상식이죠.','분리수거 완료. 칭찬은 필요 없어요.']}};
+const LAST={};function line(k,...a){const L=LINES[BOSS][k];let i=Math.floor(Math.random()*L.length);if(L.length>1&&LAST[k]===i)i=(i+1)%L.length;LAST[k]=i;let t=L[i];for(const v of a)t=t.replace('{}',v);return t;}
+function setBoss(b,say){BOSS=b;try{localStorage.setItem('djsc3f.boss',b);}catch(e){}if(BARISTA)BARISTA.userData.mood(b==='T');$('bBoss').textContent=b==='T'?'😈 T 사장님':'😊 F 사장님';if(say){toast(b==='T'?'T 사장님 출근 · 팩트만 말합니다':'F 사장님 출근 · 마음을 다해 맞이해요 💛');if(CURF===3)bubbleSay(line('hello'),3600);}}
+$('bBoss').onclick=()=>setBoss(BOSS==='F'?'T':'F',true);setBoss(BOSS);
+/* 카운터에 다가가면 인사 (1분에 한 번) */
+let HI=-60;function bossHello(t){if(started&&nearCtr()&&!BREW&&!TIDY&&!HELD&&!bubS.visible&&t-HI>60&&!readyList().length){HI=t;bubbleSay(line('hello'),3400);}else if(nearCtr())HI=Math.max(HI,t-50);}
+/* 유튜브 공지: 음료를 다 마셨을 때 세종월드교회 채널의 좋아요·구독·알림설정을 부탁함 (주소는 대표님이 주심, 4분에 한 번까지) */
+const YT='https://www.youtube.com/@Poongyo_Church?sub_confirmation=1';let YTN=-300;
+function ytNotice(t){if(!YT||t-YTN<240)return;YTN=t;banner('📺 세종월드교회 유튜브',BOSS==='T'?'좋아요, 구독, 알림설정. 세 번 누르면 끝나요. 주변 사람한테도 시키세요.':'좋아요·구독·알림설정 부탁드려요! 주변 분들께도 꼭 알려 주세요 💛',6000,'',YT);}
+let sayT=null;
 function bubbleSay(text,ms){
+  if(innerWidth/innerHeight<.8){const e=$('say');e.textContent=text;e.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>e.classList.remove('on'),ms||4400);bubS.visible=false;return;}   /* 세로 화면: 위쪽 메뉴에 가리지 않게 화면 말풍선으로 */
   const g=bubC.getContext('2d'),W=bubC.width,H=bubC.height;
   const rr=(x,y,w2,h2,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w2,y,x+w2,y+h2,r);g.arcTo(x+w2,y+h2,x,y+h2,r);g.arcTo(x,y+h2,x,y,r);g.arcTo(x,y,x+w2,y,r);g.closePath();};
   g.clearRect(0,0,W,H);
@@ -3692,24 +3746,39 @@ function bubbleSay(text,ms){
   clearTimeout(bubbleSay.tm);bubbleSay.tm=setTimeout(()=>{bubS.visible=false;},ms||4400);
 }
 let banT=null;
-function banner(who,msg,ms,sub){
+function banner(who,msg,ms,sub,url){
   const el=$('kban');el.innerHTML='';const b=document.createElement('b');b.textContent=who;el.append(b,document.createTextNode(msg));
   if(sub){const s=document.createElement('div');s.className='sub';s.textContent=sub;el.append(s);}
+  if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='유튜브 열기 ▶';a.style.cssText='display:inline-block;margin-top:8px;padding:10px 16px;border-radius:11px;background:#e62117;color:#fff;font-weight:800;text-decoration:none;pointer-events:auto';el.append(document.createElement('br'),a);}
   el.classList.add('on');clearTimeout(banT);banT=setTimeout(()=>el.classList.remove('on'),ms||5400);
 }
 function startBarista(order){
+  if('Notification' in window&&Notification.permission==='default')try{const q=Notification.requestPermission();if(q&&q.catch)q.catch(()=>{});}catch(e){}
   snd();const list=order.lines.map(i=>i.name+(i.opt?' '+i.opt:'')+(i.qty>1?' '+i.qty:'')).join(', ');
   const all=[];for(const l of order.lines)for(let k=0;k<l.qty;k++)all.push({id:l.id,opt:l.opt});
   const cut=all.slice(0,Math.max(0,12-DQ.length));DQ.push(...cut);
   ORD=ORD&&ORD.done<ORD.n?{no:order.no,n:ORD.n+cut.length,done:ORD.done}:{no:order.no,n:cut.length,done:0};
   banner('사장님','주문 #'+order.no+' 접수 · '+list,6200);
-  bubbleSay('주문 들어왔어요! 금방 만들어 드릴게요 ☕',3000);
+  bubbleSay(line('order'),3000);
   if(all.length>cut.length)toast('한 번에 12잔까지 보여 드려요');saveDrinks();
 }
-function drinksReady(){
+/* 안 가져간 음료는 가져갈 때까지 30초마다 다시 알림. 다른 탭·앱을 보고 있으면 기기 알림으로(허용했을 때) */
+let RDY=0,TITLE=document.title;
+const readyList=()=>DR.filter(d=>d.st==='ready');
+function pushNote(body){if(!('Notification' in window)||Notification.permission!=='granted')return;const o={body,tag:'djsc3f-ready',renotify:true,icon:'icon-192.png',badge:'icon-192.png',vibrate:[90,60,90]};
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('☕ 대전 자성교회 카페',o)).catch(()=>{});else{const n=new Notification('☕ 대전 자성교회 카페',o);n.onclick=()=>{window.focus();n.close();};}}catch(e){}}
+let RCNT=0;function remindReady(){const L=readyList(),n=L.length;if(!n||!started)return;RCNT++;const nm=((KSMENU_BY[L[0].id]||{}).name||'음료')+(n>1?' 외 '+(n-1)+'개':''),far=CURF!==3?'3층 카페 카운터에서 ':'카운터에서 ';
+  if(document.hidden){pushNote(nm+' 나왔어요. '+far+'가져가 주세요!');return;}
+  if(kvBusy())return;tone(1319,0,.4,.07);tone(1760,.16,.5,.05);if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(80);}catch(e){}
+  banner(nearCtr()?'사장님':'📱 카페 알림',line('far',nm,far),4000);if(CURF===3)bubbleSay(line('remind',RCNT),4000);}
+setInterval(()=>{const n=readyList().length;
+  if(document.hidden&&(BREW||DQ.length))for(let i=0;i<10;i++)updateDrinks(.1,performance.now()/1000);         /* 다른 탭을 보는 동안에도 계속 만듦 */
+  RDY=n?RDY+1:0;if(!n)RCNT=0;const t=n?'☕ 음료 나왔어요 ('+n+')':TITLE;if(document.title!==t)document.title=t;
+  if(n&&RDY>=30){RDY=0;remindReady();}},1000);
+function drinksReady(){RDY=0;if(document.hidden)remindReady();
   tone(1319,0,.5,.09);tone(1760,.16,.7,.08);if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate([90,60,90]);}catch(e){}
-  bubbleSay('주문하신 메뉴 나왔습니다! 맛있게 드세요 😊',5200);
-  banner(nearCtr()?'사장님':'📱 카페 알림','음료가 나왔어요 · 카운터에서 받아 가세요 ☕',9000,'수·금은 오후 7시 예배 전 세종월드교회, 목 오후 7시·토 오후 5시는 대전 자성교회에서 예배 전에 함께 마셔요');
+  bubbleSay(line('ready'),4200);
+  banner(nearCtr()?'사장님':'📱 카페 알림','음료가 나왔어요 · 카운터에서 받아 가세요 ☕',4000,'수·금은 오후 7시 예배 전 세종월드교회, 목 오후 7시·토 오후 5시는 대전 자성교회에서 예배 전에 함께 마셔요');
 }
 /* ---------- 화면 품질: 그림자 · 벽 모서리 음영 · 선명도 자동 조절 ----------
    그림자는 층을 옮기거나 컵을 놓을 때만 한 번 그려 두고 계속 쓴다(움직이는 문·선풍기·사장님은 제외). */
@@ -3776,8 +3845,8 @@ function update(dt,t){
   for(const f of FANS){f.s+=((f.on?1:0)-f.s)*Math.min(1,dt*1.2);f.bl.rotation.z-=f.s*dt*16;}
   if(FRIDGE){FRIDGE.open+=(FRIDGE.t-FRIDGE.open)*Math.min(1,dt*4);for(const d of FRIDGE.doors)d.pv.rotation.y=-d.s*FRIDGE.open*1.75;}
   if(Math.abs(BL.len-BL.target)>0.002){BL.len+=(BL.target-BL.len)*Math.min(1,dt*2.5);for(const m of BL.meshes)m.scale.y=BL.len;for(const b of BL.bars)b.position.y=WT-0.09-BL.len;blindTex.repeat.y=BL.len/0.11;}
-  if(BARISTA&&BX0!==null){const w=!!BREW,tx=w?BREWP[0]-.12:BX0,dx=tx-BARISTA.position.x;BARISTA.position.x+=dx*Math.min(1,dt*3.2);BARISTA.rotation.y=w?Math.sin(t*2.2)*.08:Math.sin(t*0.7)*0.35;BARISTA.position.y=Math.abs(dx)>.05?Math.abs(Math.sin(t*8))*.02:w?Math.abs(Math.sin(t*2.6))*.008:0;}
-  if(CURF!==3)bubS.visible=false;   /* 사장님 말풍선은 3층에서만 (옥상·바깥에서 비쳐 보이지 않게) */
+  if(BARISTA&&BX0!==null&&!updateTidy(dt,t)){const w=!!BREW,tx=w?BREWP[0]-.12:BX0,dx=tx-BARISTA.position.x;BARISTA.position.x+=dx*Math.min(1,dt*3.2);BARISTA.rotation.y=w?Math.sin(t*2.2)*.08:Math.sin(t*0.7)*0.35;BARISTA.position.y=Math.abs(dx)>.05?Math.abs(Math.sin(t*8))*.02:w?Math.abs(Math.sin(t*2.6))*.008:0;}
+  if(CURF!==3){bubS.visible=false;$('say').classList.remove('on');}   /* 사장님 말풍선은 3층에서만 (옥상·바깥에서 비쳐 보이지 않게) */
   if(bubS.visible){
     const tanV=Math.tan(cam.fov*PI/360),tanH=tanV*Math.max(.4,cam.aspect);
     const bx=(BARISTA?BARISTA.position.x:3.05), bz=(BARISTA?BARISTA.position.z:2.14)+0.3;
@@ -3792,7 +3861,7 @@ function update(dt,t){
     bubS.position.set(cam.position.x-Math.sin(a)*dist,2.02,cam.position.z-Math.cos(a)*dist);
     bubS.scale.set(w,w*0.375,1);
   }
-  updateDrinks(dt,t);
+  updateDrinks(dt,t);bossHello(t);
   const z=zoneOf(pl.x,pl.z);if(z[0]+z[1]!==zoneName){zoneName=z[0]+z[1];$('zone').innerHTML='';$('zone').append(z[0]);const s=document.createElement('small');s.textContent=z[1];$('zone').append(s);}
   updateGfx(dt);
   if(started&&!kvBusy()){updateAct();updateNav(dt);drawMap();}
