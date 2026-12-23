@@ -357,7 +357,9 @@ const panelMat=new THREE.MeshBasicMaterial({color:0xffffff});
 const amb=new THREE.AmbientLight(0xffffff,0.5), hemi=new THREE.HemisphereLight(0xffffff,0x7d8794,0.42), sun=new THREE.DirectionalLight(0xfff3df,0.32);
 sun.position.set(-10,9,26); S.add(amb,hemi,sun);
 function floor(x0,x1,z0,z1,mat,y){const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),mat);m.rotation.x=-PI/2;m.position.set((x0+x1)/2,y||0,(z0+z1)/2);S.add(m);return m;}
-function ceil(x0,x1,z0,z1,y){const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),tmat(ceilTex,(x1-x0)/0.6,(z1-z0)/0.6));m.rotation.x=PI/2;m.position.set((x0+x1)/2,y,(z0+z1)/2);S.add(m);return m;}
+/* 복도 천장: 동그랗게 들어간 무늬 타일 약 30cm (사진 IMG_1121·1123) */
+const domeTex=ctex(128,128,(g)=>{g.fillStyle='#eeeeea';g.fillRect(0,0,128,128);const r=g.createRadialGradient(52,48,8,64,64,54);r.addColorStop(0,'#dcdcd7');r.addColorStop(.72,'#e6e6e1');r.addColorStop(.9,'#fbfbf8');r.addColorStop(1,'#cfcfc9');g.fillStyle=r;g.beginPath();g.arc(64,64,54,0,7);g.fill();g.strokeStyle='rgba(120,120,115,.45)';g.lineWidth=2;g.beginPath();g.arc(64,64,54,0,7);g.stroke();g.strokeRect(0,0,128,128);});
+function ceil(x0,x1,z0,z1,y,tex,ts){ts=ts||0.6;const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),tmat(tex||ceilTex,(x1-x0)/ts,(z1-z0)/ts));m.rotation.x=PI/2;m.position.set((x0+x1)/2,y,(z0+z1)/2);S.add(m);return m;}
 const gm=(w,d)=>{const t=granite.clone();t.needsUpdate=true;t.repeat.set(w/1.2,d/1.2);return new THREE.MeshPhongMaterial({map:t,shininess:90,specular:0x666666});};
 const graniteMat=gm(1.5,0.6);
 const kfloorTex=ctex(256,256,(g)=>{g.fillStyle='#6b6e72';g.fillRect(0,0,256,256);for(let i=0;i<1100;i++){g.fillStyle='rgba(255,255,255,.045)';g.fillRect(rnd()*256,rnd()*256,2,2);}g.strokeStyle='rgba(42,45,49,.5)';g.lineWidth=4;g.strokeRect(0,0,256,256);});
@@ -368,7 +370,7 @@ floor(GX,EX,CZN,GC,tmat(granite,(EX-GX)/1.2,(GC-CZN)/1.2));          /* 복도 �
 floor(GX,8.5,0,CZN,tmat(granite,(8.5-GX)/1.2,CZN/1.2)); floor(10.1,EX,0,CZN,tmat(granite,(EX-10.1)/1.2,CZN/1.2)); floor(8.5,10.1,5.5,CZN,tmat(granite,1.6/1.2,0.1/1.2));   /* 계단실·화장실 (내려가는 계단 자리는 뚫림) */
 floor(STX,EX,CZN,GC,tmat(granite,(EX-STX)/1.2,(GC-CZN)/1.2));
 ceil(0,GX,0,GC,H-0.02); ceil(0,EX,GC,DZ,H-0.02);   /* 옥상 바닥 밑면(y=H)과 겹쳐 깜빡이던 것 방지 */
-ceil(GX,EX,CZN,GC,HC); ceil(STX,EX,0,CZN,HC); ceil(GX,STX,0,CZN,H+2.6);   /* 계단실 천장은 옥탑 지붕 높이 — 오르는 동안 머리가 닿지 않음 */
+ceil(GX,EX,CZN,GC,HC,domeTex,0.3); ceil(STX,EX,0,CZN,HC); ceil(GX,STX,0,CZN,H+2.6);   /* 계단실 천장은 옥탑 지붕 높이 — 오르는 동안 머리가 닿지 않음 */
 
 /* ---- 창벽 (서·남) ---- */
 const BL={len:1.4,target:1.4,meshes:[],bars:[]};
@@ -1743,10 +1745,8 @@ box(0.34,H,0.4,WALL,9.97,0,GC); col(9.8,10.14,GC-0.2,GC+0.2);
 glassRun(true,GC,10.14,11.15);
 const doorB=autoDoor(true,12.1,GC,1.9);   /* 자동문B: 나가면 바로 앞이 엘리베이터 (대표님 #31133) */
 box(1.1,H,0.24,WALL,13.6,0,GC); col(13.05,14.15,GC-0.12,GC+0.12);   /* 자동문B 옆(싱크대 쪽) 벽, 앞에 정수기 (대표님 #34344) */
-glassRun(true,GC,14.15,KX-0.4);
-box(0.4,H,0.4,WALL,KX-0.2,0,GC); col(KX-0.4,KX,GC-0.2,GC+0.2);
-/* 주방 북쪽 유리벽 · 흰 벽 */
-glassRun(true,GC,KX,EX-1.2);
+/* 정수기 벽 다음은 기둥 없이 이어지는 유리 한 칸 + 가운데 얇은 스텐 세로살 (사진 IMG_1118·1114) */
+glassRun(true,GC,14.15,EX-1.2);
 box(1.2,H,0.24,WALL,EX-0.6,0,GC); col(EX-1.2,EX,GC-0.12,GC+0.12);
 /* 유리벽 위 흰 띠: 복도 드롭천장(2.6m)과 홀 천장(3.2m) 사이 */
 box(KX-GX,0.6,0.22,WALL,(GX+KX)/2,2.6,GC); box(EX-KX,0.6,0.22,WALL,(KX+EX)/2,2.6,GC);
