@@ -72,6 +72,18 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #elBtns{display:grid;grid-template-columns:repeat(2,52px);gap:8px}
 #elBtns button,#elClose{min-height:44px;border-radius:22px;font-weight:700}
 #btns #bCafe{background:rgba(233,189,148,.95);color:#17120c;font-weight:800}
+#map{cursor:pointer}
+#nav{position:absolute;left:max(12px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 66px);display:none;align-items:center;gap:10px;padding:8px 6px 8px 12px;pointer-events:auto;max-width:min(300px,calc(100vw - 172px))}
+#nav.on{display:flex}#nav>div{min-width:0}#nav b,#nav small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#nav b{display:block;font-size:14.5px;font-weight:800}#nav small{display:block;font-size:12.5px;color:#ffe08a;font-weight:600}
+#navA{flex:0 0 auto;font-style:normal;font-size:22px;line-height:1;color:var(--acc)}
+#navX{flex:0 0 auto;min-width:40px;min-height:44px;background:none;font-size:15px;color:#d6d2c8}
+#bm{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;gap:10px;background:rgba(16,18,24,.97);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#bm.on{display:flex}#bmTop{display:flex;align-items:center;gap:8px}#bmTop b{flex:1 1 auto;white-space:nowrap;font-size:18px;font-weight:800}
+#bm button{background:rgba(255,255,255,.1);border-radius:11px;min-height:44px;padding:0 14px;font-size:14px;font-weight:700;white-space:nowrap}
+#bmTabs{display:flex;gap:6px}#bmTabs button{flex:1 1 0;padding:0 4px}#bm button[aria-pressed=true]{background:var(--acc);color:#1a1a1a}#bm #bmStop{background:#ff5a3c;color:#fff}
+#bmBox{flex:1 1 auto;min-height:0;overflow:auto;display:flex;align-items:center;border-radius:12px;background:#20242c;overscroll-behavior:contain}#bmC{display:block;flex:0 0 auto;margin:0 auto;cursor:crosshair}
+#bmLg{margin:0;font-size:13px;color:#cfcac0}#bmLg i{display:inline-block;width:12px;height:12px;border-radius:3px;background:#46d696;margin-right:6px;vertical-align:-1px}
+#bmList{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;max-height:26vh;overflow:auto}
 /* ===== 카페 키오스크 · 태블릿 (확대 캠) ===== */
 #kv{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:radial-gradient(125% 95% at 50% 44%,rgba(14,16,21,.5),rgba(5,6,9,.96));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .26s ease}
 #kv.on{display:flex}#kv.show{opacity:1}
@@ -183,15 +195,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <div id="hud">
   <div id="zone" class="chip">식당 홀<small>자동문은 가까이 가면 열려요</small></div>
   <div id="tools">
-    <canvas id="map" width="300" height="323" aria-label="미니맵"></canvas>
+    <canvas id="map" width="300" height="323" role="button" aria-label="미니맵 — 누르면 전체 지도"></canvas>
     <div id="btns">
       <button id="bLight" aria-pressed="true">조명</button>
       <button id="bBlind" aria-pressed="true">블라인드</button>
+      <button id="bMap">🗺️ 지도</button>
       <button id="bCafe">📱 폰 주문</button>
       <button id="bWarp" aria-expanded="false">구역 이동</button>
     </div>
     <div id="warp" class="chip"></div>
   </div>
+  <div id="nav" class="chip"><i id="navA">▲</i><div><b id="navT"></b><small id="navS"></small></div><button id="navX" type="button" aria-label="길 안내 끝내기">✕</button></div>
   <div id="cross"></div>
   <div id="joy"><i></i></div>
   <div id="hint" class="chip">왼쪽을 드래그해 걷고, 오른쪽을 드래그해 둘러보세요</div>
@@ -200,6 +214,14 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div id="elPanel" class="chip"><b>엘리베이터</b><div id="elBtns"></div><button type="button" id="elClose">닫기</button></div>
   <div id="aux"></div>
   <button id="act"></button>
+</div>
+
+<div id="bm" role="dialog" aria-label="전체 지도">
+  <div id="bmTop"><b>전체 지도</b><button id="bmStop" type="button">안내 끝내기</button><button id="bmZoom" type="button">한눈에</button><button id="bmX" type="button">닫기 ✕</button></div>
+  <div id="bmTabs"></div>
+  <div id="bmBox"><canvas id="bmC"></canvas></div>
+  <p id="bmLg"><i></i>초록색은 걸어갈 수 있는 곳이에요. 지도를 누르거나 아래에서 고르면 길을 안내해요.</p>
+  <div id="bmList"></div>
 </div>
 
 <div id="kv" aria-hidden="true">
@@ -1711,6 +1733,7 @@ blindTex.repeat.set(1,BL.len/0.11);
   c1(18.25,140,-0.4,3.4);c1(21.0,140,3.4,8.95);c1(18.25,140,8.95,18.45);   /* 가운데는 동쪽으로 내민 1층 남자화장실 자리라 비움 */c1(18.25,140,-40,-0.46);
   c1(-160,-12.9,-40,18.45);
   c1(-175,175,37.25,70);
+  c1(-175,-160,17,38);c1(140,175,17,38);                        /* 대종로 양 끝 — 전에는 막힘이 없어 맵 밖으로 걸어 나갔음 */
   /* 중앙분리대 */
   for(const [a,b] of MDSEG)c1(a,b,27.3,28.7);
   /* 가로수·가로등·전신주·버스정류장 */
@@ -2925,7 +2948,7 @@ INTER.push({x:0,z:0,r:1.35,all:true,dyn:()=>HELD?tableNear():null,label:()=>HELD
 INTER.push({x:0,z:0,r:1.2,all:true,dyn:()=>placedNear(),label:d=>d.food?'접시 들기':'컵 들기',act:d=>takeDrink(d)});
 /* 노란 버튼과 별개로 뜨는 카페 버튼들 — 의자에 앉지 않아도, 앉아 있어도 쓸 수 있음 */
 function auxActs(){const a=[];
-  if(HELD){const e=HELD.lv<=.03;a.push(e?(nearCtr()?[vessel(HELD)+' 반납하기',dropDrink]:[vessel(HELD)+' 반납 안내',()=>returnHint(HELD)]):[HELD.food?'한 입 먹기':'한 모금 마시기',sipDrink]);a.push(['내려놓기',()=>{const t=pl.sit&&tableNear();t?putDrink(t):putAim();}]);}
+  if(HELD){const e=HELD.lv<=.03;a.push(e?(nearCtr()?[vessel(HELD)+' 반납하기',dropDrink]:[vessel(HELD)+' 반납 안내',()=>{returnHint(HELD);navTo(PLACES[0],true);}]):[HELD.food?'한 입 먹기':'한 모금 마시기',sipDrink]);a.push(['내려놓기',()=>{const t=pl.sit&&tableNear();t?putDrink(t):putAim();}]);}
   else if(pl.sit){const p=placedNear();if(p)a.push([p.food?'접시 들기':'컵 들기',()=>takeDrink(placedNear())]);}
   if(nearCtr()){if(!HELD&&DR.some(d=>d.st==='ready'))a.push(['음료 받기',takeCup]);a.push(['카운터에서 주문',()=>openKiosk()]);}
   return a;}
@@ -3021,8 +3044,8 @@ cam.traverse(c=>c.matrixAutoUpdate=true);
 const pl={x:8.6,z:14.5,yaw:-0.22,pitch:-0.05,y:1.6,sit:null,bob:0};
 const keys={};let joy=null,look=null,started=false;
 addEventListener('keydown',e=>{
-  if(e.code==='Escape'){if(typeof closeKiosk==='function')closeKiosk();return;}
-  keys[e.code]=true;if(e.code==='KeyE'&&started&&!kvBusy()){e.preventDefault();doAct();}if(e.code==='KeyQ'&&started&&!kvBusy()){const a=auxActs()[0];if(a){a[1]();auxKey='';}}});
+  if(e.code==='Escape'){if(BMP.on){bigMap(false);return;}if(typeof closeKiosk==='function')closeKiosk();return;}
+  if(BMP.on)return;keys[e.code]=true;if(e.code==='KeyE'&&started&&!kvBusy()){e.preventDefault();doAct();}if(e.code==='KeyQ'&&started&&!kvBusy()){const a=auxActs()[0];if(a){a[1]();auxKey='';}}});
 addEventListener('keyup',e=>{keys[e.code]=false;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 const view=R.domElement;
@@ -3064,8 +3087,12 @@ function collide(){if(!collide._m){collide._m=1;EL.markF3();}const r=0.27;for(le
   if(d2<r*r){if(d2>1e-9){const d=Math.sqrt(d2);pl.x=nx+dx/d*r;pl.z=nz+dz/d*r;}else{const l=pl.x-c.x0,rr=c.x1-pl.x,b=pl.z-c.z0,t=c.z1-pl.z,m=Math.min(l,rr,b,t);if(m===l)pl.x=c.x0-r;else if(m===rr)pl.x=c.x1+r;else if(m===b)pl.z=c.z0-r;else pl.z=c.z1+r;}}}}
 function floorH(x,z){x+=SH;if(CURF===1&&x>=8.46&&x<10.1&&z>=2.45&&z<5.5)return 0;   /* 1층: 내려가는 계단 없음 — 평평한 바닥 */
   if(z>=0&&z<5.5&&x>6.95&&x<10.1){if(z<2.5)return x<8.46?HF:-HF;const t=(5.5-z)/3;return x<8.42?HF*t:-HF*t;}return 0;}   /* 계단 경사면 그대로 연속 높이: 서쪽 0→+1.6, 동쪽 0→-1.6 (중간참에서 층 판정만 바뀜) */
+/* 바깥 구역 이름: 같은 쪽 인도에서 가장 가까운 곳 (전에는 어디에 서도 'GS25 앞'으로 나왔음 — 피클 #113798) */
+const NEARS=[[7.5,'GS25 옥계프리미엄점'],[-9,'옥계빌라맨션 A동'],[-36,'옥계빌라맨션'],[-57,'신진옥계빌라'],[-71.5,'충무새마을금고'],[-83.5,'성모가정의학과'],[-101,'태화지업사 · 와노래연습장'],[-122,'볼링게임'],[-146,'대산할인마트'],[-157,'김밥사랑'],[25,'대종로 75'],[41.4,'섬김주간보호센터'],[64,'삼성중고센터'],[78.5,'울엄마해장'],[106.8,'영빈관']],
+  NEARN=[[-149.3,'옥계중앙교회'],[-86,'부산식당 · 대종로 64'],[-68,'솔빛아파트'],[-49,'대종로 70'],[-24,'하나마트'],[7,'킹노래연습장'],[31,'충일교회'],[42.2,'미라클센터'],[69,'대종로 80']];
+const nearPlace=(x,z)=>{let b='',d=1e9;for(const [px,n] of z<28?NEARS:NEARN){const e=Math.abs(px-x);if(e<d){d=e;b=n;}}return b;};
 function zoneOf(x,z){if(z>-0.3&&z<18.3&&x>-0.3)x=xmap(CURF===3?xt3(z):z<GC?XN:XU,x,true);else if(z<=18.5&&x>15)x+=3;   /* 구역 판정은 설계 좌표로 */
-  if(CURF===1&&z>18.4&&z<22.3&&x>-58.5&&x<-52.5)return['옥계동 정류장','20970 · 옥계교 방면'];if(CURF===1&&z>18.4&&z<22.3&&x>-118&&x<-106)return['카포스 앞 횡단보도','건너편 카포스 한밭카인테리어 · 신호등'];if(CURF===1&&z>=18.06&&z<19.9&&x>2&&x<5)return['GS25 정문 앞','계산대 오른쪽 출구 · 대종로 쪽'];if(CURF===1&&z<-25.8)return['자성교회 정문 앞','모암로7번길 · 기독교한국침례회 자성교회'];if(CURF===1&&z<-0.2&&z>-9.05&&x>-0.3&&x<16.5)return['주차장','계단실 자동문 밖 · 앞에 자성교회 뒷면'];if(CURF===1&&x>10.15&&x<11.3&&z<3.6&&z>-0.2)return['1층 계단실 뒷문','밖은 주차장 마당'];if(z<CZN-0.02&&z>3.9&&x>11.4&&x<12.85)return['엘리베이터','1·2·3층 버튼을 눌러 보세요'];if(CURF===1&&x<-0.3&&z>-25.9&&z<=18.5)return['대종로71번길','골목 · 옥계빌라맨션 · 자성교회 쪽'];if(CURF===1&&z>=18.5&&z<37.4&&(x<-0.3||x>18.1||z>18.5)){if(z>22.2&&z<33.8)return['대종로','GS25 옥계프리미엄점 앞 도로 · 중앙분리대'];if(z>=33.8)return['대종로 건너편','대종로 72 · 신동가수김태웅의집 · 충일교회'];return['인도','GS25 옥계프리미엄점 앞'];}if(CURF===1&&z<=18.5&&x>=18.1&&!(x<21.2&&z>3.4&&z<9))return['동쪽 이웃','75 · 115 · 77 섬김주간보호센터 쪽'];if(CURF===4)return['옥상','사진 없어 일반적인 옥상으로 추정 · 출입 박스로 3층'];if(CURF!==3){if((z<CZN-0.02&&x>13.1||z<CW&&x>13.5)&&x<16.6)return[CURF+'층 여자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(x>EX&&z<GC)return[CURF+'층 남자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(z<CZN-0.02)return[CURF+'층 계단실','계단으로 걸어서 다른 층에 갈 수 있어요'];if(CURF===2)return['2층','불 꺼진 빈 임대 공간'];if(x>GX&&z<GC)return['1층 복도','카페 쪽 문으로 GS25에 들어가요'];return['1층 GS25','편의점'];}if((z<CZN-0.02&&x>13.1||z<CW&&x>13.5)&&x<16.6)return['여자화장실','세면대 1개 · 걸레 세면대 1개 · 볼일 칸 2개'];if(x>EX&&z<GC)return['남자화장실','세면대 1개 · 볼일 칸 · 소변기 2개'];if(x<GX&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
+  if(CURF===1&&z>18.4&&z<22.3&&x>-58.5&&x<-52.5)return['옥계동 정류장','20970 · 옥계교 방면'];if(CURF===1&&z>18.4&&z<22.3&&x>-118&&x<-106)return['카포스 앞 횡단보도','건너편 카포스 한밭카인테리어 · 신호등'];if(CURF===1&&z>=18.06&&z<19.9&&x>2&&x<5)return['GS25 정문 앞','계산대 오른쪽 출구 · 대종로 쪽'];if(CURF===1&&z<-25.8)return['자성교회 정문 앞','모암로7번길 · 기독교한국침례회 자성교회'];if(CURF===1&&z<-0.2&&z>-9.05&&x>-0.3&&x<16.5)return['주차장','계단실 자동문 밖 · 앞에 자성교회 뒷면'];if(CURF===1&&x>10.15&&x<11.3&&z<3.6&&z>-0.2)return['1층 계단실 뒷문','밖은 주차장 마당'];if(z<CZN-0.02&&z>3.9&&x>11.4&&x<12.85)return['엘리베이터','1·2·3층 버튼을 눌러 보세요'];if(CURF===1&&x<-0.3&&z>-25.9&&z<=18.5)return['대종로71번길','골목 · 옥계빌라맨션 · 자성교회 쪽'];if(CURF===1&&z>=18.5&&z<37.4&&(x<-0.3||x>18.1||z>18.5)){const nr=nearPlace(x,z);if(z>22.2&&z<33.8)return['대종로',nr+' 앞 도로'];if(z>=33.8)return['대종로 건너편',nr+' 앞'];return['인도',nr+' 앞'];}if(CURF===1&&z<=18.5&&x>=18.1&&!(x<21.2&&z>3.4&&z<9))return['동쪽 이웃','75 · 115 · 77 섬김주간보호센터 쪽'];if(CURF===4)return['옥상','사진 없어 일반적인 옥상으로 추정 · 출입 박스로 3층'];if(CURF!==3){if((z<CZN-0.02&&x>13.1||z<CW&&x>13.5)&&x<16.6)return[CURF+'층 여자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(x>EX&&z<GC)return[CURF+'층 남자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(z<CZN-0.02)return[CURF+'층 계단실','계단으로 걸어서 다른 층에 갈 수 있어요'];if(CURF===2)return['2층','불 꺼진 빈 임대 공간'];if(x>GX&&z<GC)return['1층 복도','카페 쪽 문으로 GS25에 들어가요'];return['1층 GS25','편의점'];}if((z<CZN-0.02&&x>13.1||z<CW&&x>13.5)&&x<16.6)return['여자화장실','세면대 1개 · 걸레 세면대 1개 · 볼일 칸 2개'];if(x>EX&&z<GC)return['남자화장실','세면대 1개 · 볼일 칸 · 소변기 2개'];if(x<GX&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
 
 /* ---------- minimap (위치·층별: 바깥 / 1층 / 2층 / 3층 / 옥상) ---------- */
 const mapC=$('map'),mg=mapC.getContext('2d'),MW=300,MH=279,HDR=44;
@@ -3080,7 +3107,7 @@ const OX0=-64,OX1=118,OZ0=-37,OZ1=54,OMW=300,OMH=154;
 const os=Math.min((OMW-8)/(OX1-OX0),(OMH-8)/(OZ1-OZ0));
 const oX=x=>4+((OMW-8)-(OX1-OX0)*os)/2+(x-OX0)*os,oZ=z=>HDR+4+((OMH-8)-(OZ1-OZ0)*os)/2+(z-OZ0)*os;
 
-function mkBase(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));return c;}
+function mkBase(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));c.draw=draw;return c;}
 
 /* ---- 3층: 카페·식당 홀·주방·복도·계단·화장실 (설계 좌표를 X3로 실제 폭에 맞춤) ---- */
 const base3F=mkBase(MW,MH,g=>{
@@ -3285,10 +3312,134 @@ function drawMap(){
     px=mx(pl.x);py=my(pl.z);cone=34;
     badge=mode==='1F'?'1층':mode==='2F'?'2층':'3층';sub=mode==='1F'?'GS25 편의점':mode==='2F'?'임대 공간':'식당 · 카페';
   }
+  {const mb=isOut&&ROUTE&&innerWidth<600?'44px':'';if(mapC.style.marginBottom!==mb)mapC.style.marginBottom=mb;}   /* 폰에서 안내 칸과 버튼이 겹치지 않게 */
+  drawRoute(mg,isOut?oX:mx,isOut?oZ:my,p=>p.f===CURF&&(CURF!==1||inBld(p)===!isOut),isOut?3:4);
   drawMapBadge(badge,sub);
   const fx=-Math.sin(pl.yaw),fz=-Math.cos(pl.yaw);
   mg.save();mg.translate(px,py);mg.rotate(Math.atan2(fz,fx));mg.fillStyle='rgba(255,207,46,.22)';mg.beginPath();mg.moveTo(0,0);mg.arc(0,0,cone,-0.6,0.6);mg.fill();mg.fillStyle='#ffcf2e';mg.beginPath();mg.moveTo(10,0);mg.lineTo(-6,-6);mg.lineTo(-3,0);mg.lineTo(-6,6);mg.fill();mg.restore();
 }
+
+/* ---------- 전체 지도 · 길 안내 (대표님 #113667) ----------
+   충돌 정보(COL)로 실제로 걸어갈 수 있는 칸을 계산해 지도에 밝게 칠하고, 같은 칸 위에서 길을 찾는다.
+   층 이동은 계단 중간참(x=XS)을 건널 때 일어난다: 서→동 = 한 층 위, 동→서 = 한 층 아래. */
+const NAV=(()=>{
+  const CS=0.2,XS=8.46-SH,GR=[null,{x0:-164,z0:-36,nx:1540,nz:372},...[2,3,4].map(()=>({x0:-0.6,z0:-0.6,nx:98,nz:98}))];
+  let off=0;for(let f=1;f<=4;f++){GR[f].off=off;off+=GR[f].nx*GR[f].nz;}
+  const N=off,cost=new Uint8Array(N),seen=new Uint8Array(N);let ready=false;      /* cost 0=막힘 1=넓음 4=벽 가까이 */
+  const at=(f,x,z)=>{const g=GR[f];if(!g)return -1;const i=Math.floor((x-g.x0)/CS),j=Math.floor((z-g.z0)/CS);return i<0||j<0||i>=g.nx||j>=g.nz?-1:g.off+j*g.nx+i;};
+  const fOf=n=>n<GR[2].off?1:n<GR[3].off?2:n<GR[4].off?3:4;
+  const pos=n=>{const f=fOf(n),g=GR[f],k=n-g.off;return{f,x:g.x0+(k%g.nx+.5)*CS,z:g.z0+(Math.floor(k/g.nx)+.5)*CS};};
+  const hits=(c,f)=>!(c.nf1&&f===1)&&!(c.fl?!(c.fl===f||(c.fl===12&&f<3)):(f!==3&&c.f3));
+  function build(){
+    if(ready)return;if(!collide._m){collide._m=1;EL.markF3();}
+    const doors=new Set([...DOORS,...SWINGS].map(d=>d.c));cost.fill(1);
+    const stamp=(f,c,r,v)=>{const g=GR[f],i0=Math.max(0,Math.floor((c.x0-r-g.x0)/CS)),i1=Math.min(g.nx-1,Math.floor((c.x1+r-g.x0)/CS)),j0=Math.max(0,Math.floor((c.z0-r-g.z0)/CS)),j1=Math.min(g.nz-1,Math.floor((c.z1+r-g.z0)/CS));
+      for(let j=j0;j<=j1;j++){const z=g.z0+(j+.5)*CS,dz=Math.max(c.z0-z,0,z-c.z1);for(let i=i0;i<=i1;i++){const x=g.x0+(i+.5)*CS,dx=Math.max(c.x0-x,0,x-c.x1);if(dx*dx+dz*dz<r*r){const n=g.off+j*g.nx+i;if(v===0)cost[n]=0;else if(cost[n])cost[n]=v;}}}};
+    for(let f=1;f<=4;f++){for(const c of COL)if(c!==EL.block&&!doors.has(c)&&hits(c,f))stamp(f,c,.48,4);
+      if(f<4)stamp(f,EL.door.c,.3,0);                                             /* 길 안내는 계단으로 — 엘리베이터 문은 막힌 것으로 */
+      for(const c of COL)if(c!==EL.block&&!doors.has(c)&&hits(c,f))stamp(f,c,.25,0);}
+    ready=true;
+    const st=near(3,8.6,14.5,true),q=new Int32Array(N);let h=0,t=0;q[t++]=st;seen[st]=1;
+    while(h<t){const n=q[h++];nb(n,(m)=>{if(!seen[m]){seen[m]=1;q[t++]=m;}});}}
+  const D8=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
+  function nb(n,cb){const f=fOf(n),g=GR[f],k=n-g.off,i=k%g.nx,j=(k-i)/g.nx,z=g.z0+(j+.5)*CS,x=g.x0+(i+.5)*CS,land=z>-.1&&z<2.6;
+    for(const [di,dj,w] of D8){const a=i+di,b=j+dj;if(a<0||b<0||a>=g.nx||b>=g.nz)continue;
+      const x2=g.x0+(a+.5)*CS;
+      if(land&&di&&x>5&&x<8.6&&(x<XS)!==(x2<XS)){if(dj)continue;const f2=f+(x2>x?1:-1);if(f2<1||f2>4)continue;const m=at(f2,x2,z);if(m>=0&&cost[m])cb(m,w*cost[m]);continue;}
+      const m=g.off+b*g.nx+a;if(!cost[m])continue;
+      if(di&&dj&&(!cost[g.off+j*g.nx+a]||!cost[g.off+b*g.nx+i]))continue;
+      cb(m,w*cost[m]);}}
+  function near(f,x,z,any){let best=-1,bd=1e9;for(let r=0;r<=20;r++){for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;const n=at(f,x+i*CS,z+j*CS);if(n<0||!cost[n]||(!any&&!seen[n]))continue;const d=i*i+j*j;if(d<bd){bd=d;best=n;}}if(best>=0&&r*r>=bd)break;}return best;}
+  /* 다익스트라 + 가까운 방향 우선(같은 층일 때) */
+  const G=new Float32Array(N),P=new Int32Array(N);
+  function find(f,x,z,tf,tx,tz){build();const s=near(f,x,z),e=near(tf,tx,tz);if(s<0||e<0)return null;
+    G.fill(1e9);const heap=[],key=[];const ep=pos(e);
+    const push=(n,k)=>{let i=heap.length;heap.push(n);key.push(k);while(i){const p=(i-1)>>1;if(key[p]<=k)break;heap[i]=heap[p];key[i]=key[p];i=p;}heap[i]=n;key[i]=k;};
+    const pop=()=>{const r=heap[0],n=heap.pop(),k=key.pop(),L=heap.length;if(L){let i=0;for(;;){let c=2*i+1;if(c>=L)break;if(c+1<L&&key[c+1]<key[c])c++;if(key[c]>=k)break;heap[i]=heap[c];key[i]=key[c];i=c;}heap[i]=n;key[i]=k;}return r;};
+    const est=n=>{const g=fOf(n);if(g!==ep.f)return 0;const p=pos(n);return Math.hypot(p.x-ep.x,p.z-ep.z)/CS;};
+    const done=new Uint8Array(N);G[s]=0;P[s]=-1;push(s,est(s));let ok=false;
+    while(heap.length){const n=pop();if(done[n])continue;done[n]=1;if(n===e){ok=true;break;}
+      nb(n,(m,w)=>{const c=G[n]+w;if(c<G[m]-1e-4){G[m]=c;P[m]=n;push(m,c+est(m));}});}
+    if(!ok)return null;const out=[];for(let n=e;n>=0;n=P[n])out.push(pos(n));out.reverse();
+    for(let k=0;k<2;k++)for(let i=1;i<out.length-1;i++){const a=out[i-1],b=out[i],c=out[i+1];if(a.f===b.f&&b.f===c.f){const nx=(a.x+2*b.x+c.x)/4,nz=(a.z+2*b.z+c.z)/4,m=at(b.f,nx,nz);if(m>=0&&cost[m]){b.x=nx;b.z=nz;}}}   /* 계단처럼 꺾인 선을 부드럽게 */
+    let d=0;out[0].d=0;for(let i=1;i<out.length;i++){d+=Math.hypot(out[i].x-out[i-1].x,out[i].z-out[i-1].z);out[i].d=d;}return out;}
+  return {CS,GR,build,find,near:(f,x,z)=>{build();const n=near(f,x,z);return n<0?null:pos(n);},walk:(f,x,z)=>{const n=at(f,x,z);return n>=0&&!!seen[n];},seen,XS};
+})();
+/* 갈 곳: [이름, 층, x, z] — 실제 좌표 */
+const PLACES=[
+  ['카페 카운터',3,2.6,3.9],['식당 홀',3,6.9,11],['주방',3,X3(16.1,14.6),14.6],['정수기',3,X3(13.4,10),10.2],['엘리베이터',3,X3(12.1,6.6),6.6],['여자화장실',3,X3(14.3,5.6),5.6],['남자화장실',3,16.3,7.6],
+  ['임대 공간',2,6.9,13],['여자화장실',2,X3(14.3,5.6),5.6],['남자화장실',2,16.3,7.6],
+  ['GS25 계산대',1,4.9,15.3],['GS25 카페 자리',1,3.3,6.6],['여자화장실',1,X3(14.3,5.6),5.6],['남자화장실',1,16.3,7.6],['1층 뒷문',1,9.1,1.2],
+  ['옥상',4,8,11],
+  ['GS25 정문 앞',1,3.5,20],['주차장',1,8.8,-4.5],['자성교회 정문',1,9,-30.2],['옥계동 정류장',1,-55.5,21.7],['건너편 정류장',1,-79,34.4],['영빈관',1,106.8,19.6],['울엄마해장',1,78.5,19.6],['삼성중고센터',1,64,19.4],['섬김주간보호센터',1,41.4,19.4],['충일교회',1,31,36.4],['미라클센터',1,42.2,36.4],['하나마트',1,-24,36.4],['옥계빌라맨션',1,-36,19.2],['충무새마을금고',1,-71.5,19.2],['성모가정의학과',1,-85.4,19.2],['볼링게임',1,-122,19.6],['대산할인마트',1,-146,19.6],['옥계중앙교회',1,-149.3,36.4]
+].map(([n,f,x,z],i)=>({n,f,x,z,i,out:i>=16}));
+let ROUTE=null;                                                                  /* {to,pts,i,left} */
+const TRAIL=[];{const g=new THREE.ConeGeometry(.11,.3,3);g.rotateX(-PI/2);g.scale(1,.12,1);const m=new THREE.MeshBasicMaterial({color:0xffb400,transparent:true,opacity:.95,fog:false});for(let i=0;i<16;i++){const o=new THREE.Mesh(g,m);o.visible=false;o.renderOrder=5;S.add(o);TRAIL.push(o);}}
+function navTo(p,quiet){const pts=NAV.find(CURF,pl.x,pl.z,p.f,p.x,p.z);if(!pts){toast('그곳까지 가는 길을 못 찾았어요');return false;}if(pl.sit)standUp();ROUTE={to:p,pts,i:0,left:pts[pts.length-1].d,t:0};if(!quiet)toast((p.pin?'찍은 곳':p.n)+' 안내 시작');updateNav(0);return true;}
+function navStop(){ROUTE=null;$('nav').classList.remove('on');for(const o of TRAIL)o.visible=false;}
+function updateNav(dt){
+  const r=ROUTE;if(!r)return;const P=r.pts,car=EL.moving&&pl.x+SH>11.45&&pl.x+SH<12.8&&pl.z>3.95&&pl.z<CZN;if(car)return;
+  let bi=-1,bd=1e9,bs=1e9;for(let i=Math.max(0,r.i-15);i<P.length&&i<r.i+60;i++){if(P[i].f!==CURF)continue;const d=Math.hypot(P[i].x-pl.x,P[i].z-pl.z),sc=d+.25*Math.abs(P[i].d-P[r.i].d);if(sc<bs){bs=sc;bd=d;bi=i;}}   /* 길이 옆으로 되돌아오는 계단에서 나중 구간으로 건너뛰지 않게 */
+  r.t-=dt;if(bi<0||bd>1.6){if(r.t<=0){r.t=1.2;const n=NAV.find(CURF,pl.x,pl.z,r.to.f,r.to.x,r.to.z);if(n){r.pts=n;r.i=0;}}if(bi<0)return;}else r.i=bi;
+  const Q=r.pts,i0=Math.min(r.i,Q.length-1),end=Q[Q.length-1];r.left=end.d-Q[i0].d;
+  if(CURF===end.f&&(r.left<.7||Math.hypot(end.x-pl.x,end.z-pl.z)<.7)){toast((r.to.pin?'찍은 곳':r.to.n)+'에 도착했어요 🎉');tone(880,0,.12,.05);tone(1175,.12,.2,.05);navStop();return;}
+  let a=i0;while(a<Q.length-1&&Q[a].d<Q[i0].d+1.6)a++;
+  const rel=Math.atan2(-(Q[a].x-pl.x),-(Q[a].z-pl.z))-pl.yaw;
+  let ch=null;for(let i=i0;i<Q.length-1;i++)if(Q[i].f!==Q[i+1].f){ch={d:Q[i].d-Q[i0].d,f:Q[i+1].f};break;}
+  const el=$('nav');el.classList.add('on');$('navA').style.transform='rotate('+(-rel*180/PI).toFixed(0)+'deg)';
+  const t1=r.to.pin?'찍은 곳':(r.to.out||r.to.f===CURF||r.to.f===4||/^(GS25|1층)/.test(r.to.n)?'':r.to.f+'층 ')+r.to.n,t2=(ch?(ch.f===4?'옥상':ch.f+'층')+'으로 '+(ch.f>CURF?'↑':'↓')+' · ':'')+Math.max(1,Math.round(r.left))+'m'+(ch?'':' 남음');
+  if($('navT').textContent!==t1)$('navT').textContent=t1;if($('navS').textContent!==t2)$('navS').textContent=t2;
+  /* 바닥 화살표: 앞으로 약 13m */
+  const base=Math.ceil((Q[i0].d+.5)/.85)*.85;let k=i0;
+  TRAIL.forEach((o,n)=>{const d=base+n*.85;while(k<Q.length-1&&Q[k].d<d)k++;if(Q[k].d<d||k<1){o.visible=false;return;}
+    const q=Q[k],b=Q[k-1],c=Q[Math.min(Q.length-1,k+3)],s=q.f===1&&q.x>8.46-SH&&q.z>=2.45?0:stairH(q.x,q.z);
+    o.position.set(q.x,(q.f-3)*H+s+(q.f===1&&(q.z>18.3||q.x<0||q.z<0)?.2:.07),q.z);o.rotation.set(0,Math.atan2(-(c.x-b.x),-(c.z-b.z)),0);o.visible=true;});
+}
+function stairH(x,z){x+=SH;if(z>=0&&z<5.5&&x>6.95&&x<10.1){if(z<2.5)return x<8.46?HF:-HF;const t=(5.5-z)/3;return x<8.42?HF*t:-HF*t;}return 0;}
+/* 지도 위에 남은 길 그리기 */
+function drawRoute(g,fx,fz,test,w){if(!ROUTE)return;g.save();g.strokeStyle='#ffcf2e';g.lineWidth=w;g.lineJoin=g.lineCap='round';g.beginPath();let on=false;for(let i=ROUTE.i;i<ROUTE.pts.length;i++){const p=ROUTE.pts[i];if(!test(p)){on=false;continue;}const x=fx(p.x),z=fz(p.z);on?g.lineTo(x,z):g.moveTo(x,z);on=true;}g.stroke();
+  const e=ROUTE.pts[ROUTE.pts.length-1];if(test(e)){g.fillStyle='#ff5a3c';g.strokeStyle='#fff';g.lineWidth=w*.6;g.beginPath();g.arc(fx(e.x),fz(e.z),w*1.7,0,7);g.fill();g.stroke();}g.restore();}
+const inBld=p=>(p.x>-0.12&&p.x<AEX+0.12&&p.z>-0.12&&p.z<DZ+0.12)||(p.x>=AEX&&p.x<17.95&&p.z>3.25&&p.z<9.1);
+
+/* ---- 전체 지도 화면 ---- */
+const BMP={on:false,tab:'3F',zoom:true,mask:{}};
+const bmC=$('bmC'),bmg=bmC.getContext('2d'),BT=[['out','바깥'],['1F','1층'],['2F','2층'],['3F','3층'],['roof','옥상']],BF={out:1,'1F':1,'2F':2,'3F':3,roof:4};
+const BO={x0:-164,x1:142,z0:-37,z1:42};                                          /* 바깥 전체 지도 범위 */
+function maskOf(tab){if(BMP.mask[tab])return BMP.mask[tab];NAV.build();const f=BF[tab],g=NAV.GR[f],c=document.createElement('canvas');c.width=g.nx;c.height=g.nz;const x=c.getContext('2d'),im=x.createImageData(g.nx,g.nz);
+  for(let j=0;j<g.nz;j++)for(let i=0;i<g.nx;i++){const k=j*g.nx+i;if(!NAV.seen[g.off+k])continue;const p={x:g.x0+(i+.5)*NAV.CS,z:g.z0+(j+.5)*NAV.CS};if(f===1&&inBld(p)!==(tab==='1F'))continue;const road=tab==='out'&&p.z>22&&p.z<34;im.data.set(road?[64,140,118,150]:[70,214,150,tab==='out'?205:105],k*4);}
+  x.putImageData(im,0,0);return BMP.mask[tab]=c;}
+let BV=null;
+function drawBig(){
+  if(!BMP.on)return;const tab=BMP.tab,f=BF[tab],box0=$('bmBox'),dpr=Math.min(2,devicePixelRatio||1),out=tab==='out';let W,Hh,s,x0,z0;
+  if(out){const fit=box0.clientWidth/(BO.x1-BO.x0);s=BMP.zoom?Math.max(4,box0.clientHeight*.96/(BO.z1-BO.z0)):fit;s=Math.min(s,6.5);W=(BO.x1-BO.x0)*s;Hh=(BO.z1-BO.z0)*s;x0=BO.x0;z0=BO.z0;}
+  else{s=Math.min(box0.clientWidth/(X1-X0),box0.clientHeight/(Z1-Z0));W=(X1-X0)*s;Hh=(Z1-Z0)*s;x0=X0;z0=Z0;}
+  const cw=Math.round(W*dpr),ch=Math.round(Hh*dpr);if(bmC.width!==cw||bmC.height!==ch){bmC.width=cw;bmC.height=ch;bmC.style.width=W+'px';bmC.style.height=Hh+'px';}
+  const fx=x=>(x-x0)*s,fz=z=>(z-z0)*s,g=bmg;BV={s,x0,z0};g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#20242c';g.fillRect(0,0,W,Hh);
+  const gr=NAV.GR[f],m=maskOf(tab);
+  if(out){g.fillStyle='#343a46';g.fillRect(0,0,W,fz(18.4));g.fillRect(0,fz(37.3),W,Hh);
+    g.save();const k=s/os;g.translate(fx(OX0)-(oX(OX0))*k,fz(OZ0)-oZ(OZ0)*k);g.scale(k,k);g.beginPath();g.rect(oX(OX0),oZ(BO.z0),oX(OX1)-oX(OX0),oZ(BO.z1)-oZ(BO.z0));g.clip();baseOUT.draw(noText(g));g.restore();}
+  else if(tab==='roof'){g.fillStyle='#3f5f52';g.fillRect(fx(0),fz(0),fx(AEX)-fx(0),fz(DZ)-fz(0));g.fillStyle='#59616f';g.fillRect(fx(5.2),fz(0),fx(12.4)-fx(5.2),fz(5.6)-fz(0));}
+  g.imageSmoothingEnabled=out;
+  if(out||tab==='roof')g.drawImage(m,fx(gr.x0),fz(gr.z0),gr.nx*NAV.CS*s,gr.nz*NAV.CS*s);
+  else{g.save();g.scale(s*(X1-X0)/MW,s*(Z1-Z0)/MH);(tab==='1F'?base1F:tab==='2F'?base2F:base3F).draw(g);g.restore();g.imageSmoothingEnabled=true;g.drawImage(m,fx(gr.x0),fz(gr.z0),gr.nx*NAV.CS*s,gr.nz*NAV.CS*s);}
+  const mine=p=>p.f===f&&(f!==1||inBld(p)===(tab==='1F'));
+  drawRoute(g,fx,fz,mine,out?4:5);
+  const fs=out?(BMP.zoom?12.5:0):0;
+  for(const p of PLACES){if(!mine(p))continue;g.fillStyle='#fff';g.strokeStyle='#1a1d24';g.lineWidth=2;g.beginPath();g.arc(fx(p.x),fz(p.z),out&&!BMP.zoom?2.5:5,0,7);g.fill();g.stroke();
+    if(fs||tab==='roof'){g.font='800 '+(fs||13)+"px 'Gothic A1',sans-serif";g.textAlign='center';g.textBaseline='middle';const up=p.z>30||(p.z<25&&p.z>18),y=fz(p.z)+(p.z>30?17:up?-15:-15);g.lineWidth=4;g.strokeStyle='rgba(20,23,30,.9)';g.lineJoin='round';g.strokeText(p.n,fx(p.x),y);g.fillText(p.n,fx(p.x),y);}}
+  if(out){g.font='800 '+(BMP.zoom?13:9)+"px 'Gothic A1',sans-serif";g.fillStyle='rgba(255,255,255,.75)';g.textAlign='center';g.textBaseline='middle';for(const x of BMP.zoom?[-130,-95,-40,18,62,120]:[-90,60])g.fillText('대종로',fx(x),fz(25));}
+  if(mine({f:CURF,x:pl.x,z:pl.z})){const px=fx(pl.x),pz=fz(pl.z),r=out&&!BMP.zoom?.8:1.35;g.save();g.translate(px,pz);g.rotate(Math.atan2(-Math.cos(pl.yaw),-Math.sin(pl.yaw)));g.scale(r,r);g.fillStyle='rgba(255,207,46,.3)';g.beginPath();g.moveTo(0,0);g.arc(0,0,26,-.6,.6);g.fill();g.fillStyle='#ffcf2e';g.strokeStyle='#1a1a1a';g.lineWidth=1.5;g.beginPath();g.moveTo(11,0);g.lineTo(-7,-7);g.lineTo(-3,0);g.lineTo(-7,7);g.closePath();g.fill();g.stroke();g.restore();}
+}
+const noText=g=>new Proxy(g,{get:(o,k)=>k==='fillText'?()=>{}:typeof o[k]==='function'?o[k].bind(o):o[k],set:(o,k,v)=>{o[k]=v;return true;}});   /* 바깥 바탕의 작은 글씨는 큰 지도에서 새로 씀 */
+function bmList(){const el=$('bmList');el.innerHTML='';for(const p of PLACES){const t=p.out?'out':p.f===4?'roof':p.f+'F';if(t!==BMP.tab)continue;const b=document.createElement('button');b.type='button';b.textContent=p.n;b.onclick=()=>{if(navTo(p))bigMap(false);};el.append(b);}}
+function bmTab(t){BMP.tab=t;for(const b of $('bmTabs').children)b.setAttribute('aria-pressed',b.dataset.t===t);$('bmZoom').style.display=t==='out'?'':'none';$('bmZoom').textContent=BMP.zoom?'한눈에':'크게';bmList();drawBig();if(t==='out'&&BV){const o=mapMode()==='out'?pl.x:8;$('bmBox').scrollLeft=(o-BV.x0)*BV.s-$('bmBox').clientWidth/2;}}
+function bigMap(on){if(on===BMP.on)return;BMP.on=on;$('bm').classList.toggle('on',on);if(!on)return;for(const k in keys)keys[k]=false;bmTab(mapMode());$('bmStop').style.display=ROUTE?'':'none';}
+BT.forEach(([t,n])=>{const b=document.createElement('button');b.type='button';b.dataset.t=t;b.textContent=n;b.onclick=()=>bmTab(t);$('bmTabs').append(b);});
+$('bmX').onclick=()=>bigMap(false);$('bmZoom').onclick=()=>{BMP.zoom=!BMP.zoom;bmTab('out');};$('bmStop').onclick=()=>{navStop();$('bmStop').style.display='none';drawBig();};
+$('navX').onclick=navStop;mapC.onclick=()=>bigMap(true);$('bMap').onclick=()=>bigMap(true);addEventListener('resize',()=>drawBig());
+bmC.onclick=e=>{if(!BV)return;const r=bmC.getBoundingClientRect(),x=BV.x0+(e.clientX-r.left)/BV.s,z=BV.z0+(e.clientY-r.top)/BV.s,f=BF[BMP.tab],q=NAV.near(f,x,z);
+  if(!q||Math.hypot(q.x-x,q.z-z)>2||(f===1&&inBld(q)!==(BMP.tab==='1F'))){toast('그곳은 걸어갈 수 없는 곳이에요');return;}
+  if(navTo({n:'찍은 곳',pin:true,f,x:q.x,z:q.z,out:BMP.tab==='out'}))bigMap(false);};
 
 /* ---------- HUD buttons ---------- */
 let lightsOn=true;
@@ -3604,8 +3755,8 @@ function update(dt,t){
     bubS.scale.set(w,w*0.375,1);
   }
   updateDrinks(dt,t);
-  const z=zoneOf(pl.x,pl.z);if(z[0]!==zoneName){zoneName=z[0];$('zone').innerHTML='';$('zone').append(z[0]);const s=document.createElement('small');s.textContent=z[1];$('zone').append(s);}
-  if(started&&!kvBusy()){updateAct();drawMap();}
+  const z=zoneOf(pl.x,pl.z);if(z[0]+z[1]!==zoneName){zoneName=z[0]+z[1];$('zone').innerHTML='';$('zone').append(z[0]);const s=document.createElement('small');s.textContent=z[1];$('zone').append(s);}
+  if(started&&!kvBusy()){updateAct();updateNav(dt);drawMap();}
   else if(kvBusy()){actBtn.classList.remove('on');lastLabel='';}
 }
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt,now/1000);if(KV.state!=='shown')R.render(S,cam);}
