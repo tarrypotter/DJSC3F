@@ -1252,8 +1252,27 @@ blindTex.repeat.set(1,BL.len/0.17);
    {const cv=ctex(64,288,(c,w,h)=>{c.fillStyle='#f7f7f2';c.fillRect(0,0,w,h);c.strokeStyle='#c9d2dd';c.lineWidth=4;c.strokeRect(2,2,w-4,h-4);c.fillStyle='#1f3f8f';c.font="900 34px 'Gothic A1',sans-serif";c.textAlign='center';c.textBaseline='middle';['옥','계','중','앙','교','회'].forEach((ch,i)=>c.fillText(ch,w/2,28+i*46));});
     box(0.4,1.66,0.1,M(0xf7f7f2),-147.86,GY+0.87,37.42,OUT);
     const o=new THREE.Mesh(new THREE.PlaneGeometry(0.35,1.6),new THREE.MeshBasicMaterial({map:cv}));o.position.set(-147.86,GY+1.7,37.36);o.rotation.y=PI;OUT.add(o);}
-   /* 아래쪽(−x) 옆길 */
-   pl(5.2,13.0,tmat(asphTex,1.4,3.4),-157.3,GY+0.012,44.0,-PI/2,0);}
+   /* 아래쪽(−x) 옆길 자리 → 대종로 56 새빛교회·대동인테리어 (카카오 로드뷰 2026.10): 흰 타일 3층(핑크 띠),
+      옥상 파란 간판 '(대한예수교성결교회) 새빛교회', 1층 베이지 띠 '대동인테리어'·소리지움 010-5249-3026, 서쪽 노란 세로 간판 */
+   {const bx=-156.9,BW=5.7,D=8,zc=41.4;
+    ob(BW,9.6,D,tmat(wt,2.4,2.4),bx,GY,zc);ob(BW+0.3,0.32,D+0.3,M(0x9aa2a8),bx,GY+9.6,zc);
+    for(const yy of [3.05,5.95])ob(BW+0.04,0.22,0.06,M(0xb07a72),bx,GY+yy,37.37);   /* 핑크빛 층 띠 */
+    /* 2층 커튼 친 큰 창 4개 · 3층 창 4개 */
+    for(const xx of [bx-2.05,bx-0.68,bx+0.68,bx+2.05]){pl(1.15,1.5,BM(0x8d99a2),xx,GY+4.45,37.38,0,PI);box(1.25,0.07,0.1,M(0xcfd3d6),xx,GY+3.66,37.34,OUT);pl(1.15,1.4,BM(0x6a7882),xx,GY+7.35,37.38,0,PI);}
+    /* 1층 유리 상점 + 문 */
+    pl(4.4,2.0,glowW,bx,GY+1.15,37.36,0,PI);box(1.0,2.1,0.1,M(0x4a4038),bx+1.6,GY,37.34,OUT);
+    /* 1층 베이지 띠 간판 '대동인테리어' + 소리지움 010-5249-3026 */
+    {const t=ctex(768,128,(c,w,h)=>{c.fillStyle='#d8c69a';c.fillRect(0,0,w,h);c.fillStyle='#7a6a4a';c.font="700 20px 'Gothic A1',sans-serif";c.textAlign='left';c.textBaseline='middle';c.fillText('DAEILSC',36,64);c.fillStyle='#2b2b2b';c.font="900 62px 'Gothic A1',sans-serif";c.textAlign='center';c.fillText('대동인테리어',w*0.52,66);c.fillStyle='#4a4438';c.font="700 20px 'Gothic A1',sans-serif";c.textAlign='right';c.fillText('소리지움',w-20,50);c.font="700 18px 'Gothic A1',sans-serif";c.fillText('010-5249-3026',w-20,84);});
+     box(BW-0.1,0.95,0.14,M(0xd8c69a),bx,GY+2.95,37.42,OUT);
+     const o=new THREE.Mesh(new THREE.PlaneGeometry(BW-0.3,0.85),new THREE.MeshBasicMaterial({map:t}));o.position.set(bx,GY+2.95,37.34);o.rotation.y=PI;OUT.add(o);}
+    /* 옥상 파란 간판 — 대한예수교성결교회 새빛교회 */
+    {const t=ctex(768,128,(c,w,h)=>{c.fillStyle='#1d86c8';c.fillRect(0,0,w,h);c.fillStyle='#eaf6ff';c.textAlign='left';c.textBaseline='middle';c.font="700 22px 'Gothic A1',sans-serif";c.fillText('(대한예수교성결교회)',30,42);c.fillText('성 결 교 회',30,84);c.fillStyle='#ffffff';c.font="900 78px 'Gothic A1',sans-serif";c.textAlign='center';c.fillText('새빛교회',w*0.62,66);});
+     box(4.6,0.95,0.2,M(0x1d86c8),bx-0.2,GY+10.15,37.46,OUT);
+     const o=new THREE.Mesh(new THREE.PlaneGeometry(4.5,0.85),new THREE.MeshBasicMaterial({map:t}));o.position.set(bx-0.2,GY+10.15,37.35);o.rotation.y=PI;OUT.add(o);}
+    /* 서쪽(-x) 모서리 노란 세로 간판 '대동인테리어' */
+    {const vt=ctex(96,512,(c,w,h)=>{c.fillStyle='#f2d24a';c.fillRect(0,0,w,h);c.strokeStyle='#c9a52a';c.lineWidth=4;c.strokeRect(2,2,w-4,h-4);c.fillStyle='#7a2d1a';c.font="900 58px 'Gothic A1',sans-serif";c.textAlign='center';c.textBaseline='middle';['대','동','인','테','리','어'].forEach((ch,i)=>c.fillText(ch,w/2,46+i*80));});
+     box(0.52,3.3,0.14,M(0xf2d24a),bx-BW/2+0.28,GY+5.6,37.40,OUT);
+     const o=new THREE.Mesh(new THREE.PlaneGeometry(0.46,3.2),new THREE.MeshBasicMaterial({map:vt}));o.position.set(bx-BW/2+0.28,GY+5.6,37.32);o.rotation.y=PI;OUT.add(o);}}}
   /* x 58.5~80.5: 건너편 80 (옥계동 42-20) — 흰 타일 2층, 1층 왼쪽(+x)부터 철물·중고·중고가전(노랑)·에어컨(파랑), 2층 '태광이앤씨'·'창성산업'(로드뷰 가림, 장소데이터 기준) */
   {const st80=ctex(256,128,(c,w,h)=>{c.fillStyle='#e7e2d8';c.fillRect(0,0,w,h);c.fillStyle='#55626f';
      for(let x=10;x<w;x+=44){c.fillRect(x,16,30,34);c.fillStyle='#b9b2a4';c.fillRect(x-3,54,36,5);c.fillStyle='#55626f';}
@@ -1719,10 +1738,10 @@ blindTex.repeat.set(1,BL.len/0.17);
    for(const yy of [GY+1.5,GY+4.5,GY+7.3]){const o=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.2),BM(0x4a5a6a));o.position.set(85.52,yy,11.6);o.rotation.y=PI/2;OUT.add(o);}}
   /* ===== 옆길(79-1 과 83 사이, 폭 추정) ===== */
   pl(13.5,30,tmat(asphTex,4,8),93.25,GY+0.010,3.5,-PI/2);
-  /* ===== 83 영빈관 (중국집, 대종로 83 · x≈107, 분홍 3층 건물) — 1·2층 밤색 띠 '영빈관' 간판 + 모서리 세로 붓글씨 간판, 앞 주차 차량·초록 수거함 (카카오 2026.10) ===== */
+  /* ===== 83 영빈관 (중국집, 대종로 83 · x 100.6~108.2, 분홍 3층 건물) — 1·2층 밤색 띠 '영빈관' 간판 + 모서리 세로 붓글씨 간판, 앞 주차 차량·초록 수거함 (카카오 2026.10). 7라운드: 폭 12.4→7.6로 줄이고 동쪽에 85·87·89 상가를 채움 ===== */
   {const pink=ctex(128,128,(c,w,h)=>{c.fillStyle='#e3b6ba';c.fillRect(0,0,w,h);c.strokeStyle='rgba(150,95,100,.22)';c.lineWidth=2;for(let y=0;y<=h;y+=24){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}for(let i=0;i<40;i++){c.fillStyle='rgba(255,255,255,.07)';c.fillRect(rnd()*w,rnd()*h,14,3);}});
-   ob(12.4,9.5,11.9,tmat(pink,4,3),106.8,GY,11.95);ob(12.7,0.3,12.2,M(0xa87d81),106.8,GY+9.5,11.95);
-   pl(7.6,1.85,glowW,106.8,GY+1.15,17.92,0,0);
+   ob(7.6,9.5,11.9,tmat(pink,3,3),104.4,GY,11.95);ob(7.9,0.3,12.2,M(0xa87d81),104.4,GY+9.5,11.95);
+   pl(6.0,1.85,glowW,104.4,GY+1.15,17.92,0,0);
    /* 1·2층 정면 간판 — 밤색 띠 바탕·흰/크림 '정동중화요리 영빈관' + T.286-8787 · 286-8788 (카카오 2026.10) */
    const yb=(w,h)=>{const W=Math.max(160,Math.round(w*96)),Hc=Math.max(64,Math.round(h*96));return new THREE.MeshBasicMaterial({map:ctex(W,Hc,(c,W2,H2)=>{
       c.fillStyle='#5a2d21';c.fillRect(0,0,W2,H2);const g2=c.createLinearGradient(0,0,0,H2);g2.addColorStop(0,'rgba(255,220,190,.20)');g2.addColorStop(.5,'rgba(255,220,190,0)');g2.addColorStop(1,'rgba(30,12,6,.28)');c.fillStyle=g2;c.fillRect(0,0,W2,H2);
@@ -1730,12 +1749,12 @@ blindTex.repeat.set(1,BL.len/0.17);
       c.fillStyle='#f6ead6';c.textBaseline='middle';c.font="800 "+Math.round(H2*0.25)+"px 'Gothic A1',sans-serif";c.textAlign='left';c.fillText('정동중화요리',W2*0.05,H2*0.52);
       c.font="900 "+Math.round(H2*0.60)+"px 'Gothic A1',sans-serif";c.textAlign='center';c.fillText('영빈관',W2*0.455,H2*0.53);
       c.font="700 "+Math.round(H2*0.25)+"px 'Gothic A1',sans-serif";c.textAlign='left';c.fillText('T.286-8787',W2*0.68,H2*0.36);c.fillText('T.286-8788',W2*0.68,H2*0.68);})});};
-   pl(6.6,1.0,yb(6.6,1.0),106.8,GY+2.82,17.92,0,0);
-   pl(6.0,0.9,yb(6.0,0.9),106.8,GY+5.72,17.92,0,0);
-   box(1.15,2.1,0.1,M(0x3a2f28),106.8,GY,17.94,OUT);
-   for(const xx of [103.8,106.8,109.8]){pl(1.55,1.15,BM(0x4a5a6a),xx,GY+4.25,17.92,0,0);box(1.7,0.07,0.12,M(0xd8c9c9),xx,GY+3.6,17.88,OUT);pl(1.55,1.15,BM(0x4a5a6a),xx,GY+7.15,17.92,0,0);box(1.7,0.07,0.12,M(0xd8c9c9),xx,GY+6.5,17.88,OUT);}
+   pl(5.2,1.0,yb(5.2,1.0),104.4,GY+2.82,17.92,0,0);
+   pl(4.8,0.9,yb(4.8,0.9),104.4,GY+5.72,17.92,0,0);
+   box(1.15,2.1,0.1,M(0x3a2f28),104.4,GY,17.94,OUT);
+   for(const xx of [102.2,104.4,106.6]){pl(1.55,1.15,BM(0x4a5a6a),xx,GY+4.25,17.92,0,0);box(1.7,0.07,0.12,M(0xd8c9c9),xx,GY+3.6,17.88,OUT);pl(1.55,1.15,BM(0x4a5a6a),xx,GY+7.15,17.92,0,0);box(1.7,0.07,0.12,M(0xd8c9c9),xx,GY+6.5,17.88,OUT);}
    /* 서쪽(−x) 옆벽 창 3줄 (카카오 2026.10) + 동쪽 옆면 창 */
-   for(const yy of [GY+1.5,GY+4.4,GY+7.3]){for(const zz of [10.4,14.4]){const o=new THREE.Mesh(new THREE.PlaneGeometry(0.95,0.8),BM(0x4a5a6a));o.position.set(100.58,yy,zz);o.rotation.y=-PI/2;OUT.add(o);}const o=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.2),BM(0x4a5a6a));o.position.set(113.02,yy,11.95);o.rotation.y=PI/2;OUT.add(o);}
+   for(const yy of [GY+1.5,GY+4.4,GY+7.3]){for(const zz of [10.4,14.4]){const o=new THREE.Mesh(new THREE.PlaneGeometry(0.95,0.8),BM(0x4a5a6a));o.position.set(100.58,yy,zz);o.rotation.y=-PI/2;OUT.add(o);}const o=new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.2),BM(0x4a5a6a));o.position.set(108.22,yy,11.95);o.rotation.y=PI/2;OUT.add(o);}
    /* 모서리(−x) 세로 붓글씨 간판 — 크림 바탕·짙은 빨강 '영빈관' + 원형 로고, 1~3층 높이 */
    {const vw=Math.round(1.0*112),vh=Math.round(6.4*112);
     const drawV=(c)=>{c.clearRect(0,0,vw,vh);c.fillStyle='#f3e8cf';c.fillRect(0,0,vw,vh);
@@ -1751,24 +1770,60 @@ blindTex.repeat.set(1,BL.len/0.17);
    /* 앞 주차 차량(도로변) + 초록 수거함(인도) */
    {const g=mkCar(0xdfe2e5);g.position.set(110.8,GY+0.03,23.25);g.rotation.y=PI/2;OUT.add(g);}
    {ob(1.05,1.05,0.75,M(0x2f8a5a),111.3,GY+0.14,19.05);ob(1.12,0.1,0.82,M(0x1f6944),111.3,GY+1.19,19.05);pl(0.7,0.28,sign('의류수거','#1f6944','#ffffff',0.7,0.28),111.3,GY+0.72,19.43,0,0);}}
-  /* ===== 83 동쪽(+x) 이웃 — 카카오 2026.10: 옥계철물(대종로 91, 검정 1층) · 옥계해장국(베이지 2층 + 세로 간판) · 주차장 ===== */
-  {ob(8.0,3.7,8.2,M(0x262928),116.9,GY,13.9);ob(8.2,0.22,8.4,M(0x17191a),116.9,GY+3.7,13.9);
-   pl(3.9,0.85,sign('옥계철물','#262928','#f4f4f0',3.9,0.85),116.9,GY+2.95,18.03,0,0);
-   pl(2.6,2.3,BM(0x101213),115.2,GY+1.15,18.03,0,0);pl(2.4,2.3,BM(0x121416),118.5,GY+1.15,18.03,0,0);   /* 열린 창고 칸 */
-   ob(1.9,0.7,0.6,M(0xd8d2c8),115.3,GY+0.02,17.85);ob(1.7,0.5,0.55,M(0xc9b8a8),115.4,GY+0.72,17.85);}   /* 자재 더미 */
-  {const bg2=ctex(128,128,(c,w,h)=>{c.fillStyle='#dfc79a';c.fillRect(0,0,w,h);c.strokeStyle='rgba(150,125,85,.28)';c.lineWidth=2;for(let k=0;k<=w;k+=32){c.beginPath();c.moveTo(k,0);c.lineTo(k,h);c.stroke();}for(let k=0;k<=h;k+=32){c.beginPath();c.moveTo(0,k);c.lineTo(w,k);c.stroke();}});
-   ob(7.8,6.6,8.0,tmat(bg2,2.5,2.2),125.5,GY,14.5);ob(8.0,0.24,8.2,M(0x8c7a5c),125.5,GY+6.6,14.5);
-   for(const xx of [123.3,125.5,127.7]){pl(1.4,1.05,BM(0x4a5a6a),xx,GY+5.1,18.53,0,0);box(1.55,0.08,0.12,M(0xd8ceb8),xx,GY+4.5,18.48,OUT);}
-   pl(6.4,2.1,glowW,125.5,GY+1.25,18.53,0,0);
-   box(7.4,0.36,0.95,M(0x2b2e31),125.5,GY+2.62,18.25,OUT);   /* 어두운 어닝 */
-   box(1.05,2.1,0.1,M(0x2a2a28),125.5,GY,18.55,OUT);
-   /* 세로 간판 '옥계해장국' — 흰 바탕·짙은 초록 글씨 (서쪽 모서리) */
-   {const vt2=ctex(96,480,(c,w,h)=>{c.fillStyle='#f4f4f0';c.fillRect(0,0,w,h);c.strokeStyle='#cfd3cc';c.lineWidth=4;c.strokeRect(2,2,w-4,h-4);c.fillStyle='#2e4a3a';c.font="900 66px 'Gothic A1',sans-serif";c.textAlign='center';c.textBaseline='middle';['옥','계','해','장','국'].forEach((ch,i)=>c.fillText(ch,w/2,62+i*90));});
-    box(0.72,3.4,0.16,M(0xf4f4f0),121.75,GY+2.0,18.5,OUT);
-    const o=new THREE.Mesh(new THREE.PlaneGeometry(0.66,3.3),new THREE.MeshBasicMaterial({map:vt2}));o.position.set(121.75,GY+3.7,18.60);OUT.add(o);}}
-  /* 83·해장국 앞 주차장 (흰 승용차) */
-  pl(6.0,6.4,tmat(asphTex,1.8,1.8),130.2,GY+0.011,16.8,-PI/2);
-  {const g2=mkCar(0xf1f1ee);g2.position.set(131.0,GY+0.03,16.4);g2.rotation.y=-PI/2;OUT.add(g2);}
+  /* ===== 85 그린리빙인테리어 (대종로 85 · 베이지 아치 건물, 중앙 유리 커튼월) — 카카오 로드뷰 2026.10 ===== */
+  {const st=ctex(128,128,(c,w,h)=>{c.fillStyle='#d8c6a2';c.fillRect(0,0,w,h);for(let i=0;i<70;i++){c.fillStyle='rgba(150,120,80,.10)';c.fillRect(rnd()*w,rnd()*h,14,3);}c.fillStyle='rgba(120,96,64,.18)';c.fillRect(0,60,w,2);});
+   ob(5.2,9.4,8.4,tmat(st,2.2,2.6),110.8,GY,14.1);ob(5.4,0.26,8.6,M(0xa8946e),110.8,GY+9.4,14.1);
+   /* 중앙 2~3층 짙은 청록 유리 커튼월 + 흰 세로 틀 */
+   pl(2.0,4.6,BM(0x33505c),110.7,GY+5.6,18.34,0,0);
+   for(const xx of [109.75,111.65])box(0.07,4.7,0.08,M(0xd9d6cc),xx,GY+5.6,18.36,OUT);
+   box(2.0,0.07,0.08,M(0xd9d6cc),110.7,GY+5.9,18.36,OUT);
+   /* 2층 좌우 아치 창 */
+   for(const [xx,ww] of [[108.85,0.8],[109.9,0.62],[112.0,0.5],[112.95,0.5]]){const a=new THREE.Mesh(new THREE.PlaneGeometry(ww,1.15),BM(0x3d5560));a.position.set(xx,GY+7.35,18.34);OUT.add(a);}
+   /* 1층 흰 띠 간판 '그린리빙인테리어' */
+   {const t=ctex(640,128,(c,w,h)=>{c.fillStyle='#f4f4f1';c.fillRect(0,0,w,h);c.strokeStyle='#c9cdd2';c.lineWidth=6;c.strokeRect(3,3,w-6,h-6);c.fillStyle='#20407a';c.font="900 68px 'Gothic A1',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('그린리빙인테리어',w/2,h/2+4);});
+    box(4.8,0.86,0.14,M(0xf4f4f1),110.8,GY+2.95,18.36,OUT);
+    const o=new THREE.Mesh(new THREE.PlaneGeometry(4.6,0.78),new THREE.MeshBasicMaterial({map:t}));o.position.set(110.8,GY+2.95,18.45);OUT.add(o);}
+   pl(4.6,2.05,glowW,110.8,GY+1.2,18.32,0,0);box(0.95,2.05,0.1,M(0x353a40),109.0,GY,18.34,OUT);}
+  /* ===== 87 착한팔남매생고기 (대종로 87 · 흰 2층 + 빨간 간판 + 바깥 계단) — 카카오 로드뷰 2026.10 ===== */
+  {ob(4.0,6.6,8.0,M(0xe9eae8),115.4,GY,14.3);ob(4.2,0.24,8.2,M(0xb9b6ae),115.4,GY+6.6,14.3);
+   {const t=ctex(768,128,(c,w,h)=>{c.fillStyle='#d0231f';c.fillRect(0,0,w,h);c.fillStyle='#26231d';c.beginPath();c.arc(64,64,46,0,7);c.fill();c.fillStyle='#e9a24c';c.beginPath();c.arc(64,64,30,0,7);c.fill();c.fillStyle='#ffffff';c.font="700 30px 'Gothic A1',sans-serif";c.textAlign='left';c.textBaseline='middle';c.fillText('착한·팔남매',122,42);c.fillStyle='#ffffff';c.font="900 66px 'Gothic A1',sans-serif";c.fillText('생고기',122,90);});
+    box(3.9,0.78,0.14,M(0xd0231f),115.4,GY+3.02,18.38,OUT);
+    const o=new THREE.Mesh(new THREE.PlaneGeometry(3.8,0.72),new THREE.MeshBasicMaterial({map:t}));o.position.set(115.4,GY+3.02,18.47);OUT.add(o);}
+   box(3.9,0.1,0.14,M(0xf2c81e),115.4,GY+2.58,18.38,OUT);                    /* 노란 띠 */
+   pl(3.4,1.9,glowW,115.4,GY+1.05,18.34,0,0);box(0.9,2.0,0.1,M(0x2f3338),113.9,GY,18.36,OUT);
+   for(let k=0;k<5;k++)box(0.5,0.22,0.9,M(0x9aa0a6),117.25,GY+0.12+k*0.42,17.6+k*0.7,OUT);}   /* 바깥 계단 (동쪽) */
+  /* ===== 89 GCOVA·휴대폰 (대종로 89 · 회색 5층, 1층 GCOVA 검정 간판·휴대폰 파란 간판) — 카카오 로드뷰 2026.10 ===== */
+  {const gs=ctex(128,128,(c,w,h)=>{c.fillStyle='#cfd2d3';c.fillRect(0,0,w,h);c.fillStyle='rgba(120,124,128,.18)';for(let y=0;y<h;y+=24)c.fillRect(0,y,w,2);});
+   ob(5.2,15.4,8.4,tmat(gs,2.0,5.0),120.0,GY,14.1);ob(5.4,0.3,8.6,M(0x9a9ea2),120.0,GY+15.4,14.1);
+   for(let r=0;r<4;r++){for(const xx of [118.3,120.0,121.7])pl(1.35,1.15,BM(0x6d7f8c),xx,GY+4.8+r*2.9,18.32,0,0);box(5.0,0.07,0.1,M(0xb9bdc0),120.0,GY+4.18+r*2.9,18.3,OUT);}
+   /* 1층 GCOVA 검정 간판 + 휴대폰 파란 간판 */
+   {const t=ctex(384,96,(c,w,h)=>{c.fillStyle='#141518';c.fillRect(0,0,w,h);c.fillStyle='#ffffff';c.font="900 58px 'Arial Black','Gothic A1',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('GCOVA',w/2,h/2+2);});
+    box(2.5,0.72,0.14,M(0x141518),120.7,GY+2.95,18.34,OUT);
+    const o=new THREE.Mesh(new THREE.PlaneGeometry(2.4,0.66),new THREE.MeshBasicMaterial({map:t}));o.position.set(120.7,GY+2.95,18.43);OUT.add(o);}
+   {const t=ctex(320,96,(c,w,h)=>{c.fillStyle='#1f4fa0';c.fillRect(0,0,w,h);c.fillStyle='#ffffff';c.font="900 56px 'Gothic A1',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('휴대폰',w/2,h/2+2);});
+    box(1.7,0.78,0.14,M(0x1f4fa0),118.75,GY+2.95,18.32,OUT);
+    const o=new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.7),new THREE.MeshBasicMaterial({map:t}));o.position.set(118.75,GY+2.95,18.41);OUT.add(o);}
+   pl(4.8,1.9,glowW,120.0,GY+1.1,18.32,0,0);box(1.0,2.05,0.1,M(0x2a2e33),121.2,GY,18.36,OUT);}
+  /* ===== 91 옥계철물 (대종로 91, 검정 1층) — 7라운드: 89·91·93 사이를 실제 간격으로 밀어 x 125로 이동 ===== */
+  {ob(4.8,3.7,8.2,M(0x262928),125.0,GY,13.9);ob(5.0,0.22,8.4,M(0x17191a),125.0,GY+3.7,13.9);
+   pl(3.6,0.85,sign('옥계철물','#262928','#f4f4f0',3.6,0.85),125.0,GY+2.95,18.03,0,0);
+   pl(2.0,2.3,BM(0x101213),124.0,GY+1.15,18.03,0,0);pl(1.9,2.3,BM(0x121416),126.3,GY+1.15,18.03,0,0);   /* 열린 창고 칸 */
+   ob(1.5,0.7,0.6,M(0xd8d2c8),123.9,GY+0.02,17.85);ob(1.4,0.5,0.55,M(0xc9b8a8),124.0,GY+0.72,17.85);}   /* 자재 더미 */
+  /* ===== 93 옥계해장국 (검정 세로 슬랫 2층 · 흰 글씨 간판 · 어두운 어닝 · 앞 야채 상자) — 카카오 로드뷰 2026.10 ===== */
+  {const dk=ctex(128,128,(c,w,h)=>{c.fillStyle='#23252a';c.fillRect(0,0,w,h);c.strokeStyle='rgba(90,94,100,.5)';c.lineWidth=3;for(let k=0;k<=w;k+=16){c.beginPath();c.moveTo(k,0);c.lineTo(k,h);c.stroke();}});   /* 검정 세로 슬랫 2층 */
+   ob(4.2,6.8,8.0,tmat(dk,2.2,2.4),129.5,GY,14.4);ob(4.4,0.22,8.2,M(0x15171b),129.5,GY+6.8,14.4);
+   box(3.9,0.32,0.95,M(0x1d2024),129.5,GY+2.52,18.62,OUT);   /* 어두운 어닝 */
+   pl(3.5,1.9,glowW,129.5,GY+1.12,18.42,0,0);
+   box(0.95,2.05,0.1,M(0x1b1d21),128.2,GY,18.44,OUT);
+   /* 흰 글씨 '옥계해장국' (검정 바탕) */
+   {const t=ctex(384,96,(c,w,h)=>{c.fillStyle='#17191c';c.fillRect(0,0,w,h);c.fillStyle='#f2f4f0';c.font="900 56px 'Gothic A1',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('옥계해장국',w/2,h/2+2);});
+    box(3.4,0.74,0.14,M(0x17191c),129.5,GY+3.05,18.44,OUT);
+    const o=new THREE.Mesh(new THREE.PlaneGeometry(3.3,0.68),new THREE.MeshBasicMaterial({map:t}));o.position.set(129.5,GY+3.05,18.53);OUT.add(o);}
+   /* 앞 야채·과일 상자 */
+   for(const [bx2,cc] of [[128.5,0xd0452a],[129.1,0xe8951c],[129.7,0x4f8a3a],[130.3,0xf0c41b]])box(0.5,0.35,0.6,M(cc),bx2,GY+0.18,18.8,OUT);}
+  /* 93 앞 주차장 (흰 승용차) */
+  pl(3.4,5.6,tmat(asphTex,1.2,1.8),133.2,GY+0.011,17.0,-PI/2);
+  {const g2=mkCar(0xf1f1ee);g2.position.set(133.2,GY+0.03,15.2);g2.rotation.y=0;OUT.add(g2);}
 
   /* ===================== 뒤쪽 2열 건물 (길 건너 상가 뒤) + 먼 동네 ===================== */
   const hm=[M(0xeeeae2),M(0xe2d6c2),M(0xd6d9dc),M(0xc9b49a)];
@@ -3379,8 +3434,8 @@ function collide(){if(!collide._m){collide._m=1;EL.markF3();}const r=0.27;for(le
 function floorH(x,z){x+=SH;if(CURF===1&&x>=8.46&&x<10.1&&z>=SZ0-.05&&z<SZ1)return 0;   /* 1층: 내려가는 계단 없음 — 평평한 바닥 */
   if(z>=0&&z<SZ1&&x>6.95&&x<10.1){if(z<SZ0)return x<8.46?HF:-HF;const t=(SZ1-z)/3;return x<8.42?HF*t:-HF*t;}return 0;}   /* 계단 경사면 그대로 연속 높이: 서쪽 0→+1.6, 동쪽 0→-1.6 (중간참에서 층 판정만 바뀜) */
 /* 바깥 구역 이름: 같은 쪽 인도에서 가장 가까운 곳 (전에는 어디에 서도 'GS25 앞'으로 나왔음 — 피클 #113798) */
-const NEARS=[[7.5,'GS25 옥계프리미엄점'],[-9,'옥계빌라맨션 A동'],[-36,'옥계빌라맨션'],[-57,'신진옥계빌라'],[-71.5,'충무새마을금고'],[-83.5,'성모가정의학과'],[-101,'태화지업사 · 와노래연습장'],[-122,'볼링게임'],[-146,'대산할인마트'],[-157,'김밥사랑'],[25,'대종로 75'],[41.4,'섬김주간보호센터'],[55.5,'대종로 77'],[64,'삼성중고센터'],[78.5,'울엄마해장'],[106.8,'정동중화요리 영빈관'],[116.9,'옥계철물'],[125.5,'옥계해장국']],
-  NEARN=[[-149.3,'옥계중앙교회'],[-86,'부산식당 · 대종로 64'],[-68,'솔빛아파트'],[-49,'대종로 70'],[-24,'하나마트'],[7,'킹노래연습장'],[31,'충일교회'],[42.2,'미라클센터'],[52.5,'성인용품'],[69,'대종로 80 · 중고가전'],[88,'인홍']];
+const NEARS=[[7.5,'GS25 옥계프리미엄점'],[-9,'옥계빌라맨션 A동'],[-36,'옥계빌라맨션'],[-57,'신진옥계빌라'],[-71.5,'충무새마을금고'],[-83.5,'성모가정의학과'],[-101,'태화지업사 · 와노래연습장'],[-122,'볼링게임'],[-146,'대산할인마트'],[-157,'김밥사랑'],[25,'대종로 75'],[41.4,'섬김주간보호센터'],[55.5,'대종로 77'],[64,'삼성중고센터'],[78.5,'울엄마해장'],[104.4,'정동중화요리 영빈관'],[110.8,'그린리빙인테리어'],[115.4,'착한팔남매생고기'],[120,'GCOVA · 휴대폰'],[125,'옥계철물'],[129.5,'옥계해장국']],
+  NEARN=[[-156.9,'새빛교회 · 대동인테리어'],[-149.3,'옥계중앙교회'],[-86,'부산식당 · 대종로 64'],[-68,'솔빛아파트'],[-49,'대종로 70'],[-24,'하나마트'],[7,'킹노래연습장'],[31,'충일교회'],[42.2,'미라클센터'],[52.5,'성인용품'],[69,'대종로 80 · 중고가전'],[88,'인홍']];
 const nearPlace=(x,z)=>{let b='',d=1e9;for(const [px,n] of z<28?NEARS:NEARN){const e=Math.abs(px-x);if(e<d){d=e;b=n;}}return b;};
 function zoneOf(x,z){if(z>-0.3&&z<18.3&&x>-0.3)x=xmap(CURF===3?xt3(z):z<GC?XN:XU,x,true);else if(z<=18.5&&x>15)x+=3;   /* 구역 판정은 설계 좌표로 */
   if(CURF===1&&z>18.4&&z<22.3&&x>-58.5&&x<-52.5)return['옥계동 정류장','20970 · 옥계교 방면'];if(CURF===1&&z>18.4&&z<22.3&&x>-118&&x<-106)return['카포스 앞 횡단보도','건너편 카포스 한밭카인테리어 · 신호등'];if(CURF===1&&z>=18.06&&z<19.9&&x>2&&x<5)return['GS25 정문 앞','계산대 오른쪽 출구 · 대종로 쪽'];if(CURF===1&&z<-25.8)return['자성교회 정문 앞','모암로7번길 · 기독교한국침례회 자성교회'];if(CURF===1&&z<-0.2&&z>-9.05&&x>-0.3&&x<16.5)return['주차장','계단실 자동문 밖 · 앞에 자성교회 뒷면'];if(CURF===1&&x>10.15&&x<11.3&&z<3.6&&z>-0.2)return['1층 계단실 뒷문','밖은 주차장 마당'];if(z<CZN-0.02&&z>3.9&&x>11.4&&x<12.85)return['엘리베이터','1·2·3층 버튼을 눌러 보세요'];if(CURF===1&&x<-0.3&&z>-25.9&&z<=18.5)return['대종로71번길','골목 · 옥계빌라맨션 · 자성교회 쪽'];if(CURF===1&&z>=18.5&&z<37.4&&(x<-0.3||x>18.1||z>18.5)){const nr=nearPlace(x,z);if(z>22.2&&z<33.8)return['대종로',nr+' 앞 도로'];if(z>=33.8)return['대종로 건너편',nr+' 앞'];return['인도',nr+' 앞'];}if(CURF===1&&z<=18.5&&x>=18.1&&!(x<21.2&&z>3.4&&z<9))return['동쪽 이웃','75 · 115 · 77 섬김주간보호센터 쪽'];if(CURF===4)return['옥상','사진 없어 일반적인 옥상으로 추정 · 출입 박스로 3층'];if(CURF!==3){if((z<CZN-0.02&&x>13.1||z<CW&&x>13.5)&&x<16.6)return[CURF+'층 여자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(x>EX&&z<GC)return[CURF+'층 남자화장실',CURF===1?'문 옆 스위치로 불을 켤 수 있어요':'불 꺼진 상태예요'];if(z<CZN-0.02)return[CURF+'층 계단실','계단으로 걸어서 다른 층에 갈 수 있어요'];if(CURF===2)return['2층','불 꺼진 빈 임대 공간'];if(x>GX&&z<GC)return['1층 복도','카페 쪽 문으로 GS25에 들어가요'];return['1층 GS25','편의점'];}if((z<CZN-0.02&&x>13.1||z<CW&&x>13.5)&&x<16.6)return['여자화장실','세면대 1개 · 걸레 세면대 1개 · 볼일 칸 2개'];if(x>EX&&z<GC)return['남자화장실','세면대 1개 · 볼일 칸 · 소변기 2개'];if(x<GX&&z<GC)return['카페','카운터에서 커피를 주문해 보세요'];if(z<CZN-0.02)return x<STX?['계단실','계단 · 엘리베이터 · 화장실']:['복도 끝','엘리베이터 · 화장실'];if(z<GC)return['복도','유리 파티션 너머 홀 · 자동문'];if(x>KX)return['주방','냉장고 · 화로 · 세로 창문'];return['식당 홀','빈 자리에 앉아 보세요'];}
@@ -3544,8 +3599,9 @@ const baseOUT=mkBase(MW,HDR+OMH,g=>{
   B(52.6,58.4,8.4,18.2,'#8c7d64');                                                                 /* 77·79 사이 베이지 2층 */
   B(58.5,69.5,5,14.2,'#655f4f');                                                                   /* 79 삼성중고센터 */
   B(71.5,85.5,5.3,17.9,'#555b67');                                                                 /* 79-1 울엄마해장 */
-  B(100.6,113,6,17.9,'#7a5862');                                                                   /* 83 영빈관(정동중화요리) */
-  B(113.2,121.2,9.8,18,'#2f3231');B(121.6,129.4,10.5,18.5,'#8f7f5e');                               /* 옥계철물·옥계해장국 (지도 오른쪽 끝은 x 118까지) */
+  B(100.6,108.2,6,17.9,'#7a5862');                                                                 /* 83 영빈관(정동중화요리) */
+  B(108.2,113.4,8,18.3,'#8c7d64');B(113.4,117.4,5,18.3,'#7d3a36');B(117.4,122.6,8,18.3,'#6b7078');  /* 85 인테리어·87 생고기·89 GCOVA */
+  B(122.6,127.4,9.8,18,'#2f3231');B(127.4,131.6,10.5,18.5,'#2a2c30');                              /* 91 옥계철물·93 옥계해장국 (지도 오른쪽 끝은 x 118까지) */
   B(-64,-55,37.4,45.4,'#4e5563');B(-42,-5,37.4,45.4,'#5c574d');B(2,12,37.4,45.4,'#4e5563');        /* 길 건너: 솔빛·72·74 */
   B(25.5,36.5,42.5,52.5,'#6b4a44');B(37.95,46.45,37.4,45.4,'#4e5563');B(48,57,37.4,45.4,'#5a5560');   /* 충일교회·미라클센터·상가 */
   B(58.5,80.5,37.4,45.4,'#4e5563');                                                                /* 건너편 80 */
@@ -3561,7 +3617,7 @@ const baseOUT=mkBase(MW,HDR+OMH,g=>{
   g.font="700 11px 'Gothic A1',sans-serif";g.fillText('옥계빌라',oX(-27),oZ(0));
   g.font="700 9px 'Gothic A1',sans-serif";g.fillText('75',oX(25.2),oZ(11.4));g.fillText('섬김',oX(41.45),oZ(16.7));
   g.fillText('삼성중고센터',oX(64),oZ(5.4));g.fillText('울엄마해장',oX(78.5),oZ(15.2));
-  g.font="800 12px 'Gothic A1',sans-serif";g.fillText('영빈관',oX(106.8),oZ(11.9));
+  g.font="800 12px 'Gothic A1',sans-serif";g.fillText('영빈관',oX(104.4),oZ(11.9));
   g.font="700 9px 'Gothic A1',sans-serif";g.fillStyle='rgba(255,255,255,.9)';
   g.fillText('하나마트',oX(-24),oZ(41.4));g.fillText('충일교회',oX(31),oZ(47.5));g.fillText('미라클',oX(42.2),oZ(41.4));g.fillText('중고가전',oX(69),oZ(41.4));
   g.fillStyle='rgba(255,255,255,.82)';g.font="700 10px 'Gothic A1',sans-serif";
@@ -3664,7 +3720,7 @@ const PLACES=[
   ['임대 공간',2,6.9,13],['여자화장실',2,X3(14.3,5.6),5.6],['남자화장실',2,16.3,7.6],
   ['GS25 계산대',1,4.9,15.3],['GS25 카페 자리',1,3.3,6.6],['여자화장실',1,X3(14.3,5.6),5.6],['남자화장실',1,16.3,7.6],['1층 뒷문',1,9.1,1.2],
   ['옥상',4,8,11],
-  ['GS25 정문 앞',1,3.5,20],['주차장',1,8.8,-4.5],['자성교회 정문',1,9,-30.2],['옥계동 정류장',1,-55.5,21.7],['건너편 정류장',1,-79,34.4],['영빈관',1,106.8,19.6],['옥계해장국',1,125.5,19.8],['옥계철물',1,116.9,19.8],['울엄마해장',1,78.5,19.6],['삼성중고센터',1,64,19.4],['섬김주간보호센터',1,41.4,19.4],['충일교회',1,31,36.4],['미라클센터',1,42.2,36.4],['하나마트',1,-24,36.4],['옥계빌라맨션',1,-36,19.2],['충무새마을금고',1,-71.5,19.2],['성모가정의학과',1,-85.4,19.2],['볼링게임',1,-122,19.6],['대산할인마트',1,-146,19.6],['옥계중앙교회',1,-149.3,36.4]
+  ['GS25 정문 앞',1,3.5,20],['주차장',1,8.8,-4.5],['자성교회 정문',1,9,-30.2],['옥계동 정류장',1,-55.5,21.7],['건너편 정류장',1,-79,34.4],['영빈관',1,104.4,19.6],['그린리빙인테리어',1,110.8,19.5],['착한팔남매생고기',1,115.4,19.5],['GCOVA · 휴대폰',1,120,19.5],['옥계해장국',1,129.5,19.8],['옥계철물',1,125,19.8],['울엄마해장',1,78.5,19.6],['삼성중고센터',1,64,19.4],['섬김주간보호센터',1,41.4,19.4],['충일교회',1,31,36.4],['미라클센터',1,42.2,36.4],['하나마트',1,-24,36.4],['옥계빌라맨션',1,-36,19.2],['충무새마을금고',1,-71.5,19.2],['성모가정의학과',1,-85.4,19.2],['볼링게임',1,-122,19.6],['대산할인마트',1,-146,19.6],['옥계중앙교회',1,-149.3,36.4]
 ].map(([n,f,x,z],i)=>({n,f,x,z,i,out:i>=16}));
 let ROUTE=null;                                                                  /* {to,pts,i,left} */
 const TRAIL=[];{const g=new THREE.ConeGeometry(.11,.3,3);g.rotateX(-PI/2);g.scale(1,.12,1);const m=new THREE.MeshBasicMaterial({color:0xffb400,transparent:true,opacity:.95,fog:false});for(let i=0;i<16;i++){const o=new THREE.Mesh(g,m);o.visible=false;o.renderOrder=5;S.add(o);TRAIL.push(o);}}
