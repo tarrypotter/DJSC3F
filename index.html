@@ -449,6 +449,7 @@ const xmap=(t,x,inv)=>{if(!t)return x;const a=inv?1:0,b=1-a,n=t.length-1;if(x<=t
 const xt3=z=>z<GC-0.3?XN:z<9.9?XG:XH;                      /* 3층: 앞뒤 위치(z)에 따라 쓰는 꺾은선 */
 const X3=(x,z)=>xmap(xt3(z),x);                            /* 설계 x → 실제 x (3층) */
 const SH=1.6;                                              /* 계단실·엘베 구간은 통째로 1.6m 서쪽 */
+const SZ0=1.2,SZ1=4.2,EWX=10.06;                          /* 계단: z 4.2에서 시작해 1.2까지, 그 북쪽은 창 앞 중간참 / EWX=계단 오른쪽 대리석 벽 (IMG_1157·1141·1160) */
 const panelMat=new THREE.MeshBasicMaterial({color:0xffffff});
 const amb=new THREE.AmbientLight(0xffffff,0.5), hemi=new THREE.HemisphereLight(0xffffff,0x7d8794,0.42), sun=new THREE.DirectionalLight(0xfff3df,0.32);
 sun.position.set(-10,9,26); S.add(amb,hemi,sun);
@@ -464,10 +465,10 @@ floor(0,GX,0,GC,tmat(carpet,GX,GC));                                 /* 카페 �
 floor(0,KX,GC,DZ,tmat(carpet,KX,DZ-GC));                             /* 홀 카펫 */
 floor(KX,EX,GC,DZ,tmat(carpet,EX-KX,DZ-GC));                         /* 주방 쪽도 홀과 같은 회청색 카펫타일 (사진) */
 floor(GX,EX,CZN,GC,tmat(granite,(EX-GX)/1.2,(GC-CZN)/1.2,{color:0xe0d6d1}));          /* 복도 화강암 타일 */
-floor(GX,8.5,0,CZN,tmat(granite,(8.5-GX)/1.2,CZN/1.2,{color:0xe0d6d1})); floor(10.1,EX,0,CZN,tmat(granite,(EX-10.1)/1.2,CZN/1.2,{color:0xe0d6d1})); floor(8.5,10.1,5.5,CZN,tmat(granite,1.6/1.2,0.1/1.2,{color:0xe0d6d1}));   /* 계단실·화장실 (내려가는 계단 자리는 뚫림) */
+floor(STX,EX,0,CZN,tmat(granite,(EX-10.1)/1.2,CZN/1.2,{color:0xe0d6d1}));   /* 계단실·화장실 (내려가는 계단 자리는 뚫림) */
 floor(STX,EX,CZN,GC,tmat(granite,(EX-STX)/1.2,(GC-CZN)/1.2,{color:0xe0d6d1}));
 ceil(0,GX,0,GC,H-0.02); ceil(0,EX,GC,DZ,H-0.02);   /* 옥상 바닥 밑면(y=H)과 겹쳐 깜빡이던 것 방지 */
-ceil(GX,EX,CZN,GC,HC,domeTex,0.3); ceil(STX,EX,0,CZN,HC); ceil(GX,STX,0,CZN,H+2.6);   /* 계단실 천장은 옥탑 지붕 높이 — 오르는 동안 머리가 닿지 않음 */
+ceil(GX,EX,CZN,GC,HC,domeTex,0.3); ceil(STX,EX,0,CZN,HC); ceil(GX,STX,0,CZN,H+2.56);   /* 계단실 천장은 옥탑 지붕 높이 — 오르는 동안 머리가 닿지 않음 */
 
 /* ---- 창벽 (서·남) ---- */
 const BL={len:1.9,target:1.9,meshes:[],bars:[]};
@@ -742,7 +743,7 @@ blindTex.repeat.set(1,BL.len/0.17);
   /* 옥상 바닥 (3.2~3.25) · 난간벽 · 코핑 · 금속 펜스 */
   const urTex=ctex(256,256,(g,w,h)=>{g.fillStyle='#647f73';g.fillRect(0,0,w,h);for(let i=0;i<520;i++){const v=rnd()<.5?40:215;g.fillStyle=`rgba(${v},${v+18},${v+4},.045)`;g.fillRect(rnd()*w,rnd()*h,rnd()*22+2,rnd()*6+1);}
     g.strokeStyle='rgba(32,50,43,.5)';g.lineWidth=2;g.strokeRect(1,1,w-2,h-2);g.beginPath();g.moveTo(w/2,0);g.lineTo(w/2,h);g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();});
-  {const urm=tmat(urTex,8,8);box(GX-X0,0.05,Z1-Z0,urm,(X0+GX)/2,H,zcB,EXTRA);box(X1-STX,0.05,Z1-Z0,urm,(STX+X1)/2,H,zcB,EXTRA);box(STX-GX,0.05,Z1-CZN,urm,(GX+STX)/2,H,(CZN+Z1)/2,EXTRA);}   /* 옥상 바닥 — 계단실 위는 뚫림 */
+  {const urm=tmat(urTex,8,8);const RG=6.24;box(RG-X0,0.05,Z1-Z0,urm,(X0+RG)/2,H,zcB,EXTRA);box(X1-STX,0.05,Z1-Z0,urm,(STX+X1)/2,H,zcB,EXTRA);box(STX-RG,0.05,Z1-CZN,urm,(RG+STX)/2,H,(CZN+Z1)/2,EXTRA);}   /* 옥상 바닥 — 계단실 위는 뚫림 */
   const PM=M(0xd9d4c8),RM=M(0x8e959b),MT=M(0xc9ccd0);
   box(wB,1.1,0.2,PM,cxB,H,Z0+0.1,EXTRA);box(wB,1.1,0.2,PM,cxB,H,Z1-0.1,EXTRA);
   box(0.2,1.1,dB,PM,X0+0.1,H,zcB,EXTRA);box(0.2,1.1,dB,PM,X1-0.1,H,zcB,EXTRA);
@@ -762,11 +763,11 @@ blindTex.repeat.set(1,BL.len/0.17);
    box(8.3,0.34,0.12,M(0xf1efe9),3.9,H+2.55,-2.36,EXTRA);                /* 흰 앞면 파라펫 */
    box(8.2,0.06,2.4,M(0x4a4640),3.9,H+2.36,-1.05,EXTRA);                 /* 어두운 소피트 */
    cyl(0.07,0.07,0.03,M(0xfff4cf),3.9,H+2.33,-1.1,10,EXTRA);            /* 천장 조명 */
-   box(8.0,2.4,0.2,M(0xeeece6),3.9,H,0.9,EXTRA);}                       /* 발코니 뒤 옥탑 벽 */
+   box(6.2,2.4,0.2,M(0xeeece6),3.05,H,0.9,EXTRA);}                       /* 발코니 뒤 옥탑 벽 */
   /* 계단 출입 박스(옥탑) + 문 */
-  box(0.15,2.6,CZN,W3,GX+0.075,H,CZN/2,EXTRA);box(0.15,2.6,CZN,W3,STX-0.075,H,CZN/2,EXTRA);box(STX-GX,2.6,0.15,W3,(GX+STX)/2,H,0.075,EXTRA);
-  box(8.8-GX,2.6,0.15,W3,(GX+8.8)/2,H,CZN-0.075,EXTRA);box(STX-9.8,2.6,0.15,W3,(9.8+STX)/2,H,CZN-0.075,EXTRA);box(1.0,0.5,0.15,W3,9.3,H+2.1,CZN-0.075,EXTRA);
-  box(STX-GX+0.34,0.14,CZN+0.34,RM,(GX+STX)/2,H+2.6,CZN/2,EXTRA);
+  box(0.15,2.6,CZN,W3,6.24,H,CZN/2,EXTRA);box(0.15,2.6,CZN,W3,STX-0.075,H,CZN/2,EXTRA);box(STX-6.2,2.6,0.15,W3,(6.2+STX)/2,H,0.075,EXTRA);
+  box(8.8-6.2,2.6,0.15,W3,(6.2+8.8)/2,H,CZN-0.075,EXTRA);box(STX-9.8,2.6,0.15,W3,(9.8+STX)/2,H,CZN-0.075,EXTRA);box(1.0,0.5,0.15,W3,9.3,H+2.1,CZN-0.075,EXTRA);
+  box(STX-6.2+0.34,0.14,CZN+0.34,RM,(6.2+STX)/2,H+2.6,CZN/2,EXTRA);
   box(0.05,2.1,1.0,M(0x5a6470),8.85,H,CZN-0.55,EXTRA);   /* 옥상 출입문은 열린 채로 — 동쪽 계단에서 걸어 나감 */
   box(1.16,0.07,0.07,MT,9.3,H+2.1,CZN+0.05,EXTRA);box(0.07,2.1,0.07,MT,8.76,H,CZN+0.05,EXTRA);box(0.07,2.1,0.07,MT,9.84,H,CZN+0.05,EXTRA);
   box(0.06,0.06,0.12,MT,9.65,H+1.0,CZN+0.1,EXTRA);
@@ -1904,7 +1905,7 @@ const marbleWall=tmat(marble,10,2.2);
   box(0.94,2.15,0.05,M(0x3b4047),1.6,0,-0.015);box(0.03,0.12,0.05,STEEL,1.93,0.98,0.03);box(0.16,0.09,0.012,M(0xe9e2cf),2.3,1.95,0.01);   /* 짙은 회색 뒷문 (IMG_1132·1137) */
   box(1.02,0.07,0.08,BLACK,1.6,2.15,0.0);box(0.06,2.2,0.08,BLACK,1.12,0,0.0);box(0.06,2.2,0.08,BLACK,2.08,0,0.0);
   /* 계단 북쪽 벽 — 창 자리는 stairWindows()에서 뚫음 (대표님이 '사진대로'로 정함) */
-  box(STX-GX,H,0.2,WALL,(GX+STX)/2,0,0.1).name='nw';
+  box(STX-GX,H,0.2,marbleWall,(GX+STX)/2,0,0.1).name='nw';
   /* 옛 평면 배경판(outTex 30×16 @ z=-9) 제거 — 이제 실제 OUT 건물·집·교회가 북쪽 경치를 담당 */
   wallZ(0,STX,EX,3.0,WALL,null,-1); col(STX,EX,-0.4,0.05);
   wallX(STX,0,CZN,H+1.4,marbleWall,null,1); col(STX-0.05,STX+0.15,0,CZN);
@@ -1973,7 +1974,7 @@ box(0.55,0.7,0.06,STEEL,EX-0.65,1.35,GC-0.16);
 /* 계단·복도 구조는 1·2·3층이 똑같음 (대표님) — 같은 함수로 세 층에 만든다 */
 function stairWall(par){
  box(0.06,H,5.6,WALL,GX+0.03,0,2.8,par);box(0.06,H,5.6,marbleWall,GX+0.09,0,2.8,par);
- const hh=par?HH12:H;box(0.02,hh,0.62,marbleWall,GX+0.205,0,5.89,par);box(0.02,hh-2.52,1.9,marbleWall,GX+0.115,2.52,7.15,par);box(0.02,0.1,0.62,BLACK,GX+0.215,0,5.89,par);
+ const hh=par?HH12:H;box(0.02,hh,0.62,marbleWall,GX+0.205,0,5.89,par);box(0.02,hh-2.52,1.9,marbleWall,GX+0.115,2.52,7.15,par);box(0.02,0.1,0.62,BLACK,GX+0.215,0,5.89,par);box(0.02,0.1,5.6-SZ1,BLACK,GX+0.13,0.003,(5.6+SZ1)/2,par);
  /* 벽의 스텐 함 두 개 (IMG_1124) */
  const SB=P(0xa8a59e,70);box(0.03,0.52,0.4,SB,GX+0.225,0.86,5.92,par);box(0.012,0.46,0.34,P(0xb8b5ae,80),GX+0.242,0.89,5.92,par);box(0.02,0.07,0.02,M(0x55524c),GX+0.25,1.06,6.05,par);
  for(const z of [5.84,6.0])for(let k=0;k<3;k++)box(0.006,0.008,0.05,M(0x6d6a64),GX+0.25,1.27+k*0.02,z,par);
@@ -1997,7 +1998,7 @@ const doorA=autoDoor(false,GX,7.15,1.9);
   /* 엘베 입구: 깊은 스텐 문틀 + 왼쪽 좁은 스텐 함 (사진 IMG_1122) — 층마다 같은 모양 */
   const LFR=P(0x9a958c,80);   /* 엘베 문틀: 따뜻한 스텐색 (IMG_1217) */
   for(const y of [0,-H,-2*H]){box(0.08,2.27,0.29,LFR,ED0-0.032,y,CZN+0.135);box(0.08,2.27,0.29,LFR,ED1+0.032,y,CZN+0.135);box(ED1-ED0+0.14,0.07,0.16,LFR,12.1,y+2.2,CZN+0.2);
-    box(0.16,0.55,0.05,STEEL,11.38,y+0.95,CZN+0.215);box(0.09,0.12,0.01,M(0xf4f2ee),11.38,y+1.2,CZN+0.245);}
+    box(0.3,0.86,0.03,LFR,11.34,y+0.95,CZN+0.212);box(0.26,0.82,0.012,STEEL,11.34,y+0.97,CZN+0.23);{const w=new THREE.Mesh(new THREE.PlaneGeometry(0.09,0.11),new THREE.MeshBasicMaterial({map:labelTex('주의','#ffffff','#d0342c',90,110,34)}));w.position.set(11.36,y+1.38,CZN+0.238);S.add(w);}box(0.08,0.13,0.015,M(0xf3efe6),10.5,y+1.15,CZN+0.21);   /* 엘베 왼쪽 스텐 함·스위치 (IMG_1199·1122) */}
   /* 화장실 문 (사진 IMG_1121·1123): 스텐 틀 + 반투명 유리문 + 위 채광창 + 동그란 표지 */
   /* 화장실 유리문은 사진(IMG_1121·1123)처럼 녹색빛 불투명 유리로 또렷하게 (대표님 #34774) */
   const RDG=new THREE.MeshLambertMaterial({color:0x6f9a8a,transparent:true,opacity:.9,side:THREE.DoubleSide});
@@ -2412,14 +2413,14 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
    for(const [tx,tz] of [[2.9,2.0],[5.3,2.0],[2.9,5.0],[5.3,5.0]])fc(1,tx-0.55,tx+0.55,tz-0.85,tz+0.85);
    fc(1,0,0.75,0.8,7.4);fc(1,0,0.92,9.0,17.7);fc(1,1.25,1.95,9.2,14.25);for(const x of [2.9,4.3,5.7,7.1,8.5])fc(1,x-0.31,x+0.31,9.7,14.1);
    fc(1,10.3,13.9,GC+0.12,GC+0.85);fc(1,10.6,12.6,10.75,11.65);fc(1,10.6,12.6,12.65,13.55);fc(1,16.65,17.15,9.5,9.9);fc(1,7.9,9.55,16.1,16.7);fc(1,4.5,7.5,16.05,16.75);fc(1,4.3,7.7,Z1-0.45,DZ);fc(1,15.9,EX,13.2,17.6);fc(1,14.5,15.1,8.85,10.25);
-   fc(1,8.5,10.1,2.9,3.1);fc(1,10.1,10.24,0,3.0);   /* 1층: 중간참 밑(머리 닿는 곳)은 막고, 알코브 따라 북쪽 뒷문으로 */
+   fc(1,8.5,10.1,2.9,3.1);   /* 1층: 중간참 밑(머리 닿는 곳)은 막고, 알코브 따라 북쪽 뒷문으로 */
    EL.of1.position.y=-2*H;EL.of2.position.y=-H;EL.of1.visible=true;EL.of2.visible=true;   /* 1층=-6.4, 2층=-3.2, 3층=0 — 실제 높이로 쌓음 */
    /* ---- 옥상(CURF=4)·1층 밖(CURF=1)에서는 바깥 그룹(OUT)을 통째로 옮겨 바닥 높이를 맞춘다(setFloor) — 3층 외벽·옥상 구조물은 OUT.extra.
           OUT 로컬 지상=-6.4 → 1층 +2H(지상 0: 인도·대종로로 걸어 나감) · 2층 +H · 3층 0(지상 -6.4) · 옥상 -H(지상 -9.6, 3층 아래).
           여기서는 옥상 충돌(f4)과 1층 동쪽 자동문 통행에 필요한 것만 준비한다. ---- */
    {EL.of4=new THREE.Group();EL.of4.position.y=H;S.add(EL.of4);
     const f4=(x0,x1,z0,z1)=>fc(4,x0,x1,z0,z1);
-    f4(-0.4,0.1,0,DZ);f4(EX-0.1,EX+0.4,0,DZ);f4(0,EX,-0.4,0.1);f4(0,EX,DZ-0.1,DZ+0.4);f4(GX,8.5,2.5,CZN);f4(10.1,STX,0,CZN);f4(11.05,13.95,0.5,CZN-0.5);f4(14.5,16.7,1.9,4.1);
+    f4(-0.4,0.1,0,DZ);f4(EX-0.1,EX+0.4,0,DZ);f4(0,EX,-0.4,0.1);f4(0,EX,DZ-0.1,DZ+0.4);f4(6.2,8.5,SZ0,CZN);f4(6.1,6.35,0,CZN);f4(10.1,STX,0,CZN);f4(11.05,13.95,0.5,CZN-0.5);f4(14.5,16.7,1.9,4.1);
     for(const [x,z] of [[3,16.8],[4.4,16.8],[5.8,16.8],[13.5,16.8],[14.9,16.8]])f4(x-0.5,x+0.5,z-0.22,z+0.22);
     for(const [x,z] of [[1.6,9.5],[2.4,10.2],[16.8,12.6]])f4(x-0.2,x+0.2,z-0.2,z+0.2);
     /* 1층 동쪽 벽 유리·걸레받이는 바깥 GS25 스토어프런트가 대신하므로 숨김(1층 밖으로 나가는 자동문 시야가 트이게) */
@@ -2538,76 +2539,63 @@ function elUpdate(dt){
 {
   const _stBefore=new Set(S.children);
   /* 12단 = 사진 IMG_1158·1198에서 센 실제 단수. 길이 3.0m·높이 1.6m는 그대로라 걷는 경사와 층고는 변하지 않음 */
-  const SG=M(0xe6e5e1), SK=M(0x1c1c1e), ZF=5.5, LZ=2.5, UX0=6.95, UX1=8.42, DX0=8.5, DX1=10.1, N=12, RUN=0.25, RIS=HF/12;
+  const SG=M(0xe6e5e1), SK=M(0x1c1c1e), ZF=SZ1, LZ=SZ0, UX0=6.95, UX1=8.42, DX0=8.5, DX1=10.1, N=12, RUN=0.25, RIS=HF/12;
   /* 실제 보행 계단(꺾어 오르는 중간참 방식): 서쪽 계단 남쪽 입구(0m)→북쪽 중간참(+HF),
      동쪽 계단 남쪽 입구(0m)→북쪽 중간참(-HF). 중간참에서 건너면 층 기준이 바뀌어
      반대쪽 계단을 마저 오르내려 윗층/아랫층 복도로 나간다. 포탈 순간이동 없음. */
   const TR=gm(1.5,0.3),RS=tmat(granite,1.2,0.12,{color:0xc9beb6});   /* 갈색 점박이 화강석 (노란 안전선·검은 코 없음 — 사진) */
   for(let i=0;i<N;i++){const z=ZF-(i+0.5)*RUN,h=RIS*(i+1),cx=(UX0+UX1)/2,w=UX1-UX0;
-    box(w,h-0.045,RUN,SG,cx,0,z);                                            /* 계단 몸체 */
+    box(w,0.2,RUN,WALL,cx,h-0.245,z);                                        /* 얇은 계단판 (밑은 매끈한 경사면) */
     box(w,0.045,RUN+0.03,TR,cx,h-0.045,z+0.015);                            /* 밝은 디딤판(踏板) */
     box(w,RIS-0.045,0.02,RS,cx,h-RIS,z+RUN/2+0.008);                             /* 챌판(수직면) */
     box(0.02,0.2,RUN+0.01,SK,UX0+0.01,h,z);}   /* 벽 쪽 검은 걸레받이 */
-  box(UX1-UX0,HF,LZ,SG,(UX0+UX1)/2,0,LZ/2);                                   /* 서쪽 중간참 (+HF) */
+  box(UX1-UX0,0.2,LZ,WALL,(UX0+UX1)/2,HF-0.2,LZ/2);                                   /* 서쪽 중간참 (+HF) */
   box(UX1-UX0,0.03,LZ,TR,(UX0+UX1)/2,HF,LZ/2);
   col(GX,10.2,-0.3,0.02);col(11.2,STX,-0.3,0.02);col(10.2,11.2,-0.3,0.02).nf1=true;   /* 1층은 x10.2~11.2 뒷문으로 나감 */
   for(let i=0;i<N;i++){const z=ZF-(i+0.5)*RUN,top=-RIS*i,cx=(DX0+DX1)/2,w=DX1-DX0;
-    box(w,0.2,RUN,SG,cx,top-0.245,z);   /* 얇은 계단판 — 바닥부터 꽉 찬 상자는 아래층에서 계단을 가리는 벽이 됨 (대표님 #37051·#37073) */
+    box(w,0.2,RUN,WALL,cx,top-0.245,z);   /* 얇은 계단판 — 바닥부터 꽉 찬 상자는 아래층에서 계단을 가리는 벽이 됨 (대표님 #37051·#37073) */
     box(w,0.045,RUN+0.03,TR,cx,top-0.045,z+0.015);
     box(w,RIS-0.045,0.02,RS,cx,top-RIS,z+RUN/2+0.008);
     box(0.02,0.2,RUN+0.01,SK,DX1-0.01,top,z);}
-  box(DX1-DX0,0.2,LZ,SG,(DX0+DX1)/2,-HF-0.2,LZ/2);                                /* 동쪽 중간참 (-HF) — 얇은 판 */
+  box(DX1-DX0,0.2,LZ,WALL,(DX0+DX1)/2,-HF-0.2,LZ/2);                                /* 동쪽 중간참 (-HF) — 얇은 판 */
   box(DX1-DX0,0.03,LZ,TR,(DX0+DX1)/2,-HF,LZ/2);
-  /* 동쪽은 두꺼운 벽 대신 스텐 난간 — 내려가는 계단과 분리수거함이 엘베 쪽에서 한눈에 보임 */
-  box(0.05,0.05,ZF,STEEL,DX1+0.06,0.95,ZF/2).name='rail1';box(0.05,0.05,ZF,STEEL,DX1+0.06,0.5,ZF/2).name='rail1';
-  for(let z=0.3;z<ZF;z+=0.85)cyl(0.02,0.02,0.95,STEEL,DX1+0.06,0,z,8).name='rail1';
-  col(DX1,DX1+0.14,0,ZF).nf1=true;   /* 1층은 난간 없이 알코브로 트임 → 뒷문 */
-  /* 북쪽 유리·벽 없음 — 계단과 난간만 */
-  /* 동쪽 계단 위로 지나가는 윗층 계단 밑판 (천장 뚫린 계단실) */
-  {const sl2=Math.atan2(RIS,RUN),LL=Math.hypot(N*RUN,N*RIS);
-   const slab=box(DX1-DX0,0.12,LL,SG,(DX0+DX1)/2,0,ZF-N*RUN/2);slab.rotation.x=-sl2;slab.position.y=HF*1.5-0.08;
-   const slab2=box(DX1-DX0,0.12,LZ,SG,(DX0+DX1)/2,HF-0.2,LZ/2);}   /* 중간참 밑판은 화강석 디딤면 아래에 (위로 덮여 하얗게 보이던 것) */
+  /* 계단 밑면: 매끈한 흰 경사면 (IMG_1120) */
+  {const LL=Math.hypot(N*RUN,N*RIS)+0.1,a=Math.atan2(RIS,RUN);const p=box(UX1-UX0,0.05,LL,WALL,(UX0+UX1)/2,0,ZF-N*RUN/2);p.rotation.x=a;p.position.y=HF/2-0.285;const q=box(DX1-DX0,0.05,LL,WALL,(DX0+DX1)/2,0,ZF-N*RUN/2);q.rotation.x=-a;q.position.y=-HF/2-0.285;}
+  /* 계단 앞 평평한 바닥 (z 4.2~5.6) */
+  {const FM=tmat(granite,1,1,{color:0xe0d6d1});FM.userData.wg=true;box(EWX-GX,0.2,CZN-ZF,FM,(GX+EWX)/2,-0.197,(ZF+CZN)/2);}
+  col(EWX,EWX+0.1,0,CZN);                                                         /* 계단 오른쪽 벽 — 전 층 */
   /* 중간참 난간 (북쪽 창 앞) + 가운데 난간은 계단 구간만, 중간참은 건널 수 있게 트임 */
   col((UX1+DX0)/2-0.04,(UX1+DX0)/2+0.09,LZ+0.15,ZF-0.15);   /* 가운데 난간 충돌은 경사 구간만 — 입구와 중간참 건너기는 넓게 트임 */
   const sl=Math.atan2(RIS,RUN), L=Math.hypot(N*RUN,N*RIS), RX=(UX1+DX0)/2;
-  const r1=box(0.05,0.05,L,STEEL,RX,0,ZF-N*RUN/2);r1.rotation.x=sl;r1.position.y=0.95+N*RIS/2;
-  const r2=box(0.05,0.05,L,STEEL,RX+0.05,0,ZF-N*RUN/2);r2.rotation.x=-sl;r2.position.y=0.95-N*RIS/2;
-  for(let i=0;i<N;i++){const z=ZF-(i+0.5)*RUN;cyl(0.013,0.013,0.95,STEEL,RX,RIS*(i+1),z,8);cyl(0.013,0.013,0.95,STEEL,RX+0.05,-RIS*i,z,8);
-    /* 기둥 사이 길쭉한 타원 고리 (사진 IMG_1158·1198) */
-    for(const [x,y] of [[RX,RIS*(i+1)],[RX+0.05,-RIS*i]]){const o=new THREE.Mesh(new THREE.TorusGeometry(0.075,0.009,6,20),STEEL);o.scale.set(1,3.6,1);o.rotation.y=PI/2;o.position.set(x,y+0.5,z);S.add(o);}}
+  /* 둥근 스텐 난간: 두 단마다 기둥, 그 사이 길쭉한 타원 고리 (IMG_1158·1160·1141) */
+  const HR=PHG(0xb3b0a9,95),R2=RX+0.07;rodAB([RX,.95,ZF+.02],[RX,.95+HF,LZ],0.026,0.026,HR,null,14);rodAB([R2,.95,ZF+.02],[R2,.95-HF,LZ],0.026,0.026,HR,null,14);rodAB([RX,.95+HF,LZ],[RX,.95+HF,LZ-.06],0.026,0.026,HR,null,12);
+  for(let i=0;i<N;i++){const z=ZF-(i+0.5)*RUN;for(const [x,y,ry] of [[RX,RIS*(i+1),.95+RIS*(i+.5)],[R2,-RIS*i,.95-RIS*(i+.5)]]){const h=ry-y;
+    if(i%2===0)cyl(0.016,0.016,h,HR,x,y,z,10);else{const o=new THREE.Mesh(new THREE.TorusGeometry(0.062,0.0095,8,24),HR);o.scale.set(1,h*.72/.143,1);o.rotation.y=PI/2;o.position.set(x,y+h*.54,z);S.add(o);}}}
   {const gate=new THREE.Group();gate.name='gate';gate.position.set((DX0+DX1)/2,0,ZF-0.05);S.add(gate);EL.gate=gate;gate.visible=false;
    for(let i=0;i<7;i++)box(0.03,0.95,0.03,STEEL,-0.72+i*0.24,0,0,gate);box(1.55,0.05,0.04,STEEL,0,0.92,0,gate);box(1.55,0.05,0.04,STEEL,0,0.45,0,gate);}
-  {const wr1=box(0.05,0.05,L,STEEL,UX0+0.09,0,ZF-N*RUN/2);wr1.rotation.x=sl;wr1.position.y=0.92+N*RIS/2;wr1.name='w3';      /* 서벽 손잡이 */
-   const wr2=box(0.05,0.05,L,STEEL,DX1-0.09,0,ZF-N*RUN/2);wr2.rotation.x=-sl;wr2.position.y=0.92-N*RIS/2;   /* 동벽 손잡이 */
-   for(let i=0;i<N;i+=2){const z=ZF-(i+0.5)*RUN;cyl(0.014,0.014,0.9,STEEL,UX0+0.09,RIS*(i+1),z,8).name='w3';cyl(0.014,0.014,0.9,STEEL,DX1-0.09,-RIS*i,z,8);}
-   box(UX1-UX0,0.05,0.05,STEEL,(UX0+UX1)/2,HF+0.92,0.38);box(DX1-DX0,0.05,0.05,STEEL,(DX0+DX1)/2,-HF+0.92,0.38);   /* 중간참 북쪽 난간 */
-   for(const x of [7.1,7.7,8.3])cyl(0.014,0.014,0.9,STEEL,x,HF+0.03,0.38,8);
-   for(const x of [8.65,9.3,9.95])cyl(0.014,0.014,0.9,STEEL,x,-HF+0.03,0.38,8);
-   const LT=new THREE.MeshBasicMaterial({color:0xfff6dd});
-   box(0.2,0.04,2.7,LT,(UX0+UX1)/2,H-0.28,4.0).name='lt';box(0.2,0.04,2.7,LT,(DX0+DX1)/2,H-0.28,4.0).name='lt';box(0.24,0.04,0.24,LT,8.5,H+0.35,1.25).name='lt';   /* 계단실 천장 조명 */
-   box(0.1,0.5,ZF,M(0x8a857c),UX0-0.02,0,ZF/2).name='w3';box(0.1,0.5,ZF,M(0x8a857c),DX1+0.02,-HF,ZF/2);}   /* 벽 걸레받이 마감 */
-  cyl(0.035,0.035,1.0,STEEL,RX,0,ZF+0.08,12);{const k=new THREE.Mesh(new THREE.SphereGeometry(0.055,14,10),STEEL);k.position.set(RX,1.05,ZF+0.08);S.add(k);}
+  /* 난간 시작 기둥 두 개, 위 기둥 끝에 둥근 구 */
+  cyl(0.034,0.034,1.02,HR,RX,0,ZF+0.1,16);{const k=new THREE.Mesh(new THREE.SphereGeometry(0.052,18,14),HR);k.position.set(RX,1.07,ZF+0.1);S.add(k);}cyl(0.034,0.034,0.95,HR,RX+0.17,0,ZF+0.1,16);rodAB([RX,.9,ZF+.1],[RX+.17,.93,ZF+.1],0.02,0.02,HR,null,10);rodAB([RX,.3,ZF+.1],[RX+.17,.3,ZF+.1],0.014,0.014,HR,null,8);
   const _pre3=new Set(S.children);
-  for(const z of [ZF-1.1,ZF-1.6,ZF-2.6]){const y=0.95+(ZF-z)/RUN*RIS;for(const a of [-1,1]){const t=box(0.015,0.42,0.46,M(0x2c4c86),RX+a*0.035,0,z);t.position.y=y-0.42;t.rotation.x=sl;}box(0.08,0.02,0.46,M(0x2c4c86),RX,y,z).rotation.x=sl;}
+  /* 난간에 걸쳐 널어 둔 파란 수건 (IMG_1158·1160·1198) */
+  for(const [z,l,h] of [[ZF-.5,.74,.3],[ZF-1.3,.78,.34]]){const y=0.95+(ZF-z)/RUN*RIS,TW=M(0x24509c);for(const a of [-1,1]){const t=box(0.012,h,l,TW,RX+a*0.036,0,z);t.position.y=y-h/2+.02;t.rotation.x=sl;}const c=box(0.08,0.014,l,TW,RX,0,z);c.position.y=y+.034;c.rotation.x=sl;}
   /* 벽 쪽 파란 통 + 빗자루 (사진 IMG_1158·1198: 아랫단 왼쪽 벽에 붙여 놓음) */
-  {const z=ZF-3.5*RUN,y=RIS*4;cyl(0.15,0.13,0.34,M(0x2f8de0),UX0+0.2,y,z,14);cyl(0.155,0.155,0.03,M(0xf2f2ee),UX0+0.2,y+0.32,z,14);
-   for(let k=0;k<6;k++)cyl(0.012,0.012,0.78,M([0x48a868,0xe8452c,0xf2c14e,0x2f6db5,0xd8322a,0x48a868][k]),UX0+0.12+(k%3)*0.05,y+0.1,z-0.15+(k>>1)*0.14,6);}
-  /* IMG_1120: 계단 맨 위 디딤판에 놓인 노란 청소통 + 그 뒤 종이상자 (파란 수건은 위 난간 천으로 이미 있음) */
-  {const by=HF,bx=8.12,bz=2.62,BU=M(0xe5b51b);
-   cyl(0.17,0.14,0.34,BU,bx,by,bz,16);cyl(0.175,0.175,0.025,M(0x8b6c19),bx,by+0.34,bz,16);
-   box(0.30,0.26,0.28,M(0xb08a5a),bx,by+0.36,bz-0.02); /* 통 위에 얹힌 종이상자 */}
+  {const z=ZF-3.5*RUN,y=RIS*4,x=UX0+0.2,q=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.165,0.36,4),M(0x1f7fd6));q.rotation.y=PI/4;q.position.set(x,y+.18,z);S.add(q);const e=new THREE.Mesh(new THREE.CylinderGeometry(0.212,0.212,0.025,4),M(0xf2f2ee));e.rotation.y=PI/4;e.position.set(x,y+.36,z);S.add(e);box(0.006,0.13,0.17,M(0xf4f4f2),x+.142,y+.14,z);
+   [[-.07,-.08,-.12,-.14,0x5fc23a],[.0,-.07,.02,-.12,0x7a3fa0],[.07,-.05,.14,-.06,0x5fc23a],[-.07,.05,-.14,.08,0xc92f3a],[.02,.06,.06,.14,0x5fc23a],[.07,.02,.16,.06,0xd2413a]].forEach(([a,b,c,d,k],i)=>{const h=.66+(i%3)*.07;rodAB([x+a,y+.1,z+b],[x+c,y+h,z+d],.011,.011,M(0x2a86d8));const t=rbox(.07,.13,.15,.025,M(k),x+c*1.08,y+h-.02,z+d*1.08,null,2);t.rotation.z=-c*1.6;});}
+  /* 3층과 옥상 사이 중간참 구석의 노란 통과 종이상자 (IMG_1158·1199) */
+  {const by=HF+.03,BU=M(0xeab21c);cyl(0.19,0.15,0.36,BU,7.2,by,0.62,20);cyl(0.2,0.2,0.03,M(0xf2c437),7.2,by+.34,0.62,20);box(0.3,0.3,0.26,M(0xb98d5e),7.14,by,0.2);box(0.26,0.24,0.24,M(0xa87c4e),7.13,by+.3,0.2);box(0.05,0.302,0.262,M(0xd8c49a),7.14,by,0.2);
+   const c=col(6.95,7.42,0,0.82);c.fl=3;}
   for(const o of S.children)if(!_pre3.has(o))o.name='only3';   /* 수건·빗자루 통·노란 통은 사진이 있는 3층에만 */
   /* 계단 앞 분리수거함 3개 (사진: 내려가는 계단 끝·엘리베이터 쪽) */
   /* 쓰레기통은 하나씩 따로 (대표님 #34213) — 엘리베이터 쪽 벽을 따라, 지나서 조금 걸어가면 내려가는 계단 */
   /* 검은 통 3개: 둥근 여닫이 뚜껑 + 통 입구로 늘어진 비닐(흰·흰·연두) + 품목 스티커 (IMG_1141·1159·1160·1157) */
-  for(const [z,bag,stk,nm] of [[4.0,0xe9ebee,'#2458a8','캔·병'],[4.52,0xe9ebee,'#c0392b','일반'],[5.04,0xc9e23c,'#2458a8','종이']]){const K1=M(0x26282b),K2=P(0x1b1c1f,40),g=grp(10.95,z,-PI/2);
+  for(const [z,bag,stk,nm] of [[4.42,0xe9ebee,'#2458a8','캔·병'],[4.88,0xe9ebee,'#c0392b','일반'],[5.34,0xc9e23c,'#2458a8','종이']]){const K1=M(0x26282b),K2=P(0x1b1c1f,40),g=grp(EWX-0.21,z,-PI/2);g.name='w2';g.scale.set(0.9,1,0.95);
    box(0.42,0.58,0.38,K1,0,0,0,g);
    const bg=new THREE.MeshPhongMaterial({color:bag,shininess:60,specular:0x555555});box(0.445,0.2,0.405,bg,0,0.4,0,g);for(const [x,w,h] of [[-0.12,0.13,0.16],[0.04,0.16,0.1],[0.16,0.1,0.2]])box(w,h,0.012,bg,x,0.41-h,0.205,g);
    box(0.45,0.07,0.41,K2,0,0.6,0,g);const lid=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.44,18,1,false,0,PI),K2);lid.rotation.set(0,0,PI/2);lid.scale.set(0.62,1,1);lid.position.set(0,0.67,0);g.add(lid);
    const st=new THREE.Mesh(new THREE.PlaneGeometry(0.15,0.09),new THREE.MeshBasicMaterial({map:labelTex(nm,stk,'#ffffff',150,90,44)}));st.rotation.x=-0.62;st.position.set(0,0.755,0.135);g.add(st);
-   col(10.73,11.2,z-0.21,z+0.21);}
+   col(EWX-0.44,EWX,z-0.21,z+0.21);}
   /* 내려가는 계단 벽의 소화전 발신기(누르면 벨 울리는 것) — 사진 IMG_1160 (대표님 #34239·#34240) */
-  {const fx=STX-0.005,fz=4.6,fb=new THREE.Group();   /* 쓰레기통 위 벽 (사진 IMG_1160) */fb.position.set(fx,0,fz);fb.rotation.y=-PI/2;S.add(fb);
+  {const fx=EWX-0.005,fz=4.72,fb=new THREE.Group();fb.name='w2';   /* 쓰레기통 위 벽 (사진 IMG_1160) */fb.position.set(fx,0,fz);fb.rotation.y=-PI/2;S.add(fb);
    box(0.24,0.62,0.02,STEEL,0,1.25,0,fb);
    box(0.16,0.16,0.012,M(0xd8322a),0,2.0,0,fb);
    const lamp=new THREE.Mesh(new THREE.CircleGeometry(0.045,20),new THREE.MeshBasicMaterial({color:0xff2a1a}));lamp.position.set(0,1.75,0.016);fb.add(lamp);
@@ -2622,11 +2610,19 @@ function elUpdate(dt){
    rbox(.26,.2,.2,.07,M(0x16171a),-.42,0,.02,um,3);col(8.1,8.85,8.2,8.62);}
   /* 계단실을 층마다 실제 높이에 복제: 1층(-2H, 지하 계단은 바닥으로 덮고 뒷문으로 나감)·2층(-H)·옥상(+H, 동쪽 계단 출구) */
   {const STG=new THREE.Group();for(const o of [...S.children])if(!_stBefore.has(o)&&o.name!=='umb')STG.add(o);S.add(STG);
-   for(const [dy,gv] of [[-2*H,false],[-H,false],[H,false]]){const c=STG.clone(true);c.position.y=dy;if(dy===H)for(const m of c.children)if(m.position.y>1.9||m.position.z>5.52)m.visible=false;   /* 옥상 위로는 계단이 없음 — 옥탑 지붕을 뚫고 나오던 윗계단·조명·난간 숨김 */
+   for(const [dy,gv] of [[-2*H,false],[-H,false],[H,false]]){const c=STG.clone(true);c.position.y=dy;if(dy===H)for(const m of c.children)if(m.position.y>1.9||m.position.z>5.52||m.name==='w2'||(m.position.x<RX+.02&&m.position.y>.05&&m.position.z<ZF+.2))m.visible=false;   /* 옥상 위로는 계단이 없음 — 옥탑 지붕을 뚫고 나오던 윗계단·조명·난간 숨김 */
      c.traverse(o=>{if(o.name==='lt'||o.name==='only3')o.visible=false;if(o.name==='gate')o.visible=gv;if(o.name==='rail1'&&dy===-2*H)o.visible=false;});
-     if(dy===-2*H)for(const m of c.children)if(m.position.x>8.49&&m.position.x<10.5&&m.position.y<0.9)m.visible=false;   /* 1층은 내려가는 계단이 없음 — 바닥에 박혀 있던 난간 조각 숨김 */
+     if(dy===-2*H)for(const m of c.children)if(m.position.x>8.49&&m.position.x<10.5&&m.position.y<0.9&&m.name!=='w2'&&m.position.z<ZF)m.visible=false;   /* 1층은 내려가는 계단이 없음 — 바닥에 박혀 있던 난간 조각 숨김 */
      S.add(c);}
    S.traverse(o=>{if(o.name==='w3')o.visible=false;});}   /* 벽 쪽에는 손잡이가 없음 (IMG_1158) — 전 층 */
+  /* 계단 오른쪽 대리석 벽 — 1·2·3층 같은 자리. 2·3층은 그 앞(엘베 왼쪽)까지 벽, 1층만 뒷문으로 가는 통로 */
+  box(0.1,3*H,CZN,marbleWall,EWX+0.05,-2*H,CZN/2);box(STX-EWX,0.08,CZN,WALL,(EWX+STX)/2,H-0.08,CZN/2);
+  for(const f of [0,-1])box(STX-EWX+0.02,f?H-0.05:H,0.2,marbleWall,(EWX+STX)/2,f*H,CZN+0.1);col(EWX,STX+0.05,CZN-0.1,CZN+0.2).nf1=true;
+  box(STX-EWX+0.02,H-2.25,0.2,marbleWall,(EWX+STX)/2,-2*H+2.25,CZN+0.1);box(STX-EWX,0.05,CZN,WALL,(EWX+STX)/2,-2*H+HC-0.02,CZN/2);
+  for(const f of [0,-1])box(STX-EWX+0.4,0.09,0.02,BLACK,(EWX+STX)/2+0.2,f*H+(f?0.03:0),CZN+0.211);
+  for(const f of [0,-1,-2]){box(EWX-GX,H-HC,0.1,WALL,(GX+EWX)/2,f*H+HC,CZN-0.05);box(0.02,0.1,CZN-ZF,BLACK,EWX-0.01,f*H+0.003,(ZF+CZN)/2);}   /* 복도 천장 끝에서 위로 트인 계단실 */
+  for(const x of [GX+0.05,EWX+0.05])box(0.1,2.55,CZN-0.06,marbleWall,x,H,(CZN-0.06)/2);   /* 옥상으로 올라가는 구간의 양옆 벽 */
+  {const FM=tmat(granite,1,1,{color:0xe0d6d1});FM.userData.wg=true;box(8.5-GX,0.03,ZF,FM,(GX+8.5)/2,-2*H,ZF/2);}
   /* 1·2층 계단실 안벽: 전에는 건물 바깥벽(타일·검은 돌)의 안쪽 면이 그대로 보였음 */
   {const mw=tmat(marble,3.2,3.2),W=STX-GX,xm=(GX+STX)/2;
    box(W,H,0.06,mw,xm,-H,0.05).name='nw';                                                     /* 2층 */
@@ -3380,8 +3376,8 @@ function updateAct(){cur=pickAction();const l=cur?(cur.it.label(cur.arg)):'';if(
 /* collision */
 function collide(){if(!collide._m){collide._m=1;EL.markF3();}const r=0.27;for(let it=0;it<3;it++)for(const c of COL){if(!c.on||(c.nf1&&CURF===1)||(c.fl?!(c.fl===CURF||(c.fl===12&&CURF<3)):(CURF!==3&&c.f3)))continue;const nx=Math.max(c.x0,Math.min(pl.x,c.x1)),nz=Math.max(c.z0,Math.min(pl.z,c.z1));const dx=pl.x-nx,dz=pl.z-nz,d2=dx*dx+dz*dz;
   if(d2<r*r){if(d2>1e-9){const d=Math.sqrt(d2);pl.x=nx+dx/d*r;pl.z=nz+dz/d*r;}else{const l=pl.x-c.x0,rr=c.x1-pl.x,b=pl.z-c.z0,t=c.z1-pl.z,m=Math.min(l,rr,b,t);if(m===l)pl.x=c.x0-r;else if(m===rr)pl.x=c.x1+r;else if(m===b)pl.z=c.z0-r;else pl.z=c.z1+r;}}}}
-function floorH(x,z){x+=SH;if(CURF===1&&x>=8.46&&x<10.1&&z>=2.45&&z<5.5)return 0;   /* 1층: 내려가는 계단 없음 — 평평한 바닥 */
-  if(z>=0&&z<5.5&&x>6.95&&x<10.1){if(z<2.5)return x<8.46?HF:-HF;const t=(5.5-z)/3;return x<8.42?HF*t:-HF*t;}return 0;}   /* 계단 경사면 그대로 연속 높이: 서쪽 0→+1.6, 동쪽 0→-1.6 (중간참에서 층 판정만 바뀜) */
+function floorH(x,z){x+=SH;if(CURF===1&&x>=8.46&&x<10.1&&z>=SZ0-.05&&z<SZ1)return 0;   /* 1층: 내려가는 계단 없음 — 평평한 바닥 */
+  if(z>=0&&z<SZ1&&x>6.95&&x<10.1){if(z<SZ0)return x<8.46?HF:-HF;const t=(SZ1-z)/3;return x<8.42?HF*t:-HF*t;}return 0;}   /* 계단 경사면 그대로 연속 높이: 서쪽 0→+1.6, 동쪽 0→-1.6 (중간참에서 층 판정만 바뀜) */
 /* 바깥 구역 이름: 같은 쪽 인도에서 가장 가까운 곳 (전에는 어디에 서도 'GS25 앞'으로 나왔음 — 피클 #113798) */
 const NEARS=[[7.5,'GS25 옥계프리미엄점'],[-9,'옥계빌라맨션 A동'],[-36,'옥계빌라맨션'],[-57,'신진옥계빌라'],[-71.5,'충무새마을금고'],[-83.5,'성모가정의학과'],[-101,'태화지업사 · 와노래연습장'],[-122,'볼링게임'],[-146,'대산할인마트'],[-157,'김밥사랑'],[25,'대종로 75'],[41.4,'섬김주간보호센터'],[55.5,'대종로 77'],[64,'삼성중고센터'],[78.5,'울엄마해장'],[106.8,'정동중화요리 영빈관'],[116.9,'옥계철물'],[125.5,'옥계해장국']],
   NEARN=[[-149.3,'옥계중앙교회'],[-86,'부산식당 · 대종로 64'],[-68,'솔빛아파트'],[-49,'대종로 70'],[-24,'하나마트'],[7,'킹노래연습장'],[31,'충일교회'],[42.2,'미라클센터'],[52.5,'성인용품'],[69,'대종로 80 · 중고가전'],[88,'인홍']];
@@ -3639,7 +3635,7 @@ const NAV=(()=>{
     const st=near(3,8.6,14.5,true),q=new Int32Array(N);let h=0,t=0;q[t++]=st;seen[st]=1;
     while(h<t){const n=q[h++];nb(n,(m)=>{if(!seen[m]){seen[m]=1;q[t++]=m;}});}}
   const D8=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
-  function nb(n,cb){const f=fOf(n),g=GR[f],k=n-g.off,i=k%g.nx,j=(k-i)/g.nx,z=g.z0+(j+.5)*CS,x=g.x0+(i+.5)*CS,land=z>-.1&&z<2.6;
+  function nb(n,cb){const f=fOf(n),g=GR[f],k=n-g.off,i=k%g.nx,j=(k-i)/g.nx,z=g.z0+(j+.5)*CS,x=g.x0+(i+.5)*CS,land=z>-.1&&z<SZ0+.1;
     for(const [di,dj,w] of D8){const a=i+di,b=j+dj;if(a<0||b<0||a>=g.nx||b>=g.nz)continue;
       const x2=g.x0+(a+.5)*CS;
       if(land&&di&&x>5&&x<8.6&&(x<XS)!==(x2<XS)){if(dj)continue;const f2=f+(x2>x?1:-1);if(f2<1||f2>4)continue;const m=at(f2,x2,z);if(m>=0&&cost[m])cb(m,w*cost[m]);continue;}
@@ -3689,10 +3685,10 @@ function updateNav(dt){
   /* 바닥 화살표: 앞으로 약 13m */
   const base=Math.ceil((Q[i0].d+.5)/.85)*.85;let k=i0;
   TRAIL.forEach((o,n)=>{const d=base+n*.85;while(k<Q.length-1&&Q[k].d<d)k++;if(Q[k].d<d||k<1){o.visible=false;return;}
-    const q=Q[k],b=Q[k-1],c=Q[Math.min(Q.length-1,k+3)],s=q.f===1&&q.x>8.46-SH&&q.z>=2.45?0:stairH(q.x,q.z);
+    const q=Q[k],b=Q[k-1],c=Q[Math.min(Q.length-1,k+3)],s=q.f===1&&q.x>8.46-SH&&q.z>=SZ0-.05?0:stairH(q.x,q.z);
     o.position.set(q.x,(q.f-3)*H+s+(q.f===1&&(q.z>18.3||q.x<0||q.z<0)?.2:.07),q.z);o.rotation.set(0,Math.atan2(-(c.x-b.x),-(c.z-b.z)),0);o.visible=true;});
 }
-function stairH(x,z){x+=SH;if(z>=0&&z<5.5&&x>6.95&&x<10.1){if(z<2.5)return x<8.46?HF:-HF;const t=(5.5-z)/3;return x<8.42?HF*t:-HF*t;}return 0;}
+function stairH(x,z){x+=SH;if(z>=0&&z<SZ1&&x>6.95&&x<10.1){if(z<SZ0)return x<8.46?HF:-HF;const t=(SZ1-z)/3;return x<8.42?HF*t:-HF*t;}return 0;}
 /* 지도 위에 남은 길 그리기 */
 function drawRoute(g,fx,fz,test,w){if(!ROUTE)return;g.save();g.strokeStyle='#ffcf2e';g.lineWidth=w;g.lineJoin=g.lineCap='round';g.beginPath();let on=false;for(let i=ROUTE.i;i<ROUTE.pts.length;i++){const p=ROUTE.pts[i];if(!test(p)){on=false;continue;}const x=fx(p.x),z=fz(p.z);on?g.lineTo(x,z):g.moveTo(x,z);on=true;}g.stroke();
   const e=ROUTE.pts[ROUTE.pts.length-1];if(test(e)){g.fillStyle='#ff5a3c';g.strokeStyle='#fff';g.lineWidth=w*.6;g.beginPath();g.arc(fx(e.x),fz(e.z),w*1.7,0,7);g.fill();g.stroke();}g.restore();}
