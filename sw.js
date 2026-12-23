@@ -1,0 +1,10 @@
+/* 항상 최신본을 먼저 받고, 인터넷이 없을 때만 저장본을 보여 준다 (배포가 바로 보이도록) */
+const C='djsc3f-v1';
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+  const r=e.request;if(r.method!=='GET'||!r.url.startsWith('http'))return;
+  const nav=r.mode==='navigate',key=nav?new URL('./',self.registration.scope).href:r;
+  e.respondWith(fetch(r,nav?{cache:'no-cache'}:undefined).then(x=>{if(x.ok||x.type==='opaque'){const c=x.clone();e.waitUntil(caches.open(C).then(k=>k.put(key,c)));}return x;})
+    .catch(()=>caches.match(key).then(x=>x||Response.error())));
+});

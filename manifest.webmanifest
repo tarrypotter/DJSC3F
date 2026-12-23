@@ -1,0 +1,29 @@
+{
+ "name": "대전 자성교회 3층 식당 3D",
+ "short_name": "자성교회 3D",
+ "description": "대전 자성교회 3층 식당과 건물 주변을 걸어 다니는 3D 공간",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1b1e25",
+ "theme_color": "#1b1e25",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
