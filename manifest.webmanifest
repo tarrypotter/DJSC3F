@@ -1,7 +1,7 @@
 {
- "name": "대전 자성교회 3층 식당 3D",
- "short_name": "자성교회 3D",
- "description": "대전 자성교회 3층 식당과 건물 주변을 걸어 다니는 3D 공간",
+ "name": "대전 자성성전 3층 식당 3D",
+ "short_name": "자성성전 3D",
+ "description": "대전 자성성전 3층 식당과 건물 주변을 걸어 다니는 3D 공간",
  "lang": "ko",
  "start_url": "./",
  "scope": "./",
