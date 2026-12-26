@@ -1,6 +1,6 @@
 /* 항상 최신본을 먼저 받고, 인터넷이 없을 때만 저장본을 보여 준다 (배포가 바로 보이도록) */
 /* 저장소는 tarrypotter.github.io 의 다른 앱과 함께 쓰므로 djsc3f- 것만 지운다 */
-const C='djsc3f-v5';
+const C='djsc3f-v6';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('djsc3f-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
