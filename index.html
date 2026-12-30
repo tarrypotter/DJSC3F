@@ -2412,7 +2412,7 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
      box(Wd,2.18,0.03,GLS(0xcfe3ee,0.35),Wd/2,0,0,pv);box(0.05,2.18,0.05,M(0x55595f),Wd-0.03,0,0,pv);box(Wd,0.06,0.05,M(0x55595f),Wd/2,0,0,pv);
      for(const s of [-1,1])box(0.03,0.6,0.04,M(0xb9bdc2),Wd-0.15,0.8,s*0.06,pv);
      lbl('당기세요 · 미세요','#ffffff','#333',0.5,0.1,Wd/2,1.55,0.03,0,pv);
-     if(live)EL.sw.push({pv,x,z,a:0});};
+     if(live){EL.sw.push({pv,x,z,a:0});DYN.push(pv);}};
    const pal=['#e8452c','#f2c14e','#2f6db5','#48a868','#f07a2a','#d0457a','#8a5a2a','#ffffff'];
    const shelfTex=(rows,seed)=>ctex(256,256,(g,w,h)=>{g.fillStyle='#f6f6f4';g.fillRect(0,0,w,h);const rh=h/rows;for(let r=0;r<rows;r++){g.fillStyle='#c9cdd1';g.fillRect(0,r*rh+rh-6,w,6);
      for(let k=0;k<10;k++){g.fillStyle=pal[(r*3+k+seed)%8];g.fillRect(4+k*25,r*rh+rh*0.2,19,rh*0.72);}}});
@@ -2529,7 +2529,7 @@ const EL={floor:1,target:3,moving:true,t:-2,hold:0,want:false,setDisp:null,q:[]}
     box(0.06,2.15,0.06,M(0x3c4046),10.2,0,-0.05,G1);box(0.06,2.15,0.06,M(0x3c4046),11.2,0,-0.05,G1);
     /* 계단실 출입문 = 자동문 (대표님 #37538): 유리 미닫이 2짝, 가까이 가면 양옆으로 열림 */
     {const mk=()=>{const q=new THREE.Group();q.position.set(10.7,0,0.05);G1.add(q);box(0.5,2.1,0.03,GLS(0xcfe3ee,0.45),0,0,0,q);box(0.5,0.06,0.04,M(0x8e959b),0,0,0,q);box(0.5,0.06,0.04,M(0x8e959b),0,2.06,0,q);box(0.04,2.1,0.04,M(0x8e959b),0.23,0,0,q);box(0.04,2.1,0.04,M(0x8e959b),-0.23,0,0,q);return q;};
-     EL.ad={L:mk(),R:mk(),o:0};box(1.1,0.1,0.12,M(0x8e959b),10.7,2.1,0.05,G1);}
+     EL.ad={L:mk(),R:mk(),o:0};DYN.push(EL.ad.L,EL.ad.R);box(1.1,0.1,0.12,M(0x8e959b),10.7,2.1,0.05,G1);}
     lbl('자동문','#1e5fd0','#ffffff',0.6,0.18,10.7,2.32,0.12,0,G1);}
    for(let k=0;k<4;k++)box(0.42,0.16,0.3,M(0x1f6fd1),16.9,0.05+k*0.15,9.7,G1);   /* 장바구니 탑 */
    /* 빈 공간 없게 (대표님 #37554): 동쪽 곤돌라 2개 + 남쪽 벽 음료 워크인 냉장고 */
